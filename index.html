@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="AGRoP — Animal Genomic Resources of Pakistan. Real, sourced data on Pakistan's livestock, poultry, wildlife and companion animals, and the genetics research documented on each breed.">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AGRoP"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="AGRoP">
+<link rel="icon" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAVj0lEQVR4nO3dPY4cR5oG4JQwnngEObJES3QEyBiI4EnmCmPxFLTkrzUnaXCwxgDj0ONY4+wReIA1img16yf/M+P74nserKNG7aBYFfG+EZHZnd/98PsvAwD1fN/6DQDQhgIAKEoBABSlAACKUgAARSkAgKIUAEBRCgCgKAUAUJQCAChKAQAUpQAAilIAAEUpAICiFABAUQoAoCgFAFCUAgAoSgEAFKUAAIpSAABFKQCAohQAQFEKAKAoBQBQlAIAKEoBABSlAACKUgAARSkAgKIUAEBRCgCgKAUAUJQCAChKAQAU9ZfWbwD29/nDuyP+Z1+/fzrifxZa+e6H339p/R5gmYPyfTsNQS4KgLjCBv1SioGYFABRdBP3c6gEIlAANFMq8cfpA5pQAJxK6E9SBpxGAXAsib+RPuA4CoBDyP3daQJ2pwDYTZzQPygru/8HUo0CYKvzYzFs/PkoyEUBsMZpSddBwPmsCEsBsMDRWVYkwnyMBKEAmHZcYImqwcdLOwqAMbtnk0ia5DPnNAqAO/bNIAG0mi+CQykA/rRj3Mia3fl22J0CYBj2CxfJcgJfFntRANXtkiaipAnfHRspgKK2Z4fgCMUXygoKoJyNSSEmgvP9Mp8CKEQ01OG7Zg4FUMKWOJAFqfnqGaEAOrd6/pv8nTESuKUAumXCc8uo4CUF0KF1k9wML8UgYVAAnTGrWcSAKU4BdMJMZjWDpywFkN6K2WvqcpexVI0CSMx05QjGVR0KICVTlKMZYxUogHyWzkzTktUMtr4pgEzMRpow8HqlAHIwA2nOIOyPAkhg0cQz6ziU0dgTBRCaNRcBGZbdUABxWWoRmfHZAQUQkalFFsZqagognPkzynQiCIM2KQUQiMUUeRm9GSmAKKyh6IBhnIsCaM+coTOGdBbft34D1Zkq9Gf+WN348Ho2sgNoaeboF/0kZYQHpwDasPCnCEM9MgXQgGUR1RjzMbkGcDYzgYJmjmeXBE5mB3Ae0Q9mQSh2ACcx7mGwFQhGAZxB+sMzHRCHI6BjiX54xOxozg7gQMY3jLAVaE4BHEX6wyQd0JYjoEPMGa+iH56ZMk3YAezPUIal5swI+4DdKYCdSX9YRweczxHQbkQ/7MJUOo0dwD4MWdiLrcBpFMAOpD/sSwecQwFsJf3hCDrgBApgE+kPx9EBR3MReL3JkSf6YRfm2kHsAFYyIuE0k7PJPmAdBbCG9IeT6YAjKIDFpD80oQN2pwCWkf7QkA7YlwJYQPpDczpgRwpgLukPQeiAvSiAWaQ/hKIDdqEApkl/CEgHbKcAJkh/CEsHbKQAxkh/CE4HbKEAHpL+kIIOWE0B3Cf9IREdsI4CuEP6Qzo6YAUFcE36Q1I6YCkFsIz0h8jM0EUUwDfGFwjGFsQ3Pk9tAl5SAH+S/tAHHTCTAvhK+kNPdMAcCmAYpD/0SAdMUgDSH7qlA8ZVLwAjACorngDVC2Cc5T9kZxaPKF0ADn+gAgdBj9QtAOkPdeiAu4oWgPSHanTAraIFMEL6Q6/M7isVC6Bm1QPjCiZDuQJw+AOVOQh6qVYBSH9ABzyrVQAjpD/UYb5fFCqAUsUOrFYnK6oUgMMf4CUHQUORApD+wC0dUKIARkh/qKx4AvRfABVqHDhC9+nReQE4/AHGVT4I6rwARkh/4KJsGvRcACPVXfb7Bu4ayYSONwHdFkDH3xlwsl7zpNsCGGH5D9wqmAx9FoDDH2CFagdBHRZAl98T0Fx/2dJhAYyw/AfGlUqJ3grA4Q+wUZ2DoK4KoLPvBgiop5zpqgBGWP4D8xVJjH4KwOEPsKMKB0H9FAAAi3RSAJb/wO663wT0UAB9fBNALh0kTw8FMMLyH9ii7wxJXwAOf4BDdXwQlL4AAFgndwFY/gMn6HUTkLsAAFgtcQFY/gOn6XITkLgAANgiawFY/gMn628TkLUAHpH+wHE6S5iUBZC0bIGOZcylv7R+A3vqrJyZ6cvHTy//89XbN63eCRW8fv+UMevvyrcD6OajZ7svHz9dpf+jH8IJ0qVTvgJ4xPK/lMmUVwMcp5u0SVYA6QqWI8xPdh3AyXJlVLICeKSbQgZS6CNzMhVArmrlIEsX9TYBnCxRUvVwF1AfVVyWe3hIqoPbgdLsALJ/0NxacQ/PuuW8TQAny5JX6XcAlv8ZTSby5QWn7QbsQlgn+yYgxw4g9UfMlVD38PhNAg6SIrVyFMAjlv+s5jcJ2EXqFEpQACmKlJmC3MMTahdCr+JnV4ICgGfrTued6cNdiQsg9c6rpiD38ATZhdCNvFkUvQDi76E42dLlvOU/DQVPsOgF8EjeyqWtILsQOpM0kUIXQPDypJX5i3rLf5qLnGOhC+CRpGXLjl69fTMe7pMvgH1lzKW4BRC5Nlln93t47qa86CeasGmW/k9BwD//8dfWbwFSirsDeCTjPotnze/h8ZsEHCddOgUtgLA7JoAVYmZa0AJ4JF3Bcqv5PTzNdyF0LFdGuQZAA5dIHbm5XubCCSLuAGLuldhdw3t4mu9CKChgsmXaAeTaWxWx/VEqre7hsQvhIImeEhOuALJ8cNyNzpOf5LXd3RpI9P7J5fOHd6EWsuEKgPiiPdBxO79JQE0RrwHcFao2K/MoFZiUJa9i7QCc/5CUQyRmCnUKlGMHEOfzKs6jVG55rDx3pUitWDsASKS/ayFUE2gH4PwnOI9Secm1EFaLk3WBCuCRFDspgCvxsytBAUA0roXQBwUAUFSUAohzKAbjXAthuyCJF6UAHol/iFaHR6nAUsETLHoBAHCQEAUQZDfEJI9Sgb1EyL0QBfBI8N0TwKTIORa6AAjIo1RcC6Eb/hQEi3mUCvSh/Q7g0UFY5H0TQ9MHOjbnWgiLPEqz5pcB7ADYxKNUIK/2OwDIyLUQOtC4AJrvgGC1yfOuIgdibNE2A4PuAFwAIIvK10KYL2amuQYAO3AthIyC7gAAOJodAPDV1Xl0zFMLdtRyB+A3ACCIzx/e3c7Huz9ktYC/DWAHAKVNps/lBZZlXXINAOqav/a0FeiSHUBpV3/Px52LUEqzHYAFRVtfPn66/Wtud39Ir5bOQXP2OK0+23BHQI4ajzaZ8moADhIt38IVAIean+w6oG/rlpw2AZ1RAABFuQhcyNJF/ZePn1wWPo0L8pyvzQ7ARhKeuSDP0CgVYx0BRbtC0pN1aSKDDuWCfEGhUi5WAUAdbS/Ir4uhUOHFdgoAoCgFAA2suCC/+3tYupy3/O+PAgAoqkEBuAWoiXW3FboZ8QhxLsjPX9Rb/p/g/GwMtAMwwuB8r98/jU+9yRewVJzP0y+CFfLq7ZtFq0jL/zoukeSJYNUoAOCr//7n363fAqcKdATECeYv6i3/oXsKoJxXb9+Mh/vkC9jIBXmCcARU1CVN/AEyqEwBlPbPf/y19VsoygV5Ijj7COjRja7uNwDqeJR4J/8qgGsA0IYL8jTnCAiauXsl5vYFcBAFAI25IE8rCgBCcEGe87kGAFCUAgAoSgEAFKUAAIpSAABFuQsIOuGv+bPUqTsAfwcCjvD5w7vbyXX3h8QR4a9B2AFAYpNhcXmBNRZ3uQYAWc1fKtoKcJcCAChKAUBKSxf1NgHccg0gMX8+DNjCDiClLx8/3f4N4bs/pEvrlvM2AVyxA0hmMuIvL7AbACbZAWQyf4FvKwBMUgAARTkCSmPpov7Lx08Ogkr58bc/Xv7n//3r763eCVnYAUA+V7/Z++Nvf1yl/90f+n1grtgB5LDuTN8moHu3uX/3BXYD3KUAIKXX75/mLwt+/O0PSwFuOQICKEoBQEorbgo46J2QlwIAKEoB5LDuANexb69W3xSw+zshNQUAUJQCSGPpct7yHxinAACKUgCZzF/UW/4DkxRAMq/evhkP98kX0AE3BbALvwmc0mUmeyIYsIUCSEziV/bq7ZtFt3UaLdxyBARQlAKArNwUwEaOgCCxu1eDbl8AdykASM9NAaxzagG8fv/0+cO7259//vDOs4pgI4mfy90wHM59cJtrAABFKQCAohQAQFEKAKAoBQBQlNtAIYSffv712x88NXkblKIAoLFH90YP594RSEEKAJp5dCf41QvUAAdxDQDamEz/Fa+ERRQAQFFnF8Cjzaw1ThM//fzry/9r/XYKWTrgTZDORPg7EINrAGW58Ag4Airn84d348vJyRew0bqP15fC7hRALS48As8cAQFf/f63//3mv//H35funB1AIS488siXj59uHyt294f0xA4ASpuM+MsLPG2mS4F2ANabh3LhMY5191kdcXfW/AW+rcCO4kyrBgXgLkOAW+dnY6AdANSxdKq3Xf6vez3xKQCAohQAtDF/UR9h+b/l/4uwFEAVcS488uz1+6fxT3jyBbBFrAKIc3EcTnM35UV/r0KlXJvfA3j9/inUp1DE0o9dAJ3Jp11ckwEQawcAwGkUQC1tLzwSx7rf7PX7wJ3xpyDKuST7yFmQ6Iciwu0AXBs4hwuPLF3OW/5vFy3fmu0AXAeOQNxDBK1mYrgdAHCa+Yt6y/8uuQYApV2SfeRXfEV/xxQAcL8GRH/3WhbAo8sAnz+8czYN55P4h3p01bNh3LkGAFCUIyDYwU8///rtD56avA1YRAHAJo+OMQd32RJe0CMgvyJAfJ8/vBsfqJMvoI6YI6FxAVgikdT8+Rxz5hNE2wx0BMQmzr4hr6BHQMR393yjyKHH0n9jhc+EjNoXwKMdkDkTlrNvWCTgbwBctC8AcnH2ve7f1eunQWoKAKCo0AVg0RSNs29YKvIsCFEAzQ/CAE4WIfdCFAApOPuGzkQvAPFBNOsWbhGWe5wveIJFKQDTA6gjSOJFKQBIZOnsDTLb4YoCACgqQQEEP0Srw9n3S/P/Xb1+AkyKn12BCsA8IZfX75/GB+3kC6gpzqgIVADE5+z71t2UF/2kkOPPQXtMPMEZn1yJf/4zRNsBmEXxOfuGLULNixw7gMEmIJLLFzGywEn3TXmsDftKsfwfEhUA0dytgXTR75HuVBauAF6/f8pSngx7pGSr1ffkMFMD7C7acIp1DWCcYuhMw4dKeqwNx0k0ZiIWQLSSZHceKklBAZMtYgHQt+arb4+1gYtkBWAqApHlyqigBRBwr8Qumq++PdaGJmJmWri7gCb5hQCuuIufINItFILuAOjS7qvvhvcRQQfiFoBlPiPcR0QiYdMsbgGMMLGLa34fEdzKONhCF0DY2iQvj7XhZJEHT+gCGJGxbNlF8/uI4FbSYRa9ACKXJ0sFWX17rA2nCT54ohfAiKSVyxbu4iegvAMscQGQUZDVt8fawJCiAMxAjuCR7hwt/vhJUAAj8u68Kgu1+vZIdzZKnUI5/hSEp8R0JtpDJcU9u0sxqHLvAIbk9VvcitV3kPuI4CJ7/uTYAQw2Af2SzvQny6hOvwMY8pcwiwS5jwg6SJ5MBWAmA/ElSqpMBTCigypmvlD3EVFTH5mTrADMZy7cxU9MuUZdsgIY0Uchs4i7+Gmim7RJcxfQM7cDcUXcE0S6odjPDmDoqJaBsHrKmZQFkK5mge5lzKWUBTCip3IGouksYbIWwEjZdvYNAUHE+etVe8laAABslLgAbAKA0/S3/B9SFwAAW+QuAJsA4ARdLv+H7AUAwGrpC8AmADhUr8v/oYMCGKcDgC36zpAeCiB7CQMZdZA8PRTA4CAIOEDHhz8XnRQAAEv1UwA2AcCOul/+Dz0VwDgdAMxXJDG6KoBuahkIq6ec6aoABgdBwGYVDn8ueiuAcToAGFcqJTosgM4qGgiiv2zpsAAGB0HAKnUOfy76LIBxOgC4VTAZui2ALusaaKLXPOm2AAYHQcBs1Q5/LnougHE6ALgomwadF8B4dZf91oFn4znQ8fJ/6L4Aht6/P+A43adH/wUwziYAKiueACUKwEEQcKvy4c9FiQIYdADwLek/1CmAocw3CmxUJysKFcA4mwCow3y/qFUADoIAhz/PahXAoAOgNun/UrkCGOp9x8AcBZOhYgGMswmAXpndV4oWgIMgqMbhz62iBTDoAKhE+t9VtwAGHQA1SP9HShfAJB0A2ZnFI6oXQOXyB4onQPUCGBwEQb8c/oxTAMOgA6BH0n+SAvhKB0BPpP8cCuBPOgD6IP1nUgDf0AGQnfSfTwEsowMgMjN0EQVwbXKBYIRBTJNz0/L/igK4QwdAOtJ/BQVwnw6ARKT/OgrgIR0AKUj/1RTAGB0AwUn/LRTABB0AYUn/jRTANB0AAUn/7RTALDoAQpH+u1AAc+kACEL670UBLKADoDnpvyMFsIwOgIak/74UwGI6AJqQ/rtTAGvoADiZ9D+CAlhJB8BppP9Bvvvh919av4fE5qS8oQmrmWKHsgPYZM7IsxWAdaT/0RTAVjoAjiD9T6AAdqADYF/S/xwKYB86APYi/U/jIvDOjF1YzfQ5mR3AzmwFYB3pfz4FsD8dAEtJ/yYcAR1lZsQb0xRnpjRkB3CUmePVVoDKpH9bCuBAOgBGSP/mHAGdwUCHl8yIIOwAzmArAM+kfxwK4CQ6AAbpH4wjoLOZANRk5AdkB3A2WwEKkv4x2QG0MT/fTQlSM9QjUwAtWRbRNyM8OAXQmPURXTKwU3ANoLH5o99VAbKQ/lnYAURhztABwzgXBRDIojW++UMoRm9GCiAcayjSMWiTUgARWUyRhbGamgKIy9QiMuOzAwogtKV3/phmnMCw7IYCSMBSiziMxp4ogBysuWjOIOyPAsjEDKQJA69XCiAfs5HTGGx9UwAprfizEGYmixhjFSiAxExRjmBc1aEA0jNd2YuxVI0C6MS6vxVq9jIYPIUpgK6YySxiwBSnADpkVjPJIGFQAB1b/QAZk7xjRgUvKYDOmfBcGAncUgAlbHmcpPmfmq+eEQqgkI1PFRYHifiumUMBlCMa+ub7ZT4FUNTGmBgkRTC+UFZQANVtD45BdjTiu2MjBcAw7BQlgzQ5hS+LvSgA/rRXsgzC5QC+HXanALhjx6wZxM0GvggOpQAYs28ADTJoBp85p1EATNs9kp7JpsHHSzsKgAWOi6qLIoHlYyQIBcAaR0fYsw6yzGdFWAqArU4LuGdhk85HQS4KgN2cH3+PHBSL3f8DqUYBcIg4WdkNoc/uFADH0gQbyX2OowA4lT6YJPE5jQKgGWXwTOjThAIgilJ9IPGJQAEQVzeVIO6JSQGQT9hiEPTkogDo0EENId/pjAIAKOr71m8AgDYUAEBRCgCgKAUAUJQCAChKAQAUpQAAilIAAEUpAICiFABAUQoAoCgFAFCUAgAoSgEAFKUAAIpSAABFKQCAohQAQFEKAKAoBQBQlAIAKEoBABSlAACKUgAARSkAgKIUAEBRCgCgKAUAUJQCAChKAQAUpQAAilIAAEUpAICiFABAUf8PPlJ3S8X3XK0AAAAASUVORK5CYII=">
+<title>AGRoP — Animal Genomic Resources of Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --green:#0b3d2e;--green2:#10513c;--teal:#147a68;--gold:#c2a13a;--gold2:#e3c86e;
+ --sand:#f4f0e5;--paper:#fcfaf5;--ink:#1d2822;--muted:#5d6a62;--faint:#84908a;
+ --line:#e3dcc9;--line2:#efe9d9;--card:#fff;
+ --shadow:0 1px 2px rgba(11,61,46,.04),0 10px 30px rgba(11,61,46,.06);
+ --shadow-lg:0 2px 4px rgba(11,61,46,.05),0 24px 54px rgba(11,61,46,.12);
+ --r:18px;
+}
+*{box-sizing:border-box}html{scroll-behavior:auto}
+/* long single-page portal: jumps must be instant, not a slow smooth-scroll */
+section,header{scroll-margin-top:78px}
+button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active{opacity:.82}
+.clickrow{cursor:pointer}.clickrow:hover td{background:var(--paper)}
+.rowgo{color:var(--gold);font-weight:700;margin-left:6px}
+button.stat{background:none;border:0;border-right:1px solid var(--line2);text-align:left;font:inherit;width:100%}
+button.stat:hover{background:var(--paper)}button.stat .go{display:block;color:var(--teal);font-size:11.5px;font-weight:700;margin-top:8px;letter-spacing:0;text-transform:none}
+.legend button{background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12.5px;color:var(--muted);font-weight:600;min-height:34px}
+.legend button:hover{border-color:var(--gold);color:var(--green)}
+.legend button:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+.mile .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.mile .open{background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;min-height:38px}
+.cardgo{display:block;color:var(--teal);font-weight:700;font-size:13px;margin-top:14px}
+.clearbtn{background:none;border:0;color:var(--teal);font-weight:700;font-size:13px;padding:8px 2px;text-decoration:underline;text-underline-offset:3px}
+.morebtn{background:var(--gold);color:#26200a;border:0;border-radius:11px;padding:11px 18px;font-weight:700;font-size:14px;min-height:44px;margin-top:16px}
+button.mainphoto{padding:0;cursor:pointer;text-align:left;font:inherit}
+.mainphoto .caption{position:absolute;left:20px;bottom:20px;background:rgba(9,48,36,.9);padding:11px 16px;border-radius:12px;font-size:12px;color:#b9cec1;border:1px solid rgba(227,200,110,.25);display:block}
+.mainphoto .caption b{font-family:"Source Serif 4",serif;font-size:18px;font-weight:600;display:block;color:#fff;line-height:1.2}
+.mainphoto .caption i{font-style:normal;color:var(--gold2);font-weight:700;display:block;margin-top:4px}
+button.orbit{padding:0;overflow:hidden;cursor:pointer}button.orbit img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+button.orbit:hover,button.mainphoto:hover{outline:2px solid var(--gold2);outline-offset:2px}
+.toolsteps{margin:0;padding:0;list-style:none}.toolsteps li{padding:13px 0;border-bottom:1px solid var(--line2);font-size:14.5px;line-height:1.7;color:var(--muted)}.toolsteps li:last-child{border:0}.toolsteps b{color:var(--green)}
+body{margin:0;font-family:"Public Sans",-apple-system,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:16px;line-height:1.65;letter-spacing:-.003em;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-width:100%}
+a{color:var(--teal);text-decoration-color:rgba(20,122,104,.35);text-underline-offset:3px}
+a:hover{color:var(--green)}
+::selection{background:rgba(194,161,58,.32)}
+h1,h2,h3,.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:500;line-height:1.14;letter-spacing:-.012em;margin:0}
+.wrap{max-width:1180px;margin:auto;padding:0 28px}
+.mono{font-family:"IBM Plex Mono",monospace}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(11,61,46,.97);color:#fff;backdrop-filter:blur(10px);border-bottom:1px solid rgba(227,200,110,.18)}
+.navin{display:flex;align-items:center;gap:26px;min-height:66px}
+.logo{display:flex;align-items:center;gap:11px;background:none;border:0;color:#fff;text-align:left;padding:6px 0}
+.mark{width:40px;height:40px;border:1px solid rgba(227,200,110,.75);border-radius:50%;display:grid;place-items:center;color:var(--gold2);flex:none}
+.logo b{font-family:"Source Serif 4",serif;font-weight:600;font-size:23px;letter-spacing:.01em;line-height:1;display:block}
+.logo small{display:block;font-size:8px;letter-spacing:.19em;text-transform:uppercase;color:#a9c2b4;margin-top:4px;font-weight:600}
+.navlinks{display:flex;gap:2px;margin-left:auto}
+.navlinks button{background:none;border:0;color:#d5e3da;padding:8px 12px;border-radius:99px;font-weight:600;font-size:14px;transition:.18s}
+.navlinks button:hover{background:rgba(255,255,255,.1);color:#fff}
+.livepill{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(227,200,110,.55);color:var(--gold2);border-radius:99px;padding:6px 12px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;white-space:nowrap}
+.livepill i{width:6px;height:6px;border-radius:50%;background:#5fd6a2}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(900px 520px at 85% -10%,#14573f 0%,transparent 60%),var(--green);color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(227,200,110,.16) 1px,transparent 1.3px);background-size:28px 28px;opacity:.5;mask-image:linear-gradient(180deg,#000,transparent 78%)}
+.herogrid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;padding:72px 28px 68px;align-items:center}
+.eyebrow{color:var(--gold2);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(36px,4.4vw,56px);font-weight:500;margin:20px 0 18px;max-width:12.5em}
+.hero h1 em{color:var(--gold2);font-style:italic}
+.hero p.lede{font-size:17.5px;line-height:1.7;color:#c8dbd0;max-width:540px;margin:0 0 30px}
+.searchbox{position:relative;max-width:600px}
+.searchrow{display:flex;background:#fff;border-radius:14px;padding:5px;box-shadow:0 20px 44px rgba(0,0,0,.28)}
+.searchrow input{flex:1;border:0;outline:0;padding:11px 15px;font-size:15.5px;min-width:0;color:var(--ink);background:transparent}
+.searchrow input::placeholder{color:var(--faint)}
+.searchrow button{background:var(--gold);border:0;border-radius:10px;padding:11px 22px;font-weight:700;font-size:14.5px;color:#26200a;transition:.18s}
+.searchrow button:hover{background:var(--gold2)}
+.results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;color:var(--ink);border-radius:14px;box-shadow:0 28px 60px rgba(0,0,0,.32);overflow:hidden;display:none;z-index:20}
+.results.open{display:block}
+.result{display:flex;gap:13px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line2);padding:11px 15px;font-size:15px}
+.result:hover{background:var(--sand)} .result img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.result small{display:block;color:var(--muted);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px;align-items:center}
+.chips span{font-size:12.5px;color:#93b0a1;margin-right:2px}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:#e6efe9;border-radius:99px;padding:7px 14px;font-size:13px;font-weight:600;transition:.18s}
+.chip:hover{border-color:var(--gold2);color:var(--gold2)}
+.heronote{margin-top:26px;font-size:12.5px;color:#8fae9e;display:flex;gap:9px;align-items:baseline;max-width:520px;line-height:1.6}
+.heronote b{color:#c8dbd0}
+.collage{position:relative;min-height:480px}
+.mainphoto{position:absolute;inset:0 44px 34px 0;border-radius:200px 200px 20px 20px;overflow:hidden;border:1px solid rgba(227,200,110,.5);box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.mainphoto img{width:100%;height:100%;object-fit:cover}
+.mainphoto figcaption{position:absolute;left:20px;bottom:20px;background:rgba(9,48,36,.9);backdrop-filter:blur(6px);padding:11px 16px;border-radius:12px;font-size:12px;color:#b9cec1;border:1px solid rgba(227,200,110,.25)}
+.mainphoto figcaption b{font-family:"Source Serif 4",serif;font-size:18px;font-weight:600;display:block;color:#fff;line-height:1.2}
+.orbit{position:absolute;border-radius:50%;object-fit:cover;border:4px solid var(--green);outline:1px solid rgba(227,200,110,.8);box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.o1{width:132px;height:132px;right:0;top:30px}.o2{width:106px;height:106px;right:20px;bottom:82px}.o3{width:84px;height:84px;left:-14px;bottom:2px}
+.dnaseq{position:absolute;right:4px;bottom:10px;color:rgba(227,200,110,.85);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.28em}
+
+/* ---------- stats ---------- */
+.stats{background:#fff;border-bottom:1px solid var(--line)}
+.statsgrid{display:grid;grid-template-columns:repeat(6,1fr)}
+.stat{padding:26px 20px 24px;border-right:1px solid var(--line2)} .stat:last-child{border:0}
+.stat b{font-family:"Source Serif 4",serif;font-size:30px;font-weight:500;color:var(--green);display:block;line-height:1.05;letter-spacing:-.02em}
+.stat b small{font-size:16px;color:var(--gold)}
+.stat i{display:block;width:24px;height:2px;background:var(--gold);margin:12px 0 9px}
+.stat span{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink);font-weight:700;line-height:1.45}
+.stat em{display:block;font-style:normal;font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.45}
+
+section{padding:80px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:44px;margin-bottom:42px}
+.sec-head h2{font-size:clamp(29px,3.2vw,40px);color:var(--green);margin-top:14px;max-width:15em}
+.sec-head p{color:var(--muted);max-width:410px;margin:0;font-size:15.5px;line-height:1.7}
+.kicker{color:var(--teal);letter-spacing:.19em;text-transform:uppercase;font-size:11px;font-weight:700;display:flex;align-items:center;gap:11px}
+.kicker:before{content:"";width:24px;height:1px;background:var(--gold)}
+
+/* ---------- circles ---------- */
+.circles{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 24px}
+.circle{background:none;border:0;text-align:center;padding:0;display:block}
+.circle .ring{display:block;width:100%;aspect-ratio:1;border-radius:50%;padding:5px;border:1px solid var(--line);transition:.25s;overflow:hidden}
+.circle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.circle:hover .ring{border-color:var(--gold);transform:translateY(-4px);box-shadow:var(--shadow)}
+.circle b{display:block;margin-top:13px;font-family:"Source Serif 4",serif;font-weight:600;font-size:17.5px;color:var(--green);line-height:1.2}
+.circle small{color:var(--faint);font-size:12px}
+
+/* ---------- explorer ---------- */
+#explorer{background:var(--sand);border-block:1px solid var(--line2)}
+.controls{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:24px;box-shadow:var(--shadow)}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:15px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 17px;font-weight:600;font-size:14px;color:var(--muted);transition:.18s;min-height:40px}
+.tab:hover{border-color:var(--gold);color:var(--green)}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.filterrow{display:grid;grid-template-columns:1fr 220px 200px;gap:11px}
+.filterrow input,.filterrow select,select.sel{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 14px;background:var(--paper);color:var(--ink);min-height:46px;font-size:14.5px}
+.filterrow input:focus,.filterrow select:focus,select.sel:focus{outline:2px solid rgba(194,161,58,.55);outline-offset:0;border-color:var(--gold)}
+.countline{color:var(--muted);margin:0 0 18px;font-size:14px}.countline b{color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:left;padding:0;transition:.25s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#d3c28d}
+.card .ph{display:block;height:190px;position:relative;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.card:hover .ph img{transform:scale(1.04)}
+.catbadge{position:absolute;top:13px;left:13px;background:rgba(9,48,36,.9);color:#e9f1ec;padding:5px 11px;border-radius:99px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+.card .bd{padding:21px 22px 22px;flex:1;display:flex;flex-direction:column}
+.card h3{font-size:23px;font-weight:600;color:var(--green)} .sci{font-style:italic;color:var(--faint);font-size:13px;margin:3px 0 10px;font-family:"Source Serif 4",serif}
+.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px}
+.poprow{display:flex;justify-content:space-between;gap:12px;background:var(--sand);border:1px solid var(--line2);border-radius:11px;padding:10px 13px;margin-bottom:15px;font-size:12.5px}
+.poprow b{color:var(--green);font-size:14px}.poprow span{color:var(--faint);text-align:right;line-height:1.4}
+.meta{display:flex;gap:20px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line2)}
+.meta div b{display:block;font-size:16.5px;color:var(--green);line-height:1.2} .meta div span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);font-weight:700}
+.bar{display:block;height:6px;background:#eae3d0;border-radius:99px;overflow:hidden;margin:7px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
+.barlab{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;line-height:1.35}
+.badge:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.st-W{background:#ddefe4;color:#11603e}.st-G{background:#f6e9c0;color:#7d5c00}.st-M{background:#e0ebf0;color:#2b5f73}.st-N{background:#f1e2dc;color:#8f4430}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--muted)}
+
+/* ---------- panels / data ---------- */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);min-width:0}
+.panel h3.t{font-size:22px;font-weight:600;color:var(--green);margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:13.5px;margin:0 0 20px;line-height:1.65}
+table.data{width:100%;border-collapse:collapse;font-size:14.5px}
+table.data th{text-align:left;font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);padding:10px 10px;border-bottom:1.5px solid var(--line);font-weight:700}
+table.data td{padding:12px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+table.data tr:last-child td{border-bottom:0}
+table.data td.n{font-variant-numeric:tabular-nums;text-align:right;font-weight:600;color:var(--green);white-space:nowrap}
+table.data th.n{text-align:right}
+.srcnote{font-size:12px;color:var(--faint);line-height:1.65;margin:18px 0 0}
+.srcnote a{font-weight:600}
+.covergrid{display:grid;grid-template-columns:1.55fr .75fr;gap:24px;align-items:start}
+.covrow{display:grid;grid-template-columns:158px 1fr 76px;gap:15px;align-items:center;padding:9px 4px;border:0;border-bottom:1px solid var(--line2);width:100%;background:none;text-align:left;border-radius:6px}
+.covrow:hover{background:var(--paper)}
+.covrow:last-child{border-bottom:0}.covrow b{color:var(--green);font-size:14px;font-weight:600}
+.covtrack{height:14px;background:#f0e9d8;border-radius:5px;overflow:hidden;display:flex}
+.covtrack i{display:block;height:100%}
+.covrow .c{font-size:12px;color:var(--faint);text-align:right;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:12.5px;color:var(--muted);font-weight:600}
+.legend span:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:7px;vertical-align:-1px}
+.insight{background:linear-gradient(160deg,#0e4a37,var(--green));color:#c4d8cc;border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+.insight h3{color:#fff;font-size:23px;margin:12px 0 12px;line-height:1.3}
+.insight .big{font-family:"Source Serif 4",serif;font-size:52px;font-weight:500;color:var(--gold2);line-height:1;letter-spacing:-.02em}
+.insight p{font-size:14.5px;line-height:1.7;margin:0}
+.insight button{background:var(--gold);border:0;border-radius:11px;padding:12px 19px;font-weight:700;font-size:14px;color:#26200a;margin-top:22px}
+.insight button:hover{background:var(--gold2)}
+
+/* ---------- milestones ---------- */
+.miles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.mile .yr{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--teal);font-weight:500;letter-spacing:.14em}
+.mile h3{font-size:19px;font-weight:600;color:var(--green);margin:11px 0 8px;line-height:1.3}
+.mile p{color:var(--muted);font-size:13.5px;line-height:1.68;margin:0 0 14px}
+.mile a{font-size:12.5px;font-weight:700}
+
+/* ---------- traits ---------- */
+#traits{background:radial-gradient(800px 460px at 100% 0%,#14573f 0%,transparent 58%),var(--green);color:#fff}
+#traits .sec-head h2{color:#fff}#traits .sec-head p{color:#aec6b8}
+.traitbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.traitbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);color:#e2ede6;border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;min-height:42px;transition:.18s}
+.traitbtn:hover{border-color:var(--gold2)}
+.traitbtn.active{background:var(--gold);color:#26200a;border-color:var(--gold);font-weight:700}
+.traitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:16px 18px;text-align:left;color:#fff;display:flex;gap:14px;align-items:center;transition:.18s}
+.tcard:hover{border-color:rgba(227,200,110,.7);background:rgba(255,255,255,.09)}
+.tcard img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none}
+.tcard b{font-family:"Source Serif 4",serif;font-weight:600;font-size:17.5px;display:block;line-height:1.25}
+.tcard small{color:#a4bfb0;display:block;font-size:12px;line-height:1.5}
+.tcard .g{color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+
+/* ---------- compare / regions ---------- */
+.twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-bottom:20px}
+.vscircle{width:44px;height:44px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-family:"Source Serif 4",serif;font-style:italic;font-weight:600;color:#26200a;font-size:15px}
+.cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top;overflow-wrap:break-word;line-height:1.6}
+.cmp th{font-family:"Source Serif 4",serif;font-size:20px;color:var(--green);font-weight:600}
+.cmp td:first-child{color:var(--faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;width:24%;padding-top:16px}
+.regionbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.region{border:1px solid var(--line);background:var(--paper);border-radius:13px;padding:14px 15px;text-align:left;transition:.18s}
+.region:hover{border-color:var(--gold)}
+.region b{font-family:"Source Serif 4",serif;font-weight:600;font-size:16.5px;color:var(--green);display:block;line-height:1.25}.region small{color:var(--faint);font-size:11.5px}
+.region.active{background:var(--green);border-color:var(--green)} .region.active b{color:#fff}.region.active small{color:#a4bfb0}
+.pillrow{display:flex;flex-wrap:wrap;gap:7px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:600;font-size:13.5px;min-height:38px;transition:.18s}
+.pill:hover{border-color:var(--gold);color:var(--green)}
+
+/* ---------- tools ---------- */
+#tools{background:var(--sand);border-block:1px solid var(--line2)}
+.toolgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tool{background:var(--green);color:#bcd2c5;border-radius:var(--r);padding:26px;text-align:left;border:0;min-height:216px;display:flex;flex-direction:column;box-shadow:var(--shadow);transition:.22s}
+.tool:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.tool:nth-child(2){background:#10513c}.tool:nth-child(3){background:#0e4a44}.tool:nth-child(4){background:#574709}
+.tool .num{font-family:"IBM Plex Mono",monospace;color:var(--gold2);font-size:11.5px;letter-spacing:.2em;display:flex;justify-content:space-between;gap:8px}
+.tool .tag{font-family:"Public Sans",sans-serif;letter-spacing:.1em;font-size:9.5px;font-weight:700;border:1px solid rgba(255,255,255,.35);padding:3px 8px;border-radius:99px;color:#e6efe9}
+.tool h3{color:#fff;font-size:23px;font-weight:600;margin:34px 0 9px}.tool p{margin:0;font-size:13.5px;line-height:1.68}
+.tool .go{margin-top:auto;padding-top:18px;color:var(--gold2);font-weight:700;font-size:13px}
+.minitools{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-top:14px}
+.minitool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px 12px;font-weight:700;color:var(--green);text-align:center;font-size:13.5px;transition:.18s}
+.minitool:hover{border-color:var(--gold)}
+.minitool small{display:block;color:var(--faint);font-weight:500;font-size:11.5px;margin-top:4px;line-height:1.45}
+
+/* ---------- chat ---------- */
+.chatgrid{display:grid;grid-template-columns:.88fr 1.12fr;gap:52px;align-items:center}
+.chat{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-lg)}
+.chathead{background:var(--green);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:center;font-size:15px}
+.chathead .dot{width:9px;height:9px;background:#5fd6a2;border-radius:50%}
+.chatlog{height:330px;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.msg{max-width:88%;padding:13px 16px;border-radius:16px;font-size:14.5px;line-height:1.68}
+.msg.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.me{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:5px}
+.msg button{color:var(--teal);background:none;border:0;font-weight:700;padding:5px 0 0;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.askrow{display:flex;gap:9px;padding:14px;border-top:1px solid var(--line)}
+.askrow input{flex:1;border:1px solid var(--line);border-radius:11px;padding:11px 14px;min-width:0;font-size:14.5px}
+.askrow button{background:var(--green);color:#fff;border:0;border-radius:11px;padding:11px 19px;font-weight:700;font-size:14px}
+.qbtn{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 17px;margin-bottom:9px;font-weight:600;font-size:14.5px;color:var(--green);transition:.18s;box-shadow:var(--shadow)}
+.qbtn:hover{border-color:var(--gold)}
+
+/* ---------- sources ---------- */
+.srcgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.src{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.src h3{font-size:18px;font-weight:600;color:var(--green);margin-bottom:12px}
+.src ul{margin:0;padding:0;list-style:none}
+.src li{font-size:13.5px;line-height:1.65;color:var(--muted);padding:9px 0;border-bottom:1px solid var(--line2)}
+.src li:last-child{border:0}
+.src li a{font-weight:600}
+
+/* ---------- detail ---------- */
+.crumbs{display:flex;gap:7px;align-items:center;flex-wrap:wrap;padding:26px 0 22px;color:var(--faint);font-size:13.5px}
+.crumbs button{background:none;border:0;color:var(--teal);font-weight:700;padding:5px 3px;font-size:13.5px}
+.detailhero{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding-bottom:52px}
+.detailhero .photo{border-radius:22px;overflow:hidden;height:430px;position:relative;box-shadow:var(--shadow-lg)}
+.detailhero .photo img{width:100%;height:100%;object-fit:cover}
+.detailhero h1{font-size:clamp(34px,4vw,50px);color:var(--green);margin:14px 0 6px}
+.detailhero .lede{color:var(--muted);font-size:16.5px;line-height:1.72;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 20px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:var(--shadow)}
+.kpi b{font-family:"Source Serif 4",serif;font-size:24px;font-weight:600;color:var(--green);display:block;line-height:1.15;overflow-wrap:break-word}
+.kpi span{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);font-weight:700;display:block;margin-top:5px;line-height:1.45}
+.kpi em{font-style:normal;font-size:11px;color:var(--faint);display:block;margin-top:2px}
+.breedrow{display:grid;grid-template-columns:64px 1.35fr 1fr 1fr auto;gap:19px;align-items:center;width:100%;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:11px;text-align:left;box-shadow:var(--shadow);transition:.2s}
+.breedrow:hover{border-color:#d3c28d;box-shadow:var(--shadow-lg)}
+.breedrow img{width:64px;height:64px;border-radius:50%;object-fit:cover}
+.breedrow h3{font-size:20px;font-weight:600;color:var(--green)} .breedrow small{color:var(--muted);font-size:12.5px;line-height:1.55}
+.arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--green);font-size:17px;flex:none}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:13px 0;border-bottom:1px solid var(--line2);font-size:14.5px;line-height:1.68}
+.facts div:last-child{border:0}
+.facts dt{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--faint);font-weight:700;padding-top:4px}
+.facts dd{margin:0}
+.evidence{background:var(--sand);border:1px solid var(--line2);border-radius:14px;padding:20px 22px;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.evidence a{font-weight:700}
+.btn{background:var(--green);color:#fff;border:0;border-radius:11px;padding:12px 20px;font-weight:700;font-size:14px;min-height:46px}
+.btn.gold{background:var(--gold);color:#26200a}.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold)}
+footer{background:var(--green);color:#a4bfb0;padding:66px 0 38px}
+footer .motto{font-family:"Source Serif 4",serif;font-size:clamp(25px,3.2vw,38px);font-weight:500;color:#fff;max-width:820px;line-height:1.32;letter-spacing:-.01em}
+footer .motto em{color:var(--gold2)}
+.footgrid{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);margin-top:42px;padding-top:26px;font-size:13px;line-height:1.7}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:13px;z-index:99;transition:.3s;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center;font-size:14px;line-height:1.6}
+#toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+.herogrid>*,.twocol>*,.covergrid>*,.chatgrid>*,.grid>*,.detailhero>*,.srcgrid>*,.miles>*{min-width:0}
+@media(max-width:1020px){
+ .herogrid,.covergrid,.chatgrid,.detailhero{grid-template-columns:1fr}
+ .collage{min-height:400px;max-width:560px}
+ .statsgrid{grid-template-columns:repeat(3,1fr)}.stat{border-bottom:1px solid var(--line2)}
+ .circles{grid-template-columns:repeat(4,1fr)}
+ .grid,.traitgrid,.miles,.srcgrid{grid-template-columns:repeat(2,1fr)}
+ .toolgrid{grid-template-columns:repeat(2,1fr)}.minitools{grid-template-columns:repeat(3,1fr)}
+ .twocol{grid-template-columns:minmax(0,1fr)}.navin{flex-wrap:wrap;gap:4px 14px;padding-top:8px;padding-bottom:10px}.navlinks{display:flex;order:3;width:100%;flex-wrap:wrap;margin-left:0;gap:2px}.navlinks button{padding:8px 11px;font-size:13.5px;min-height:38px}.livepill{margin-left:auto}section,header{scroll-margin-top:132px}
+}
+@media(max-width:640px){
+ .wrap{padding:0 18px}section{padding:56px 0}.herogrid{padding:46px 18px 52px;gap:40px}
+ .grid,.traitgrid,.toolgrid,.miles,.srcgrid{grid-template-columns:1fr}
+ .circles{grid-template-columns:repeat(3,1fr);gap:20px 15px}.circle b{font-size:15.5px}
+ .filterrow{grid-template-columns:1fr}.statsgrid{grid-template-columns:repeat(2,1fr)}
+ .kpis{grid-template-columns:repeat(2,1fr)}
+ .breedrow{grid-template-columns:54px 1fr auto;gap:14px;padding:14px 16px}.breedrow .hideS{display:none}.breedrow img{width:54px;height:54px}
+ .sec-head{display:block;margin-bottom:32px}.sec-head p{margin-top:14px}
+ .collage{min-height:340px}.o1{width:98px;height:98px}.o2{width:82px;height:82px}.o3{width:70px;height:70px}
+ .covrow{grid-template-columns:112px 1fr 58px;gap:10px}.covrow b{font-size:13px}
+ .regionbtns{grid-template-columns:repeat(2,1fr)}.minitools{grid-template-columns:repeat(2,1fr)}
+ .detailhero .photo{height:300px}.detailhero{gap:32px}
+ .vs{grid-template-columns:minmax(0,1fr)}.vscircle{margin:auto}
+ .logo small{display:none}.panel{padding:22px 18px}
+ .facts div{grid-template-columns:1fr;gap:3px}
+ table.data td,table.data th{padding:11px 6px}
+ .livepill{font-size:9.5px;padding:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+/* Published copy: photos ship as text-encoded assets (assets/*.b64) and are
+   swapped in lazily as they approach the viewport. */
+(function(){
+ var cache={};
+ function load(img){
+  var p=img.getAttribute('data-asset'); if(!p) return;
+  if(!cache[p]) cache[p]=fetch(p+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    .then(function(t){return 'data:image/'+(p.slice(-4)==='.png'?'png':'jpeg')+';base64,'+t.replace(/\s+/g,'');});
+  cache[p].then(function(u){img.src=u;}).catch(function(){});
+ }
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+   es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target);}});
+ },{rootMargin:'800px 0px'}):null;
+ function prep(img){
+  var s=img.getAttribute('src');
+  if(!s||s.indexOf('assets/')!==0) return;
+  img.setAttribute('data-asset',s); img.removeAttribute('src');
+  if(io) io.observe(img); else load(img);
+ }
+ function scan(root){
+  if(root.tagName==='IMG') prep(root);
+  if(root.querySelectorAll) Array.prototype.forEach.call(root.querySelectorAll('img'),prep);
+ }
+ new MutationObserver(function(ms){
+  ms.forEach(function(m){
+   Array.prototype.forEach.call(m.addedNodes,function(n){if(n.nodeType===1)scan(n);});
+   if(m.type==='attributes'&&m.target.tagName==='IMG') prep(m.target);
+  });
+ }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+})();
+</script>
+</head>
+<body>
+<nav><div class="wrap navin">
+<button class="logo" onclick="goHome('top')" aria-label="AGRoP home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c10 4 0 14 10 18M17 3C7 7 17 17 7 21M8.5 6h7M8 12h8M8.5 18h7"/></svg></span><span><b>AGRoP</b><small>Animal Genomic Resources of Pakistan</small></span></button>
+<div class="navlinks">
+<button onclick="goHome('explorer')">Species</button><button onclick="goHome('national')">National Data</button><button onclick="goHome('research')">Genomics</button><button onclick="goHome('traits')">Traits</button><button onclick="goHome('tools')">Tools</button><button onclick="goHome('assistant')">Assistant</button><button onclick="goHome('sources')">Sources</button>
+</div><span class="livepill"><i></i>National archive</span>
+</div></nav>
+
+<main id="homeView">
+<header class="hero"><div class="wrap herogrid">
+<div>
+<div class="eyebrow">A National Archive of Animal Genomes</div>
+<h1>Pakistan's animal genetic diversity, <em>decoded genome by genome.</em></h1>
+<p class="lede">Livestock, poultry, wildlife and companion animals — with real census populations, recognised breeds, and the genetics research actually published on each one.</p>
+<div class="searchbox">
+<div class="searchrow"><input id="heroSearch" placeholder="Search a breed, animal, region or trait…" autocomplete="off" aria-label="Search AGRoP"><button onclick="heroGo()">Search</button></div>
+<div class="results" id="heroResults"></div>
+</div>
+<div class="chips"><span>Try</span>
+<button class="chip" onclick="quick('Sahiwal')">Sahiwal cattle</button>
+<button class="chip" onclick="quick('Nili-Ravi')">Nili-Ravi buffalo</button>
+<button class="chip" onclick="quick('Markhor')">Markhor</button>
+<button class="chip" onclick="quick('Indus River Dolphin')">Indus dolphin</button>
+<button class="chip" onclick="quick('Khaki Campbell')">Ducks</button>
+<button class="chip" onclick="quick('Rhesus')">Monkeys</button>
+<button class="chip" onclick="quick('Himalayan Monal')">Wild birds</button></div>
+<p class="heronote"><span>◆</span><span><b>Every figure is sourced.</b> PBS Agricultural Census 2024, Pakistan Economic Survey 2025–26, IUCN and peer-reviewed genomics papers. Last updated 21 December 2026.</span></p>
+</div>
+<div class="collage">
+<button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor</b>Capra falconeri · National animal · IUCN Near Threatened<i>Open markhor records →</i></span></button>
+<button class="orbit o1" onclick="openSpecies('cattle')" aria-label="Open the Cattle records"><img src="assets/cattle.jpg" alt="Sahiwal cattle" decoding="async"></button>
+<button class="orbit o2" onclick="openSpecies('leopard')" aria-label="Open the Snow Leopard records"><img src="assets/leopard.jpg" alt="Snow leopard" decoding="async"></button>
+<button class="orbit o3" onclick="openSpecies('dolphin')" aria-label="Open the Indus River Dolphin record"><img src="assets/dolphin.jpg" alt="Indus river dolphin" decoding="async"></button>
+<div class="dnaseq">ATG · CGA · TTC · GGA</div>
+</div>
+</div></header>
+
+<div class="stats"><div class="wrap statsgrid" id="statsGrid"></div></div>
+
+<section><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Genomes by Species</div><h2>Start with an animal. Follow its genome.</h2></div>
+<p>One path through the whole archive — animal, then breeds and populations, then the published genetics work on each record.</p></div>
+<div class="circles" id="circles"></div>
+</div></section>
+
+<section id="explorer"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Species Explorer</div><h2>What has been studied — and what hasn't?</h2></div>
+<p>Research status means documented evidence only: whole-genome data, SNP/GWAS studies, marker studies, or no published genome record found.</p></div>
+<div class="controls">
+<div class="tabs" id="tabs"></div>
+<div class="filterrow">
+<input id="exSearch" placeholder="Search breed, region or trait — e.g. Beetal, Cholistan, milk…" aria-label="Filter species">
+<select id="exStatus" aria-label="Research status"><option value="">All research statuses</option><option>Whole-genome data</option><option>SNP / GWAS studies</option><option>Marker studies</option><option>No genome record found</option></select>
+<select id="exSort" aria-label="Sort"><option value="coverage">Most research first</option><option value="gap">Biggest gap first</option><option value="name">Name A–Z</option><option value="breeds">Most breeds</option></select>
+</div></div>
+<p class="countline" id="countLine"></p><p style="margin:-10px 0 14px"><button class="clearbtn" onclick="clearFilters()">Clear search &amp; filters</button></p>
+<div class="grid" id="speciesGrid"></div>
+</div></section>
+
+<section id="national"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">National Data</div><h2>Pakistan's animals, counted.</h2></div>
+<p>The PBS 7th Agricultural Census 2024 is the new official baseline. Economic Survey figures are projections from earlier censuses — we show both, clearly labelled, never merged.</p></div>
+<div class="twocol">
+<div class="panel"><h3 class="t">Livestock population</h3><p class="sub">Million head. Census counts beside the Survey's projected series.</p>
+<div id="popTable"></div>
+<p class="srcnote">Sources: PBS 7th Agricultural Census 2024 (251.3 million livestock in total), reported in the <a href="https://www.finance.gov.pk/survey/chapter_26/2_Agriculture.pdf" target="_blank" rel="noopener">Pakistan Economic Survey 2025–26, Chapter 2</a> and <a href="https://www.wealthpk.pk/news/32426042" target="_blank" rel="noopener">PBS National Report coverage</a>. Survey projections are estimated from 1996 &amp; 2006 inter-census growth.</p></div>
+<div class="panel"><h3 class="t">What they produce</h3><p class="sub">Pakistan Economic Survey 2025–26. Livestock is 62.4% of agriculture value addition and 14.6% of GDP, supporting over 8 million rural families.</p>
+<div id="prodTable"></div>
+<p class="srcnote">Production parameters are pending reconciliation with the 2024 census, as the Survey itself notes. Wildlife context: Pakistan holds roughly 174–195 mammal taxa and 662–668 bird species depending on source and year (<a href="https://portals.iucn.org/library/sites/library/files/documents/2000-081.pdf" target="_blank" rel="noopener">Biodiversity Action Plan / IUCN</a>).</p></div>
+</div></div></section>
+
+<section id="coverage" style="padding-top:8px"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Research Coverage</div><h2>The national picture, in one glance.</h2></div>
+<p>Counted from the records in this portal and the published studies behind them — so a student can see exactly where new science is waiting.</p></div>
+<div class="covergrid">
+<div class="panel"><div id="covChart"></div>
+<div class="legend"><button style="--c:#147a68" onclick="filterStatus('Whole-genome data')">Whole-genome data</button><button style="--c:#c2a13a" onclick="filterStatus('SNP / GWAS studies')">SNP / GWAS</button><button style="--c:#7fa8b8" onclick="filterStatus('Marker studies')">Marker studies</button><button style="--c:#f0e9d8" onclick="filterStatus('No genome record found')">No genome record found</button></div>
+<p class="srcnote">Tap a colour to filter the Species Explorer by that research status.</p>
+<p class="srcnote">“No published genome record found” means none was found in the public literature reviewed for this portal (December 2026) — not proof that unpublished work does not exist. Tap any row to open that animal.</p></div>
+<aside class="insight" id="insightBox"></aside>
+</div></div></section>
+
+<section id="research" style="padding-top:8px"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Documented Genomics</div><h2>The studies behind the archive.</h2></div>
+<p>Real milestones from Pakistani and international teams — the foundation AGRoP will organise, extend and open to everyone.</p></div>
+<div class="miles" id="miles"></div>
+</div></section>
+
+<section id="traits"><div class="wrap">
+<div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer</div><h2>Start from the trait, find the breed.</h2></div>
+<p>A breeder rarely asks for a chromosome. They ask which animals give milk in the heat, carry loads in the desert, or need protecting first.</p></div>
+<div class="traitbtns" id="traitBtns"></div>
+<div class="traitgrid" id="traitGrid"></div>
+<p id="traitNote" style="color:#93b0a1;font-size:13px;margin:22px 0 0"></p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Compare · Regions</div><h2>Side by side, and place by place.</h2></div>
+<p>Compare any two real records before a breeding or research decision, or browse the archive by the regions of Pakistan.</p></div>
+<div class="twocol">
+<div class="panel"><h3 class="t" style="margin-bottom:18px">Compare breeds</h3>
+<div class="vs"><select class="sel" id="cmpA" aria-label="First breed"></select><span class="vscircle">vs</span><select class="sel" id="cmpB" aria-label="Second breed"></select></div>
+<div id="cmpOut"></div></div>
+<div class="panel"><h3 class="t" style="margin-bottom:18px">Breeds by region</h3>
+<div class="regionbtns" id="regionBtns"></div>
+<p class="countline" id="regionLine"></p><div class="pillrow" id="regionOut"></div>
+<p class="srcnote">Home tracts follow published breed descriptions (PARC, FAO country report and breed reviews). Many breeds range beyond their primary region; the interactive distribution map is a planned AGRoP layer.</p></div>
+</div></div></section>
+
+<section id="tools"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">The AGRoP Platform</div><h2>Four doors into the same archive.</h2></div>
+<p>Following the successful GRoP crop model — whole-genome sequencing and open access, extended from crop germplasm to Pakistan's animals. Tools marked “planned” are in development.</p></div>
+<div class="toolgrid" id="toolGrid"></div>
+<div class="minitools" id="miniTools"></div>
+</div></section>
+
+<section id="assistant"><div class="wrap chatgrid">
+<div><div class="kicker">AGRoP Assistant</div>
+<h2 class="serif" style="font-size:clamp(29px,3.2vw,40px);color:var(--green);margin:14px 0 14px">Ask the archive in plain language.</h2>
+<p style="color:var(--muted);margin:0 0 26px;font-size:15.5px;line-height:1.7">Search the archive by question. Answers come only from the sourced records in AGRoP, with the full record one tap away.</p>
+<div id="qBtns"></div></div>
+<div class="chat">
+<div class="chathead"><span class="dot"></span><div><b>AGRoP Assistant</b><div style="font-size:12px;color:#a4bfb0">Genomic &amp; variant assistant · sourced portal records</div></div></div>
+<div class="chatlog" id="chatLog"></div>
+<form class="askrow" onsubmit="return ask(event)"><input id="chatInput" placeholder="Ask about a breed, trait or research gap…" aria-label="Ask the AGRoP Assistant"><button>Ask</button></form>
+</div></div></section>
+
+<section id="sources" style="padding-top:8px"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Sources &amp; Provenance</div><h2>Where every number comes from.</h2></div>
+<p>Compiled from public sources, 21 December 2026. Official AGRoP species and genome data will replace and extend this public baseline as institutions contribute records.</p></div>
+<div class="srcgrid" id="srcGrid"></div>
+<p class="srcnote" style="margin-top:24px;max-width:860px">Honesty notes: breed counts differ by source and year (for example 10–15 cattle, 28–42 sheep, 25–37 goat breeds), because recording differs — the portal lists documented breeds rather than forcing one count. Current breed-wise populations are published for cattle (PBS census); for most other species they are not, and records say so instead of estimating. Wildlife populations are shown only where a survey exists.</p>
+</div></section>
+</main>
+
+<main id="detailView" class="hidden"></main>
+
+<footer><div class="wrap">
+<div class="eyebrow">AGRoP · Animal Genomic Resources of Pakistan</div>
+<p class="motto" style="margin:20px 0 0">Sequence once. Understand genes. <em>Improve breeds. Conserve diversity.</em></p>
+<div class="footgrid"><span>Decode, Discover, Improve and Conserve — using animal genomic data.</span><span>Public data baseline · PBS Census 2024 · Economic Survey 2025–26 · IUCN · peer-reviewed genomics<br>Last updated 21 December 2026 · Planned tools are labelled as planned</span></div>
+</div></footer>
+<div id="toast" role="status"></div>
+<script>
+/* ================= REAL PUBLIC DATA =================
+ Compiled 21 Dec 2026 from PBS 7th Agricultural Census 2024, Pakistan Economic
+ Survey 2025-26, PARC / FAO FAnGR breed descriptions, IUCN, WWF-Pakistan and
+ peer-reviewed genomics papers. No figure is estimated: unknown stays unknown.
+ Status: W whole-genome data · G SNP/GWAS · M marker studies · N no published
+ genome record found in the literature reviewed. */
+var ST={W:"Whole-genome data",G:"SNP / GWAS studies",M:"Marker studies",N:"No genome record found"};
+var TRAITS=["Milk","Meat","Eggs","Wool & Hair","Draught & Transport","Heat & Drought","Mountain & Cold","Conservation"];
+var L={
+ cattleWGS:'Whole-genome resequencing of 11 Pakistani cattle breeds — 20 sires at about 16× coverage, 67.3 million SNPs and 1.08 million InDels (Iqbal et al., NIBGE Faisalabad, <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0215065" target="_blank" rel="noopener">PLoS ONE 2019</a>).',
+ buffaloWGS:'Included in a 228-buffalo whole-genome resequencing dataset across 14 countries (34.7 million SNPs), with breed-specific SNP markers identified (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10416883/" target="_blank" rel="noopener">Animals 2023</a>).',
+ sheepM:'Genetic diversity assessed with 18 microsatellite markers across five Pakistani sheep breeds (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0921448816303832" target="_blank" rel="noopener">Small Ruminant Research 2016/17</a>). No breed-level whole genome published yet.',
+ sheepP:'Studied in Punjab sheep diversity work (RAPD, mtDNA and prion-protein gene surveys). No breed-level whole genome published yet.',
+ goatG:'One of eight Pakistani goat breeds in a phenotypic and genomic reanalysis (<a href="https://mdpi-res.com/d_attachment/genes/genes-11-00168/article_deploy/genes-11-00168.pdf" target="_blank" rel="noopener">Genes 2020</a>); mtDNA work shows haplogroup A dominates Pakistani goats. No de novo breed genome published yet.',
+ camelG:'Genotyping-by-sequencing of Marecha and Lassi camels discovered 63,619 SNPs (36,926 after quality control) (<a href="https://pubmed.ncbi.nlm.nih.gov/32421863/" target="_blank" rel="noopener">Animal Genetics 2020</a>).',
+ horseM:'Microsatellite diversity study of indigenous Pakistani horses — Morna most diverse and tallest, Baluchi smallest (<a href="https://www.sciencedirect.com/science/article/abs/pii/S0378111923005772" target="_blank" rel="noopener">Gene 2023</a>).',
+ none:'No published whole-genome record was found for this record in the public literature reviewed for AGRoP (December 2026). It belongs on the national sequencing priority list.',
+ wildNone:'No published genome study was found for this population in the literature reviewed (December 2026). Non-invasive sampling and permits are the realistic first step.'
+};
+function B(n,s,r,purpose,pop,popNote,t,note,research){return{name:n,st:s,region:r,purpose:purpose,pop:pop||"",popNote:popNote||"",traits:t,note:note,research:research||L.none}}
+var PBS="PBS Census 2024, Table 7.10",G06="2006 census, Khan et al. 2008";
+var SPECIES=[
+{id:"cattle",name:"Cattle",sci:"Bos indicus",cat:"Livestock",img:"assets/cattle.jpg",pop:"55.86 million",popNote:"PBS Census 2024",
+ desc:"Pakistan's zebu cattle — dairy, dual-purpose and draught breeds shaped by centuries of local selection. Eleven breeds already have whole-genome resequencing data.",
+ breeds:[
+ B("Sahiwal","W","Punjab","Dairy","12,054,029",PBS,["Milk","Heat & Drought"],"Reddish-dun dairy breed of Sahiwal, Okara, Multan and Faisalabad — among the world's finest tropical dairy cattle, heat- and disease-tolerant. Teaching sources report 1,500–2,200 litres per lactation.",L.cattleWGS+' Candidate-gene work covers casein and beta-lactoglobulin variants, and the A2 beta-casein allele was found at 0.9625 frequency in one Sahiwal sample (2021).'),
+ B("Red Sindhi","W","Sindh","Dairy","6,678,802",PBS,["Milk","Heat & Drought"],"Compact, deep-red dairy breed of Karachi, Thatta, Dadu and Hyderabad, extending into Lasbela. Genomically the closest relative of Sahiwal.",L.cattleWGS),
+ B("Cholistani","W","Punjab","Dual purpose","2,598,289",PBS,["Milk","Meat","Heat & Drought"],"White and grey spotted, lyre-horned cattle of the Cholistan desert — a natural model for drought adaptation with real dairy potential.",L.cattleWGS),
+ B("Tharparkar (Thari)","W","Sindh","Dual purpose","2,424,903",PBS,["Milk","Meat","Heat & Drought"],"Grey-white, hardy dual-purpose breed of Tharparkar and Badin in the Thar desert.",L.cattleWGS),
+ B("Dhanni","W","Punjab","Draught","1,907,129",PBS,["Draught & Transport"],"Compact medium draught breed of the Potohar plateau — Attock, Rawalpindi, Chakwal and Jhelum.",L.cattleWGS),
+ B("Bhagnari","W","Balochistan","Heavy draught","1,521,038",PBS,["Draught & Transport","Meat"],"Large grey-white heavy draught breed from Bhag and Kalat, ranging into northern Sindh.",L.cattleWGS),
+ B("Achai","W","Khyber Pakhtunkhwa","Dual purpose, hill","1,659,930",PBS,["Milk","Mountain & Cold"],"Small, compact hill cattle of Dir and Swat, adapted to altitude and scarce fodder.",L.cattleWGS+' Also included in a 2025 SNP-chip candidate-gene study (DGAT1 and others, 420 cows).'),
+ B("Lohani","W","Balochistan","Draught","1,126,717",PBS,["Draught & Transport","Mountain & Cold"],"Small hill-adapted draught breed of Loralai and Dera Ismail Khan.",L.cattleWGS),
+ B("Dajal","W","Punjab","Draught","617,885",PBS,["Draught & Transport"],"Smaller, lighter-coloured draught breed of Dajal in Dera Ghazi Khan, of Bhagnari type.",L.cattleWGS),
+ B("Gabrali","W","Khyber Pakhtunkhwa","Dual purpose, hill","237,879",PBS,["Milk","Mountain & Cold"],"Small hill breed of Gabral in upper Swat.",L.cattleWGS),
+ B("Haryana (Hissar)","W","Punjab","Draught","8,631",PBS,["Draught & Transport","Conservation"],"A very limited population remains in Pakistan — 8,631 head in the 2024 census, yet included in the national resequencing panel.",L.cattleWGS),
+ B("Rojhan","N","Punjab","Draught","569,426",PBS,["Draught & Transport"],"Draught cattle of Rajanpur and Dera Ghazi Khan along the Sulaiman range. Not in the 2019 eleven-breed genome panel."),
+ B("Kankrej (Kankraj)","N","Sindh","Dual / draught","225,930",PBS,["Draught & Transport","Heat & Drought"],"Large, lyre-horned breed of south-western Tharparkar and the Sindh–Punjab border, shared with India. No Pakistani whole-genome record found.")]},
+{id:"buffalo",name:"Buffalo",sci:"Bubalus bubalis",cat:"Livestock",img:"assets/buffalo.jpg",pop:"47.74 million",popNote:"PBS Census 2024",
+ desc:"The backbone of Pakistan's milk supply: buffaloes produced 44.4 million tonnes of milk in 2025–26, led by the world-famous Nili-Ravi.",
+ breeds:[
+ B("Nili-Ravi","W","Punjab","Dairy","","Breed-wise census not published",["Milk","Meat"],"Black “Panj Kalyan” buffalo of the Sutlej–Ravi valleys — white forehead, muzzle, legs and tail switch, wall eyes, small curly horns. Teaching sources report 1,800–2,500 litres per lactation at about 6.5% fat.",'Genotyping-by-sequencing of 167 Nili-Ravi bulls found 13,039 SNPs, two lineages and GWAS signals for milk and body weight (UVAS Lahore, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7685427/" target="_blank" rel="noopener">PLoS ONE 2020</a>). '+L.buffaloWGS),
+ B("Kundi","W","Sindh","Dairy","","Breed-wise census not published",["Milk","Heat & Drought"],"Jet-black dairy buffalo of both banks of the Indus in Sindh, named for its fish-hook (kundi) horns. About 1,700–2,200 litres per lactation in teaching sources.",L.buffaloWGS+' 341 breed-specific SNP markers were reported for Kundi.'),
+ B("Azi-Kheli","W","Khyber Pakhtunkhwa","Dairy, hill","","Breed-wise census not published",["Milk","Mountain & Cold"],"Docile hill buffalo of Khwaza Khela and Madyan in Swat, ranging from albino to piebald to black.",L.buffaloWGS+' 404 breed-specific markers were reported for Azakheli.'),
+ B("Nili","W","Punjab","Dairy","","Historically separate breed",["Milk"],"Distinguished from Ravi until 1963, when mixing was acknowledged. The 2023 genomics dataset found Nili still maintains distinct breed status, with 1,918 breed-specific markers.",L.buffaloWGS),
+ B("Ravi","N","Punjab","Dairy","","Merged into Nili-Ravi",["Milk","Conservation"],"The Ravi-river half of today's Nili-Ravi. No separate published genome record was found.")]},
+{id:"sheep",name:"Sheep",sci:"Ovis aries",cat:"Livestock",img:"assets/sheep.jpg",pop:"44.59 million",popNote:"PBS Census 2024",
+ desc:"Thin-tailed Punjab breeds and fat-tailed northern and Balochistan breeds — 28 to 42 named types depending on the source. Diversity studies exist; no Pakistani sheep breed has a published whole genome yet.",
+ breeds:[
+ B("Lohi","M","Punjab","Meat & wool","","",["Meat","Wool & Hair"],"Large, prolific breed of central Punjab — white with brown head and ears, Roman nose and long drooping ears. Twins are common.",L.sheepP+' Lohi and Thalli mtDNA cytochrome-b work was published in 2014.'),
+ B("Kajli","M","Punjab","Meat & wool","","",["Meat","Wool & Hair"],"White sheep of Sargodha, Khushab and Gujrat, named for the black “kajal” rings around its eyes; prized for Qurbani.",L.sheepP),
+ B("Thalli","M","Punjab","Meat & wool","","",["Meat","Wool & Hair","Heat & Drought"],"Heat-hardy sheep of the Thal desert — Sargodha, Jhang, Mianwali and Muzaffargarh.",L.sheepM),
+ B("Buchi","M","Punjab","Wool & meat","","",["Wool & Hair","Meat","Heat & Drought"],"Bahawalpuri sheep of Cholistan — white, dark brown head and neck, very small ears.",L.sheepP),
+ B("Sipli","M","Punjab","Wool","","",["Wool & Hair"],"Mainly a wool breed of Bahawalpur and Bahawalnagar, white with a long thin tail.",L.sheepP),
+ B("Cholistani Sheep","N","Punjab","Meat & wool","","",["Meat","Heat & Drought"],"Desert sheep of Rahim Yar Khan and Bahawalpur — white, black or brown head, leaf ears."),
+ B("Salt Range (Latti)","M","Punjab","Meat & wool, fat-tailed","","",["Meat","Wool & Hair"],"Punjab's fat-tailed type, from the Salt Range through Attock, Jhelum and Mianwali.",L.sheepM),
+ B("Damani","M","Khyber Pakhtunkhwa","Meat, wool & milk","","",["Meat","Wool & Hair","Milk"],"Small-medium composite breed of Dera Ismail Khan and Bannu — white head, camel-coloured legs.",L.sheepM),
+ B("Kaghani","M","Khyber Pakhtunkhwa","Meat & wool","","",["Meat","Wool & Hair","Mountain & Cold"],"Cold-tolerant mountain sheep of the Kaghan valley, Abbottabad and Mansehra.",L.sheepM),
+ B("Balkhi","M","Khyber Pakhtunkhwa","Mutton, wool & fat","","",["Meat","Wool & Hair"],"Heavy fat-tailed breed named for Balkh, kept in the tribal districts and adjoining Khyber Pakhtunkhwa.",L.sheepM),
+ B("Tirahi","N","Khyber Pakhtunkhwa","Wool & meat, fat-tailed","","",["Wool & Hair","Mountain & Cold"],"Fat-tailed hill sheep with comparatively fine wool (about 35 micron in UAF summaries)."),
+ B("Waziri Sheep","N","Khyber Pakhtunkhwa","Wool & meat, fat-tailed","","",["Wool & Hair","Mountain & Cold"],"Fat-tailed sheep of Waziristan and Kohat."),
+ B("Balochi","N","Balochistan","Mutton & wool, fat-tailed","","",["Meat","Wool & Hair","Heat & Drought"],"Fat-tailed breed of Kalat and Quetta, with black marks on head and legs. Historically one of Pakistan's most numerous sheep."),
+ B("Bibrik","N","Balochistan","Mutton & wool, fat-tailed","","",["Meat","Wool & Hair"],"Fat-tailed sheep of Sibi, Quetta, Loralai and Zhob."),
+ B("Rakhshani","N","Balochistan","Mutton & wool, fat-tailed","","",["Meat","Heat & Drought"],"Fat-tailed breed of Kharan, Makran, Chagai and Kalat."),
+ B("Harnai","N","Balochistan","Mutton & wool","","",["Meat","Wool & Hair"],"Listed among PARC's important Balochistan sheep breeds; published genetics could not be found."),
+ B("Kachhi Sheep","N","Sindh","Meat & wool","","",["Meat","Heat & Drought"],"Sindh breed of the Kachhi plain."),
+ B("Hissardale","M","Punjab","Mutton & wool, synthetic","Under 2,000","Historical breed table",["Meat","Wool & Hair","Conservation"],"A synthetic crossbred developed in Punjab, now reduced to a very small population.",L.sheepP),
+ B("Baltistani Sheep","N","Gilgit-Baltistan","Meat & wool","","",["Mountain & Cold","Wool & Hair"],"High-altitude sheep of Baltistan, alongside Gojal and Kohai Ghizar types of the north."),
+ B("Poonchi","N","Azad Kashmir","Meat & wool","","",["Mountain & Cold","Wool & Hair"],"Hill sheep of Poonch in Azad Kashmir.")]},
+{id:"goat",name:"Goats",sci:"Capra hircus",cat:"Livestock",img:"assets/goat.jpg",pop:"95.83 million",popNote:"PBS Census 2024",
+ desc:"Pakistan's most numerous livestock, and some of Asia's most distinctive goat breeds — Beetal, Kamori, Barbari and dozens more. Beetal has a 2025 GWAS; no breed has a de novo genome yet.",
+ breeds:[
+ B("Beetal","G","Punjab","Meat & milk","4,214,000",G06,["Meat","Milk"],"Tall Punjab goat with long flat drooping ears and Roman nose — black, brown or spotted. Teaching tables report 1.8–2.7 litres of milk a day.",'GWAS of 631 Beetal goats on the Illumina GoatSNP50K chip: 45,744 SNPs after quality control and 10 significant SNPs for body weight (<a href="https://link.springer.com/content/pdf/10.1186/s41936-025-00437-6.pdf" target="_blank" rel="noopener">Journal of Basic &amp; Applied Zoology 2025</a>).'),
+ B("Kamori","G","Sindh","Milk & meat","5,294,000",G06,["Milk","Meat","Heat & Drought"],"Large Sindh goat with a long neck, very long drooping ears and coffee-coloured patches — the show goat of Sindh.",L.goatG),
+ B("Barbari","G","Sindh","Meat & milk","2,306,000",G06,["Meat","Milk"],"Small, early-maturing goat with short upright ears; twins and triplets are common.",L.goatG),
+ B("Dera Din Panah","G","Punjab","Milk, meat & hair","143,000",G06,["Milk","Meat","Wool & Hair"],"Large solid-black goat of Muzaffargarh, Leiah and Multan — long hair, long ears, spiral horns.",L.goatG),
+ B("Nachi","G","Punjab","Meat & hair","114,000",G06,["Meat","Heat & Drought"],"Medium black or brown goat adapted to hot, dry country around Bahawalpur and Multan.",L.goatG),
+ B("Teddy","G","Punjab","Meat","","",["Meat"],"Small, compact, short-legged and prolific goat of Gujrat, Jhelum, Sargodha and Rawalpindi — often described as Pakistan's most numerous breed type.",L.goatG),
+ B("Pahari (Kajli Goat)","G","Balochistan","Meat, hair & milk","","",["Meat","Mountain & Cold"],"Hill goat of Loralai and Dera Ghazi Khan. Published weights conflict between sources — a small sign of why a national archive is needed.",L.goatG),
+ B("Pateri","N","Sindh","Milk & meat","1,383,000",G06,["Milk","Meat"],"Sindh dairy-type goat, white with brown patches."),
+ B("Damani Goat","N","Khyber Pakhtunkhwa","Milk, meat & hair","1,320,000",G06,["Milk","Meat"],"Goat of Dera Ismail Khan and Peshawar."),
+ B("Jattan","N","Sindh","Meat & milk","1,011,000",G06,["Meat","Milk"],"Dairy-type goat of Mirpur Khas."),
+ B("Kaghani Goat","N","Khyber Pakhtunkhwa","Hair & meat","532,000",G06,["Wool & Hair","Mountain & Cold"],"Long-haired mountain goat of the Kaghan valley."),
+ B("Lehri","N","Balochistan","Hair & meat","529,000",G06,["Wool & Hair","Heat & Drought"],"Goat of the Sibi Kachhi plain."),
+ B("Khurasani","N","Balochistan","Milk & meat","","",["Milk","Meat"],"Goat of Quetta, Loralai, Zhob and Chagai."),
+ B("Chappar (Kohistani)","N","Sindh","Meat","106,000",G06,["Meat","Heat & Drought"],"Small meat goat of Dadu, Jacobabad, Tharparkar, Karachi and Lasbela; “Kohistani” is a synonym in the breed literature."),
+ B("Tapri","N","Sindh","Meat & milk","","",["Meat","Milk"],"Goat of Hyderabad, Sanghar and Mirpur Khas; population not recorded in the 2006 breed table."),
+ B("Baltistani Goat","N","Gilgit-Baltistan","Meat, milk & hair","190,000",G06,["Mountain & Cold","Wool & Hair"],"High-altitude goat of Baltistan."),
+ B("Rajanpuri","M","Punjab","Meat & milk","","",["Meat","Milk"],"A Beetal strain of western Punjab.",'mtDNA and microsatellite study of Rajanpuri Beetal; across 19 Pakistani goat breeds, mtDNA haplogroup A accounted for 84.11% (Veterinarska Stanica 2021).')]},
+{id:"camel",name:"Camels",sci:"Camelus dromedarius",cat:"Livestock",img:"assets/camel.jpg",pop:"1.51 million",popNote:"PBS Census 2024",
+ desc:"Twenty documented dromedary breeds across the deserts, hills and mangrove coast — about 41% of camels in Balochistan, 30% in Sindh, 22% in Punjab. Only Marecha and Lassi have published SNP data.",
+ breeds:[
+ B("Marecha","G","Punjab","Riding, baggage & milk","","",["Milk","Draught & Transport","Heat & Drought"],"Elegant chestnut camel of the Cholistan desert; females are regarded as good milkers, though published yield figures conflict.",L.camelG),
+ B("Lassi","G","Balochistan","Riding & baggage","","",["Draught & Transport"],"Dual-purpose camel of Lasbela and adjoining Sindh; the 2020 study found lower genetic diversity than Marecha.",L.camelG),
+ B("Barela (Brela)","N","Punjab","Milk & draught","","",["Milk","Draught & Transport"],"Massive, thick-necked camel of the Thal desert and riverine Punjab, a good milk producer."),
+ B("Campbelpuri","N","Punjab","Mountain baggage","","",["Draught & Transport","Mountain & Cold"],"Mountain camel of the northern Punjab hills around Attock."),
+ B("Kharai","N","Sindh","Meat, milk & draught","","",["Milk","Meat","Conservation"],"Coastal camel of the Sindh mangroves — Thatta, Badin and Karachi — known for swimming and grazing mangroves."),
+ B("Thari (Dhatti)","N","Sindh","Riding & baggage","","",["Draught & Transport","Heat & Drought"],"Slim, long-legged desert camel of Tharparkar, Umerkot and Sanghar, fast on sand."),
+ B("Sakrai","N","Sindh","Baggage","","",["Draught & Transport"],"Documented Sindh breed; traits and population were not published in the sources reviewed."),
+ B("Kachhi Camel","N","Balochistan","Baggage & riding","","",["Draught & Transport","Mountain & Cold"],"Compact, hard-footed camel of Sibi to Jacobabad, built for mountain work."),
+ B("Makrani","N","Balochistan","Baggage & riding","","",["Draught & Transport"],"Slim coastal camel of Makran, Kharan and Lasbela; the mountain Jabilu type is stouter."),
+ B("Brahvi","N","Balochistan","Baggage","","",["Draught & Transport","Heat & Drought"],"One of seven documented Balochistan camel breeds."),
+ B("Ghulmani","N","Khyber Pakhtunkhwa","Baggage","","",["Draught & Transport"],"Khyber Pakhtunkhwa camel, alongside Gaddi, Khader and Maya types."),
+ B("Pak Bactrian","N","Gilgit-Baltistan","Transport","","Population not published",["Mountain & Cold","Conservation"],"Two-humped camels survive in the far north; no reliable population or genetics record was found.")]},
+{id:"horse",name:"Horses & Donkeys",sci:"Equus ferus caballus · E. africanus asinus",cat:"Livestock",img:"assets/horse.jpg",pop:"553,256 horses",popNote:"4.90m donkeys · PBS 2024",
+ desc:"Baluchi, Morna and other indigenous horses beside one of the world's largest donkey populations — and almost no published genomics for either.",
+ breeds:[
+ B("Baluchi","M","Balochistan","Riding","","",["Draught & Transport","Heat & Drought"],"Light horse of Balochistan, Sindh and southern Punjab; ear tips curve inward. Used for riding, tent-pegging and tongas; pure lines are rare.",L.horseM),
+ B("Morna","M","Punjab","Riding","","",["Draught & Transport"],"The tallest and most genetically diverse indigenous horse in the 2023 diversity study.",L.horseM),
+ B("Shiean (Siaen)","M","Punjab","Riding","","",["Draught & Transport"],"Indigenous horse type included in the national microsatellite panel.",L.horseM),
+ B("Kakka Baralanwala","M","Punjab","Riding","","",["Draught & Transport"],"Named Punjab horse type, genetically profiled against Arabian and Thoroughbred horses.",L.horseM),
+ B("Hirzai","N","Balochistan","Riding","100–1,000","Last FAO estimate, 1988",["Conservation","Draught & Transport"],"Baluchi × Arab horse, usually grey, about 152 cm. Listed endangered by FAO in 2007."),
+ B("Unmol","N","Punjab","Riding","","FAO critical, 1995",["Conservation"],"North-western Punjab horse described as nearly lost."),
+ B("Waziri Horse","N","Khyber Pakhtunkhwa","Riding","","",["Mountain & Cold","Draught & Transport"],"Hill horse of Waziristan; no population figure in the FAO country report."),
+ B("Makra","N","Sindh","Riding","","",["Draught & Transport"],"One of four Pakistani horse breeds listed in FAO DAD-IS, with Baluchi, Hirzai and Waziri."),
+ B("Donkey (local)","N","Across Pakistan","Draught & transport","4,899,000","PBS Census 2024 (Survey projects 6.2m)",["Draught & Transport"],"Millions of working donkeys, yet documented Pakistani donkey breeds and genetics could not be found — a striking archive gap."),
+ B("Mule","N","Across Pakistan","Transport","296,135","PBS Census 2024",["Draught & Transport","Mountain & Cold"],"Essential pack animal in the northern mountains.")]},
+{id:"poultry",name:"Chickens",sci:"Gallus gallus domesticus",cat:"Poultry",img:"assets/poultry.jpg",pop:"2,474 million birds",popNote:"Economic Survey 2025–26",
+ desc:"Aseel and village Desi chickens carry resilience commercial lines have lost. Rural poultry alone is 98.5 million birds; Pakistan produced 28.3 billion eggs in 2025–26.",
+ breeds:[
+ B("Aseel","M","Punjab","Game & meat","","",["Meat","Conservation"],"Ancient indigenous breed in Lakha, Mushki, Mianwali, Peshawari, Sindhi and Jawa varieties (UVAS). Strong, aggressive, and a low layer at roughly 40–60 eggs a year.",'Microsatellite diversity of Lakha, Mushki, Mianwali and Peshawari Aseel — 10 FAO markers, 91 alleles (UVAS, <a href="https://doaj.org/article/ea5bf80e7b274900b3625aa32a889546" target="_blank" rel="noopener">Pakistan Veterinary Journal 2012</a>). mtDNA of 185 indigenous cockfighting chickens found haplogroup D at 81.6% (Heliyon 2024).'),
+ B("Desi Chicken","M","Across Pakistan","Eggs & meat","98.48 million rural poultry","Economic Survey 2025–26",["Eggs","Meat","Heat & Drought"],"Non-descript village fowl of mixed ancestry — about 80–120 eggs a year, scavenging, heat-tolerant and genetically diverse.",'Indigenous chicken diversity has been studied with microsatellites and mtDNA; no Pakistani village-chicken whole genome was found. UVAS maintains an Indigenous Chicken Genetic Resource Centre at Pattoki.'),
+ B("Naked Neck","N","Across Pakistan","Meat & eggs","","",["Heat & Drought","Meat","Eggs"],"Featherless neck and vent make this bird naturally heat-tolerant; about 120 eggs a year in teaching sources."),
+ B("Fayoumi (Misri)","N","Punjab","Eggs","","",["Eggs"],"Introduced Egyptian egg type, about 180 eggs a year, long naturalised in rural flocks."),
+ B("Lyallpur Silver Black","N","Punjab","Eggs & meat","","",["Eggs","Meat"],"Evolved at the University of Agriculture Faisalabad in 1965–66 from local birds crossed with White Leghorn, White Cornish and New Hampshire — about 150 eggs a year."),
+ B("UniGold","N","Punjab","Eggs","","Reported 2025",["Eggs","Heat & Drought"],"A new UAF chicken reported in 2025 at 179–212 eggs a year, in full-neck and naked-neck strains. Formal release details should be confirmed with UAF."),
+ B("Mini Red","N","Punjab","Rural poultry","","Current status unknown",["Eggs","Meat"],"Introduced under rural poultry projects; current status and population were not published in sources reviewed.")]},
+{id:"markhor",name:"Markhor",sci:"Capra falconeri",cat:"Wildlife",img:"assets/markhor.jpg",pop:"7,579 estimated",popNote:"Northern Pakistan, 2019–21 surveys",
+ desc:"Pakistan's national animal, downlisted by IUCN from Endangered to Near Threatened in 2015 — a community-conservation success that genomics can now help secure.",
+ breeds:[
+ B("Flare-horned Markhor","W","Gilgit-Baltistan","IUCN Near Threatened","7,579 (northern Pakistan)","Surveys 2019–21, Sustainability 2022",["Conservation","Mountain & Cold"],"Chitral, Gilgit-Baltistan and Kohistan populations, including the Astor valley herds.",'A fragmented draft nuclear assembly (GCA_038502695.1, BUSCO 49.4% complete — not reference quality) and a 16,639 bp mitogenome have been reported; peer-review status should be verified before AGRoP treats this as a reference genome. <a href="https://www.mdpi.com/2071-1050/14/15/9567" target="_blank" rel="noopener">Population study</a> · <a href="https://www.iucnredlist.org/fr/species/3787/97218336/pdf" target="_blank" rel="noopener">IUCN assessment</a>.'),
+ B("Kashmir Markhor","N","Khyber Pakhtunkhwa","IUCN Near Threatened","","",["Conservation","Mountain & Cold"],"Chitral and Swat herds of the Hindu Kush.",L.wildNone),
+ B("Sulaiman Markhor","N","Balochistan","IUCN Near Threatened","","",["Conservation","Heat & Drought"],"Straight-horned markhor of Torghar and the Sulaiman range. Genetic connectivity with northern herds is unknown.",L.wildNone)]},
+{id:"leopard",name:"Snow Leopard",sci:"Panthera uncia",cat:"Wildlife",img:"assets/leopard.jpg",pop:"155–167",popNote:"First national survey, 2025",
+ desc:"The ghost of the Karakoram, Hindu Kush, Pamir and Himalaya — counted nationally for the first time through camera traps and DNA from more than 1,000 scats.",
+ breeds:[
+ B("Snow Leopard — Pakistan","G","Gilgit-Baltistan","IUCN Vulnerable","155 camera-trap · 167 genetic","National survey released 2025",["Conservation","Mountain & Cold"],"Gilgit-Baltistan, Chitral and northern Khyber Pakhtunkhwa. The camera estimate is 155 (95% CI 100–239); the genetic estimate 167 (128–220).",'Non-invasive SNP panel applied to over 1,000 scats collected 2017–23, identifying 56 individuals (Biological Conservation, online 2025), with a parallel camera-trap assessment. A species reference genome exists internationally (Puncia_PCG_1.0, 2022). <a href="https://tribune.com.pk/story/2573836/renewed-resolve-to-protect-155-endangered-mountain-cats-pakistan-houses?amp=1" target="_blank" rel="noopener">Survey report</a>.'),
+ B("Common Leopard","N","Khyber Pakhtunkhwa","IUCN Vulnerable","","No national estimate found",["Conservation"],"Northern forests, Margalla, Ayubia, Kirthar and Balochistan — present widely, counted nowhere nationally.",L.wildNone)]},
+{id:"bear",name:"Bears",sci:"Ursus arctos isabellinus · U. thibetanus",cat:"Wildlife",img:"assets/bear.jpg",pop:"~150–200 brown bears",popNote:"Older estimate, cited 2025",
+ desc:"Deosai's Himalayan brown bear is one of the most isolated bear populations on Earth; the Balochistan black bear may number under fifty mature animals.",
+ breeds:[
+ B("Himalayan Brown Bear","N","Gilgit-Baltistan","Critically Endangered in Pakistan","~150–200; Deosai 58–77","Deosai survey 2022",["Conservation","Mountain & Cold"],"The Deosai Plateau stronghold and isolated northern populations. The species is Least Concern globally; Pakistan's subspecies population is not.",L.wildNone),
+ B("Himalayan Black Bear","N","Khyber Pakhtunkhwa","IUCN Vulnerable","1,000–1,500 black bears","Expert estimate, no nationwide survey",["Conservation","Mountain & Cold"],"Temperate forests of Khyber Pakhtunkhwa, Azad Kashmir and Gilgit-Baltistan.",L.wildNone),
+ B("Balochistan Black Bear","N","Balochistan","Critically Endangered nationally","Under 50 mature","Expert estimate",["Conservation","Heat & Drought"],"Arid montane bear of Khuzdar and Kalat — among Pakistan's rarest mammals.",L.wildNone)]},
+{id:"urial",name:"Urial & Ibex",sci:"Ovis vignei · Capra aegagrus blythi",cat:"Wildlife",img:"assets/urial.jpg",pop:"3,484 Punjab urial",popNote:"Wider-area survey 2021",
+ desc:"Wild sheep and goats of the Salt Range, Sulaiman and Kirthar — the wild relatives whose genomes explain Pakistan's domestic flocks.",
+ breeds:[
+ B("Punjab Urial","N","Punjab","Endangered in Pakistan","3,484 (2021)","A 2025–26 provincial survey preliminarily recorded 5,128 — methods differ",["Conservation"],"Endemic to the Salt Range and Kala Chitta hills of northern Punjab.",L.wildNone),
+ B("Afghan / Balochistan Urial","N","Balochistan","Urial: IUCN Vulnerable","","Population unknown",["Conservation","Heat & Drought"],"Sulaiman and Kirthar ranges of Balochistan.",L.wildNone),
+ B("Sindh Ibex","N","Sindh","Wild goat: IUCN Vulnerable","","Population unknown",["Conservation","Heat & Drought"],"Arid ranges of Kirthar and Hingol.",L.wildNone),
+ B("Blue Sheep (Bharal)","N","Gilgit-Baltistan","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"High Karakoram and Himalaya; older sources report drastic reduction in Pakistan.",L.wildNone)]},
+{id:"gazelle",name:"Gazelles & Antelope",sci:"Gazella bennettii · Antilope cervicapra",cat:"Wildlife",img:"assets/chinkara.jpg",pop:"National total unknown",popNote:"Provincial surveys only",
+ desc:"Chinkara still run the arid plains; the blackbuck, once of the Indus plains, survives in Pakistan mainly through conservation breeding.",
+ breeds:[
+ B("Chinkara","N","Sindh","IUCN Least Concern","1,276 recorded in Punjab","Preliminary provincial survey",["Conservation","Heat & Drought"],"Arid plains and deserts of Sindh, Punjab and Balochistan.",L.wildNone),
+ B("Blackbuck","N","Punjab","Threatened in Pakistan","93 recorded in Punjab","Preliminary provincial survey",["Conservation"],"Formerly of the Indus plains; now mainly captive and reintroduction populations. Founder genetics matter enormously here.",L.wildNone),
+ B("Striped Hyena","N","Balochistan","IUCN Near Threatened","","Population unknown",["Conservation","Heat & Drought"],"Sparse arid country in Balochistan, Sindh, Sulaiman and Kirthar.",L.wildNone)]},
+{id:"pangolin",name:"Indian Pangolin",sci:"Manis crassicaudata",cat:"Wildlife",img:"assets/pangolin.jpg",pop:"National total unknown",popNote:"Gone from 80% of former Potohar range",
+ desc:"Endangered and trafficked. DNA barcoding through AGRoPid could identify seized scales and their origin — if a Pakistani reference library existed.",
+ breeds:[
+ B("Indian Pangolin — Potohar","N","Punjab","IUCN Endangered","","WWF: disappeared from 80% of former Potohar range",["Conservation"],"The Potohar Plateau is the core population, with patchy records from all provinces and Azad Kashmir. A 2024 district study estimated just 29 animals in Nowshera.",'No Pakistan-specific peer-reviewed pangolin genetics study was found in the literature reviewed — exactly the reference library AGRoPid should build first. <a href="https://pubmed.ncbi.nlm.nih.gov/39336154/" target="_blank" rel="noopener">2024 population study</a>.')]},
+{id:"dolphin",name:"Indus River Dolphin",sci:"Platanista minor",cat:"Wildlife",img:"assets/dolphin.jpg",pop:"1,816 counted",popNote:"WWF survey 2017",
+ desc:"One of the world's rarest river dolphins, found almost only in the Indus between Chashma and Sukkur — and now with a published draft genome.",
+ breeds:[
+ B("Indus River Dolphin","W","Sindh","IUCN Endangered","1,816 counted (2017)","WWF-Pakistan, by river stretch",["Conservation"],"Blind, side-swimming dolphin of the Indus main channel. The 2017 count recorded 170, 571 and 1,075 animals by stretch.",'De novo draft genome published in 2025: heterozygosity just 0.0218%, evidence of a bottleneck 40,000–20,000 years ago (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12103917/" target="_blank" rel="noopener">Ecology &amp; Evolution 2025</a>). mtDNA work (2014) showed Indus and Ganges dolphins share no haplotypes. <a href="https://www.dawn.com/news/1376234" target="_blank" rel="noopener">2017 count</a>.')]},
+{id:"reptile",name:"Reptiles & Amphibians",sci:"Crocodylus palustris · Chelonia mydas",cat:"Wildlife",img:"assets/crocodile.jpg",pop:"Populations unknown",popNote:"Nesting beaches monitored",
+ desc:"Mugger crocodiles in the Indus system, a gharial possibly already lost, and green turtles returning to Karachi's beaches.",
+ breeds:[
+ B("Mugger Crocodile","N","Sindh","IUCN Vulnerable","","Population unknown",["Conservation"],"Indus system and the wetlands of Sindh and Balochistan.",L.wildNone),
+ B("Gharial","N","Punjab","IUCN Critically Endangered","","2008–09 surveys found none",["Conservation"],"Formerly of the Indus; reported Sutlej sightings in 2023 remain unconfirmed. Environmental DNA could settle the question.",L.wildNone),
+ B("Green Turtle","N","Sindh","IUCN Endangered","~30,000 eggs protected","Aug–Nov 2025 season report",["Conservation"],"Nesting at Hawke's Bay and Sandspit in Karachi and along the Balochistan coast — Jiwani, Gwadar, Ormara, Pasni and Astola.",L.wildNone),
+ B("Indian Softshell Turtle","N","Sindh","IUCN Endangered","","Population unknown",["Conservation"],"Large river turtle of the Indus system, threatened by hunting and river change.",L.wildNone),
+ B("Black Pond Turtle","N","Punjab","Threatened freshwater turtle","","Population unknown",["Conservation"],"Freshwater turtle of Punjab and Sindh wetlands.",L.wildNone),
+ B("Indian Star Tortoise","N","Sindh","IUCN Vulnerable","","Population unknown",["Conservation","Heat & Drought"],"Dry scrub tortoise of Sindh, heavily collected for trade.",L.wildNone),
+ B("Indian Cobra","N","Across Pakistan","IUCN Least Concern","","Widespread",["Conservation"],"Naja naja of plains and foothills — venom research exists internationally, no Pakistani population genome was found.",L.wildNone),
+ B("Russell's Viper","N","Sindh","IUCN Least Concern","","Population unknown",["Conservation"],"Daboia russelii of the Indus plains; local venom variation is a medical as well as genomic question.",L.wildNone),
+ B("Saw-scaled Viper","N","Balochistan","Venomous snake","","Population unknown",["Conservation","Heat & Drought"],"Small viper of arid Balochistan and Sindh.",L.wildNone),
+ B("Indian Python","N","Sindh","IUCN Near Threatened","","Population unknown",["Conservation"],"Python molurus of Sindh scrub and wetlands.",L.wildNone),
+ B("Yellow Monitor","N","Punjab","Monitor lizard","","Population unknown",["Conservation"],"Monitor of the Indus plains and deserts.",L.wildNone),
+ B("Indus Valley Bullfrog","N","Sindh","Amphibian","","Population unknown",["Conservation"],"Hoplobatrachus tigerinus of Indus wetlands and rice country.",L.wildNone),
+ B("Common / Indus Toad","N","Across Pakistan","Amphibian","","Widespread",["Conservation"],"Toads of gardens, farms and wetlands from the coast to the foothills; Himalayan and Balochistan toads hold the mountains and west.",L.wildNone)]},
+{id:"birds",name:"Wild Birds",sci:"662–793 recorded species, by checklist",cat:"Wildlife",img:"assets/monal.jpg",pop:"662–668 bird species",popNote:"By source and year",
+ desc:"Pheasants of the Himalaya, houbara of the deserts, vultures, cranes, flamingos and the birds of every Pakistani town — a vast avifauna with almost no national genomic baseline. Occurrence follows published Pakistan bird checklists and wildlife reviews.",
+ breeds:[
+ B("Himalayan Monal","N","Khyber Pakhtunkhwa","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"Iridescent pheasant of high Himalayan forest and meadow in Khyber Pakhtunkhwa, Gilgit-Baltistan and Azad Kashmir.",L.wildNone),
+ B("Western Tragopan","N","Khyber Pakhtunkhwa","IUCN Vulnerable","","Low, uncounted",["Conservation","Mountain & Cold"],"Temperate and subalpine forest of Kohistan and Kaghan.",L.wildNone),
+ B("White-headed Duck","N","Punjab","IUCN Endangered","","Winter visitor, now infrequent",["Conservation"],"A wetland winter visitor that has become infrequent in Pakistan.",L.wildNone),
+ B("Cheer Pheasant","N","Khyber Pakhtunkhwa","IUCN Vulnerable","","Population unknown",["Conservation","Mountain & Cold"],"Grass and scrub slopes of the western Himalaya in Khyber Pakhtunkhwa and Azad Kashmir.",L.wildNone),
+ B("Koklass Pheasant","N","Khyber Pakhtunkhwa","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"Temperate conifer forest of the northern mountains.",L.wildNone),
+ B("Chukar Partridge","N","Balochistan","National bird of Pakistan","","Widespread, uncounted",["Conservation"],"Rocky hills from Balochistan to Gilgit-Baltistan — Pakistan's national bird, also kept in captivity.",L.wildNone),
+ B("Grey Francolin","N","Punjab","Game bird","","Widespread, uncounted",["Conservation"],"Scrub and farmland francolin of the Indus plains; captive egg-quality research exists in Punjab, genomics does not.",L.wildNone),
+ B("Black Francolin","N","Punjab","Game bird","","Population unknown",["Conservation"],"Grassland and riverine scrub of Punjab and Sindh.",L.wildNone),
+ B("Houbara Bustard","N","Balochistan","IUCN Vulnerable","","Winter visitor, declining",["Conservation","Heat & Drought"],"Wintering bustard of the Cholistan, Thar and Balochistan deserts, at the centre of Pakistan's best-known hunting and conservation debate.",'Captive-breeding and satellite-tracking programmes exist internationally and in Pakistan, but no published Pakistani houbara genome or population-genetics study was found in the literature reviewed (December 2026).'),
+ B("Sarus Crane","N","Sindh","IUCN Vulnerable","","Almost disappeared in Pakistan",["Conservation"],"Once of the Indus wetlands; checklists note it has almost disappeared in Pakistan, with only rare Tharparkar sightings.",L.wildNone),
+ B("Greater Flamingo","N","Sindh","IUCN Least Concern","","Winter visitor",["Conservation"],"Coastal lagoons, the Rann of Kutch and Sindh wetlands in winter.",L.wildNone),
+ B("Dalmatian Pelican","N","Sindh","IUCN Near Threatened","","Winter visitor",["Conservation"],"Winter pelican of the Indus wetlands and coast.",L.wildNone),
+ B("White-rumped Vulture","N","Sindh","IUCN Critically Endangered","","Crashed after diclofenac",["Conservation"],"Gyps bengalensis collapsed across South Asia after veterinary diclofenac; Tharparkar and Sindh hold important survivors.",'Breeding and mortality studies exist for Punjab vultures, and conservation breeding is under way in South Asia — but no published Pakistani vulture genome record was found. Founder genetics is an urgent AGRoP priority.'),
+ B("Egyptian Vulture","N","Balochistan","IUCN Endangered","","Population unknown",["Conservation"],"Arid hills and plains, increasingly scarce.",L.wildNone),
+ B("Steppe Eagle","N","Punjab","IUCN Endangered","","Winter visitor / migrant",["Conservation"],"Central Asian eagle wintering on Pakistan's plains and wetlands.",L.wildNone),
+ B("Shaheen Falcon","N","Gilgit-Baltistan","Peregrine subspecies","","Population unknown",["Conservation","Mountain & Cold"],"The shaheen of northern cliffs — cultural icon, genetically unprofiled in Pakistan.",L.wildNone),
+ B("Indian Peafowl (wild)","N","Sindh","IUCN Least Concern","","Tharparkar stronghold",["Conservation","Heat & Drought"],"Wild peafowl of Tharparkar and the Indus plains, beside farmed birds across the country.",L.wildNone),
+ B("Rose-ringed Parakeet","N","Across Pakistan","IUCN Least Concern","","Common, uncounted",["Conservation"],"The familiar green parrot of towns, gardens and farmland — heavily traded, never genetically surveyed here.",L.wildNone),
+ B("Common Myna","N","Across Pakistan","IUCN Least Concern","","Abundant",["Conservation"],"One of Pakistan's most common town and farm birds.",L.wildNone),
+ B("House Crow","N","Across Pakistan","IUCN Least Concern","","Abundant",["Conservation"],"Ubiquitous crow of cities and villages.",L.wildNone),
+ B("Barn Owl","N","Across Pakistan","IUCN Least Concern","","Population unknown",["Conservation"],"Nocturnal rodent hunter of farms and old buildings — a natural pest-control ally.",L.wildNone),
+ B("Sind Sparrow","N","Sindh","Restricted-range species","","Indus plain endemic area",["Conservation"],"Passer pyrrhonotus, the restricted-range sparrow of the Indus plain identified in endemic-bird-area analyses.",L.wildNone),
+ B("Marbled Teal","N","Sindh","IUCN Vulnerable","","Winter visitor",["Conservation"],"Threatened duck of Sindh wetlands including Chotiari.",L.wildNone),
+ B("Mallard & Winter Ducks","N","Sindh","Indus Flyway migrants","","Winter counts by wetland",["Conservation"],"Mallard, pintail, teal, shoveler and other Central Asian ducks wintering on Haleji, Keenjhar, Hub Dam and Indus wetlands.",L.wildNone)]},
+{id:"dog",name:"Dogs",sci:"Canis familiaris",cat:"Companion",img:"assets/dog.jpg",pop:"National total unknown",popNote:"~470,000 in Punjab, 2019 official sources",
+ desc:"Livestock guardians and Punjabi landraces, beside a large uncounted free-roaming population — and no published genetics for any Pakistani dog type.",
+ breeds:[
+ B("Bakharwal","N","Azad Kashmir","Livestock guardian","","",["Mountain & Cold","Conservation"],"Guardian dog of Gujjar and Bakarwal herders in the Pir Panjal, mainly in India with smaller numbers in Pakistan. Not recognised by major kennel clubs."),
+ B("Gull Terr","N","Punjab","Guarding landrace","","",["Heat & Drought"],"Punjabi landrace from colonial-era Bull Terrier and local dog crosses. No registry, no written standard, no genetics."),
+ B("Free-roaming Dogs","N","Across Pakistan","Public health","","Exact population not known",["Conservation"],"Reported dog bites run into hundreds of thousands a year by province; the often-quoted 2,000–5,000 annual rabies deaths are an attributed estimate, not a verified national count. Genomics has a role in humane, evidence-based management.")]},
+{id:"cat",name:"Cats",sci:"Felis catus",cat:"Companion",img:"assets/cat.jpg",pop:"Not published",popNote:"No national cat data found",
+ desc:"Companion cats are part of the AGRoP concept — and an honest blank in Pakistan's public data. No population or breed dataset was found.",
+ breeds:[
+ B("Local Domestic Cat","N","Across Pakistan","Companion","","No published national data",["Conservation"],"A baseline diversity and inherited-health panel would be Pakistan's first companion-cat dataset."),
+ B("Persian (local lines)","N","Across Pakistan","Companion","","",["Conservation"],"Inherited-disease screening is the obvious first use case for pedigree cats in Pakistan.")]},
+{id:"ducks",name:"Ducks & Waterfowl",sci:"Anas platyrhynchos domesticus · Cairina moschata",cat:"Poultry",img:"assets/duck.jpg",pop:"0.31 million ducks",popNote:"Ducks, drakes & ducklings · Survey 2025–26",
+ desc:"The batakh of village ponds, rice country and the Indus valley. Pakistan keeps local ducks beside Khaki Campbell, Indian Runner, Muscovy and Pekin — production guidance exists, Pakistani duck genomics does not yet.",
+ breeds:[
+ B("Local Desi Duck","N","Sindh","Eggs & meat","0.31 million (all ducks)","Economic Survey 2025–26",["Eggs","Meat","Heat & Drought"],"Small village flocks near ponds in Sindh and Punjab; local birds are hardy and preferred by many buyers over imported breeds.",'No published genome or genetics study of Pakistani local ducks was found (December 2026). UVAS and Poultry Research Institute guidance covers husbandry and breeds, not DNA — so the local duck is a clean first AGRoP sequencing project.'),
+ B("Khaki Campbell","N","Punjab","Eggs, dual purpose","","Breed-wise population not published",["Eggs","Meat"],"The dual-purpose laying duck in Pakistani poultry guidance — about 200 eggs a year in the Poultry Research Institute booklet.",'Documented in Pakistan in production and feasibility literature; no Pakistani Khaki Campbell genome or marker study was found. A domestic-duck reference genome exists internationally.'),
+ B("Indian Runner","N","Punjab","Eggs","","Breed-wise population not published",["Eggs"],"Upright, active egg breed listed by the Poultry Research Institute, ranked with Khaki Campbell for laying.",'Production literature only in Pakistan; no published Pakistani genetics record was found.'),
+ B("Muscovy Duck","N","Across Pakistan","Meat","","Breed-wise population not published",["Meat"],"Cairina moschata — a separate species from mallard ducks, listed among Pakistan's meat ducks and noted as the best natural sitter.",'No Pakistani Muscovy genetics study was found; the species has international genomic resources AGRoP can build on.'),
+ B("White Pekin","N","Punjab","Meat","","Breed-wise population not published",["Meat"],"Fast-growing white meat duck in Pakistani guidance — 7 lb at eight weeks in the institute booklet.",'No Pakistani Pekin genetics study was found.'),
+ B("Aylesbury","N","Punjab","Meat","","Current flock status unknown",["Meat"],"British meat breed named in Pakistani duck guidance; present-day numbers are not published.",'No published Pakistani genetics record was found.'),
+ B("Domestic Goose","N","Across Pakistan","Meat, eggs & guarding","","No national figure published",["Meat","Eggs"],"Village and farm geese kept in small numbers; no breed-wise national data was found, so none is invented.",'No published Pakistani goose genetics study was found.'),
+ B("Greylag Goose (winter)","N","Sindh","Wild winter visitor","","Wetland counts only",["Conservation"],"Wild geese wintering with ducks and cranes on Indus wetlands along the Indus Flyway.",L.wildNone)]},
+{id:"otherpoultry",name:"Turkey, Quail & More",sci:"Meleagris · Coturnix · Numida · Struthio",cat:"Poultry",img:"assets/peacock.jpg",pop:"~1,000 ostriches",popNote:"Industry estimate · other types uncounted",
+ desc:"Turkey, Japanese quail, guinea fowl, pigeons, peafowl and ostrich farms — real Pakistani production research, almost no DNA work yet.",
+ breeds:[
+ B("Turkey","N","Punjab","Meat","","No national figure published",["Meat"],"Grown mainly through the private sector, with Poultry Research Institute training in turkey rearing.",'Captive-bird egg-quality research in Punjab includes turkey; no Pakistani turkey genome or marker study was found.'),
+ B("Japanese Quail","N","Punjab","Eggs & meat","","No national figure published",["Eggs","Meat"],"Batair kept commercially and at research centres across Punjab.",'UVAS Lahore studied four close-bred Japanese quail flocks (432 birds) for egg-quality traits (<a href="https://thejaps.org.pk/manuscript/2015-japs-124.pdf" target="_blank" rel="noopener">J. Animal &amp; Plant Sciences 2015</a>) — selection research, but no published Pakistani quail genome.'),
+ B("Helmeted Guinea Fowl","N","Punjab","Meat & ornamental","","No national figure published",["Meat","Heat & Drought"],"Raised in Pakistan as a decorative bird and for meat.",'University of Agriculture Faisalabad published reproductive physiology of guinea fowl in Pakistani seasons (<a href="https://thejaps.org.pk/manuscript/2016-japs-76.pdf" target="_blank" rel="noopener">JAPS 2016</a>); no Pakistani genetics record was found.'),
+ B("Domestic Pigeon","N","Across Pakistan","Racing, ornamental & meat","","Uncounted",["Conservation"],"Kabootar keeping is a deep Pakistani tradition, from rooftop lofts to racing and fancy breeds.",'No published genetics study of Pakistani pigeon types was found — a distinctive cultural-genomics opportunity.'),
+ B("Indian Peafowl (farmed)","N","Punjab","Ornamental","","Uncounted",["Conservation"],"Farmed and park peafowl across Punjab and Sindh, beside wild Tharparkar birds.",'No Pakistani peafowl genome record was found.'),
+ B("Ostrich","N","Punjab","Meat, leather & eggs","~1,000 birds","Industry estimate after Covid and 2022 floods",["Meat","Eggs","Heat & Drought"],"Punjab once had about 450 ostrich farms after a 2016 subsidy; a modern breeding centre at Lahore Safari Park is now reviving the sector.",'Egg-quality research on captive ostrich exists in Punjab; no Pakistani ostrich genetics study was found. Founder diversity matters in a flock this small. <a href="https://www.inp.net.pk/article-detail/inp-wealthpk/punjab-launches-initiative-to-promote-breeding-of-ostriches-turkeys" target="_blank" rel="noopener">Sector report</a>.')]},
+{id:"monkeys",name:"Monkeys & Langurs",sci:"Macaca mulatta · Semnopithecus spp.",cat:"Wildlife",img:"assets/monkey.jpg",pop:"No current national count",popNote:"Northern forests · Tharparkar langurs",
+ desc:"Pakistan's primates: rhesus macaques of the northern hills and grey langurs of the Himalaya and Tharparkar. Langur DNA has been studied in Pakistan; the rhesus monkey has not been genomically surveyed here.",
+ breeds:[
+ B("Rhesus Macaque (Monkey)","N","Khyber Pakhtunkhwa","IUCN Least Concern","","Older provincial surveys only",["Conservation","Mountain & Cold"],"Bandar of Murree, Swat, Kaghan, Chitral, Azad Kashmir and the Margalla Hills — moist and dry temperate forest, crop-raiding where forest meets farms.",'The rhesus macaque has a major international reference genome, but no published population-genetics study of Pakistan\'s own macaques was found (December 2026). Non-invasive sampling could map isolation and conflict populations.'),
+ B("Kashmir Grey Langur","M","Azad Kashmir","Semnopithecus ajax · Endangered","","Small declining pockets",["Conservation","Mountain & Cold"],"Leaf-eating langur of high Himalayan forest in northern Pakistan and Azad Kashmir; species status of local populations is still debated.",'Pakistani research collected 86 non-invasive samples from five grey-langur populations in Pakistan and Azad Kashmir, using RAPD, microsatellites and mitochondrial markers (COI, cytochrome b, 16S) — low diversity, high similarity between populations, five geographic groups. Marker work exists; no langur whole genome from Pakistan yet.'),
+ B("Central Himalayan Grey Langur","M","Khyber Pakhtunkhwa","Semnopithecus schistaceus","","Population unknown",["Conservation","Mountain & Cold"],"Reported with S. ajax from higher Himalayan hills extending into northern Pakistan.",'Included in the same Pakistani grey-langur genetic-diversity research; taxonomy and boundaries need genomic resolution.'),
+ B("Northern Plains Grey Langur","N","Sindh","IUCN Least Concern","","Tharparkar records",["Conservation","Heat & Drought"],"Semnopithecus entellus, reported from Tharparkar in Pakistan at the western edge of its Indian range.",'No Pakistani genetics study of the Tharparkar langurs was found.')]},
+{id:"mammals",name:"Wild Mammals",sci:"Cats · canids · deer · bats · rodents",cat:"Wildlife",img:"assets/wildcat.jpg",pop:"176–195 mammal taxa",popNote:"By checklist and year",
+ desc:"Lynx and Pallas's cat, wolves and otters, nilgai and musk deer, bats and marmots — beside the leopard, hyena and blackbuck in their own records. Most have never had a Pakistani DNA study.",
+ breeds:[
+ B("Eurasian Lynx","N","Gilgit-Baltistan","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"Turkestan lynx of the northern mountains and Potohar fringe.",L.wildNone),
+ B("Pallas's Cat","N","Balochistan","IUCN Least Concern","","Population unknown",["Conservation"],"Steppe cat of rocky slopes in Balochistan and the north-west.",L.wildNone),
+ B("Jungle Cat","N","Sindh","IUCN Least Concern","","Population unknown",["Conservation"],"Reed cat of wetlands, scrub and farmland.",L.wildNone),
+ B("Caracal","N","Balochistan","IUCN Least Concern","","Population unknown",["Conservation","Heat & Drought"],"Siah-gosh of arid Balochistan and Sindh.",L.wildNone),
+ B("Fishing Cat","N","Sindh","IUCN Vulnerable","","Population unknown",["Conservation"],"Wetland cat of the Indus delta and coast.",L.wildNone),
+ B("Leopard Cat","N","Khyber Pakhtunkhwa","IUCN Least Concern","","Population unknown",["Conservation"],"Forest cat of the north and coastal wetlands.",L.wildNone),
+ B("Indian Wolf","N","Sindh","Threatened in Pakistan","","Population unknown",["Conservation","Heat & Drought"],"Desert and hill wolf of Sindh, Balochistan and the north — hybridisation with dogs is an open genomic question.",L.wildNone),
+ B("Golden Jackal","N","Across Pakistan","IUCN Least Concern","","Widespread",["Conservation"],"Geedar of plains, scrub and foothills.",L.wildNone),
+ B("Bengal Fox","N","Punjab","IUCN Least Concern","","Population unknown",["Conservation"],"Indian fox of open plains and scrub.",L.wildNone),
+ B("Red Fox","N","Gilgit-Baltistan","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"Fox of northern mountains and cold deserts; Blanford's fox holds arid Balochistan.",L.wildNone),
+ B("Smooth-coated Otter","N","Sindh","IUCN Vulnerable","","Population unknown",["Conservation"],"Indus otter, including the Sindh form noted at Chotiari wetlands.",L.wildNone),
+ B("Indian Crested Porcupine","N","Across Pakistan","IUCN Least Concern","","Widespread",["Conservation"],"Seh of hills, scrub and farmland edges.",L.wildNone),
+ B("Wild Boar","N","Punjab","IUCN Least Concern","","Abundant locally",["Conservation"],"Riverine forest and crop country boar.",L.wildNone),
+ B("Nilgai","N","Sindh","IUCN Least Concern","","Population unknown",["Conservation","Heat & Drought"],"Blue bull of Tharparkar, Cholistan and Indus plains.",L.wildNone),
+ B("Hog Deer","N","Sindh","IUCN Endangered","","Population unknown",["Conservation"],"Para deer of Indus riverine grassland.",L.wildNone),
+ B("Barking Deer (Muntjac)","N","Khyber Pakhtunkhwa","Northern red muntjac","","Population unknown",["Conservation"],"Small forest deer of northern foothills.",L.wildNone),
+ B("Himalayan Musk Deer","N","Gilgit-Baltistan","IUCN Endangered","","Population unknown",["Conservation","Mountain & Cold"],"White-bellied musk deer of high northern forest, poached for musk.",L.wildNone),
+ B("Himalayan Goral","N","Khyber Pakhtunkhwa","IUCN Near Threatened","","Population unknown",["Conservation","Mountain & Cold"],"Goat-antelope of steep Himalayan slopes.",L.wildNone),
+ B("Honey Badger (Ratel)","N","Balochistan","IUCN Least Concern","","Population unknown",["Conservation"],"Arid-country badger of Balochistan and Sindh.",L.wildNone),
+ B("Indian Grey Mongoose","N","Across Pakistan","IUCN Least Concern","","Widespread",["Conservation"],"Nevla of farms and scrub.",L.wildNone),
+ B("Indian Flying Fox","N","Punjab","Fruit bat","","Colonies uncounted nationally",["Conservation"],"Large fruit bat and pollinator of plains and cities.",L.wildNone),
+ B("Insect Bats","N","Across Pakistan","Dozens of species","","Checklists only",["Conservation"],"Tomb bats, horseshoe bats and vesper bats from caves to cities — a whole mammal order without a Pakistani genomic baseline.",L.wildNone),
+ B("Himalayan Marmot","N","Gilgit-Baltistan","IUCN Least Concern","","Population unknown",["Conservation","Mountain & Cold"],"Deosai and Karakoram marmot, prey of bears and eagles.",L.wildNone),
+ B("Indian Desert Jird & Rodents","N","Sindh","Rodents of desert and farm","","Checklists only",["Conservation","Heat & Drought"],"Jirds, gerbils, rats and mice — ecologically central, genomically blank in Pakistan.",L.wildNone)]},
+{id:"fish",name:"Fish & Invertebrates",sci:"Indus fisheries · trout · bees · silkworm",cat:"Wildlife",img:"assets/fish.jpg",pop:"~198 freshwater fish",popNote:"Biodiversity Action Plan",
+ desc:"Golden mahseer and northern trout, rohu and catla of the Indus, honeybees and silkworm — food, income and pollination, with breeding genetics still to build.",
+ breeds:[
+ B("Golden Mahseer","N","Khyber Pakhtunkhwa","IUCN Endangered · national fish","","Population unknown",["Conservation"],"Pakistan's national fish, of northern hill rivers and the Potohar.",L.wildNone),
+ B("Rainbow Trout","N","Gilgit-Baltistan","Cold-water aquaculture","","Farmed, uncounted nationally",["Meat","Mountain & Cold"],"Introduced trout farmed in Gilgit-Baltistan, Swat and Kaghan cold water.",'Aquaculture research exists; no Pakistani trout broodstock genetics programme was found in the literature reviewed.'),
+ B("Brown Trout","N","Khyber Pakhtunkhwa","Introduced sport fish","","Population unknown",["Conservation","Mountain & Cold"],"Long-established in northern streams.",L.wildNone),
+ B("Rohu","N","Punjab","Major carp","","Farmed widely",["Meat"],"Labeo rohita, backbone of Pakistani pond aquaculture with catla and mrigal.",'No Pakistani rohu genome or national broodstock panel was found; international carp genomes exist to build on.'),
+ B("Catla","N","Sindh","Major carp","","Farmed widely",["Meat"],"Surface-feeding major carp of Indus and ponds.",'No Pakistani catla genetics baseline was found.'),
+ B("Common & Grass Carp","N","Across Pakistan","Aquaculture","","Farmed widely",["Meat"],"Introduced carps of ponds and reservoirs.",'No national broodstock genetics record was found.'),
+ B("Rita Catfish","N","Sindh","Indus catfish","","Population unknown",["Conservation","Meat"],"Indus delta and river catfish, with snakeheads and other native fish.",L.wildNone),
+ B("Eastern Honeybee","N","Khyber Pakhtunkhwa","Apis cerana","","Colonies uncounted",["Conservation"],"Native hive bee of northern hills.",'No Pakistani Apis cerana genome or diversity panel was found.'),
+ B("Western Honeybee","N","Punjab","Apis mellifera","","Commercial apiaries",["Conservation"],"Managed bee behind much of Pakistan's honey production; giant Apis dorsata nests wild in plains and foothills.",'No Pakistani honeybee breeding-genetics baseline was found.'),
+ B("Silkworm","N","Punjab","Bombyx mori","","Sericulture, uncounted",["Wool & Hair"],"Mulberry silkworm of Punjab and Khyber Pakhtunkhwa sericulture.",'No Pakistani silkworm strain-genomics record was found.')]}
+
+];
+</script>
+<script>
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function allBreeds(){var o=[];SPECIES.forEach(function(sp){sp.breeds.forEach(function(b){o.push({sp:sp,b:b})})});return o}
+function studied(sp){return sp.breeds.filter(function(b){return b.st!=="N"}).length}
+function coverage(sp){return Math.round(studied(sp)/sp.breeds.length*100)}
+function badge(b){return '<span class="badge st-'+b.st+'">'+ST[b.st]+'</span>'}
+function q(s){return "'"+String(s).replace(/'/g,"\\'")+"'"}
+var toastT;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3600)}
+var homeScroll=0;
+function goHome(id){
+ var wasDetail=!$("detailView").classList.contains("hidden");
+ $("detailView").classList.add("hidden");$("homeView").classList.remove("hidden");
+ if(id==="top"){homeScroll=0;window.scrollTo(0,0);return}
+ if(id){var e=$(id);if(!e)return;
+  var nav=document.querySelector("nav");var off=nav?nav.offsetHeight+8:0;
+  window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-off));return}
+ window.scrollTo(0,wasDetail?homeScroll:0)}
+function showDetail(html){
+ if(!$("homeView").classList.contains("hidden"))homeScroll=window.pageYOffset;
+ $("homeView").classList.add("hidden");var d=$("detailView");d.innerHTML=html;d.classList.remove("hidden");window.scrollTo(0,0)}
+function filterStatus(st){curCat="All";document.querySelectorAll(".tab").forEach(function(x,j){x.classList.toggle("active",j===0)});
+ $("exStatus").value=st;$("exSearch").value="";renderExplorer();goHome("explorer")}
+function clearFilters(){curCat="All";document.querySelectorAll(".tab").forEach(function(x,j){x.classList.toggle("active",j===0)});
+ $("exStatus").value="";$("exSearch").value="";$("exSort").value="coverage";renderExplorer();goHome("explorer")}
+
+/* stats — all sourced */
+var ALL=allBreeds(),NGAP=ALL.filter(function(x){return x.b.st==="N"}).length,NW=ALL.filter(function(x){return x.b.st==="W"}).length;
+[["251.3<small>m</small>","Livestock in Pakistan","PBS Census 2024","goHome('national')","National data"],
+ ["62.4<small>%</small>","Of agriculture value","Economic Survey 2025–26","goHome('national')","National data"],
+ ["74.7<small>Mt</small>","Milk produced","2025–26 · buffalo 44.4 Mt","traitJump('Milk')","Milk breeds"],
+ [ALL.length,"Breed & population records","In this portal, sourced","goHome('explorer')","Browse records"],
+ [NW,"With whole-genome data","Published studies only","filterStatus('Whole-genome data')","See them"],
+ ["1,816","Indus dolphins counted","WWF-Pakistan, 2017","openSpecies('dolphin')","Open record"]].forEach(function(s){
+ $("statsGrid").innerHTML+='<button class="stat" onclick="'+s[3]+'"><b>'+s[0]+'</b><i></i><span>'+s[1]+'</span><em>'+s[2]+'</em><span class="go">'+s[4]+' →</span></button>'});
+
+/* circles */
+var CIRCLE_IDS=["cattle","buffalo","sheep","goat","camel","poultry","ducks","monkeys","markhor","leopard","birds","dolphin"];
+$("circles").innerHTML=CIRCLE_IDS.map(function(id){var sp=SPECIES.filter(function(s){return s.id===id})[0];
+ return '<button class="circle" onclick="openSpecies('+q(sp.id)+')"><span class="ring"><img src="'+sp.img+'" alt="'+sp.name+'" loading="lazy" decoding="async"></span><b>'+sp.name+'</b><small>'+sp.breeds.length+' records · '+studied(sp)+' studied</small></button>'}).join("");
+
+/* explorer */
+var curCat="All";
+["All","Livestock","Poultry","Birds","Monkeys","Wildlife","Companion"].forEach(function(c){
+ var b=document.createElement("button");b.className="tab"+(c==="All"?" active":"");b.textContent=c==="All"?"All animals":c;
+ b.onclick=function(){curCat=c;document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active")});b.classList.add("active");renderExplorer()};
+ $("tabs").appendChild(b)});
+function renderExplorer(){
+ var query=$("exSearch").value.trim().toLowerCase(),st=$("exStatus").value,sort=$("exSort").value;
+ var list=SPECIES.filter(function(sp){
+  if(curCat==="Birds"&&["birds","ducks","otherpoultry","poultry"].indexOf(sp.id)<0)return false; if(curCat==="Monkeys"&&sp.id!=="monkeys")return false; if(curCat!=="All"&&curCat!=="Birds"&&curCat!=="Monkeys"&&sp.cat!==curCat)return false;
+  if(st&&!sp.breeds.some(function(b){return ST[b.st]===st}))return false;
+  if(!query)return true;
+  var hay=(sp.name+" "+sp.sci+" "+sp.cat+" "+sp.desc+" "+sp.breeds.map(function(b){return b.name+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+b.note}).join(" ")).toLowerCase();
+  return query.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})});
+ list.sort(function(a,b){return sort==="name"?a.name.localeCompare(b.name):sort==="gap"?coverage(a)-coverage(b):sort==="breeds"?b.breeds.length-a.breeds.length:coverage(b)-coverage(a)});
+ var nb=list.reduce(function(a,s){return a+s.breeds.length},0);
+ $("countLine").innerHTML="Showing <b>"+list.length+" animal groups</b> · "+nb+" breed &amp; population records"+(st?' with at least one <b>'+st+'</b> record':"");
+ $("speciesGrid").innerHTML=list.length?list.map(function(sp){
+  var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
+  var match=query?sp.breeds.filter(function(b){return (b.name+" "+b.region+" "+b.traits.join(" ")).toLowerCase().indexOf(query)>-1}):[];
+  return '<button class="card" onclick="openSpecies('+q(sp.id)+')"><span class="ph"><img src="'+sp.img+'" alt="'+sp.name+'" loading="lazy" decoding="async"><span class="catbadge">'+sp.cat+'</span></span><span class="bd">'
+  +'<h3>'+sp.name+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
+  +'<span class="poprow"><b>'+sp.pop+'</b><span>'+sp.popNote+'</span></span>'
+  +(match.length?'<p style="color:var(--teal);font-weight:600">Matches: '+match.slice(0,5).map(function(b){return b.name}).join(", ")+'</p>':"")
+  +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar"><i style="width:'+coverage(sp)+'%"></i></span>'
+  +'<span class="meta"><div><b>'+sp.breeds.length+'</b><span>Records</span></div><div><b>'+w+'</b><span>Whole-genome</span></div><div><b>'+(sp.breeds.length-studied(sp))+'</b><span>No record</span></div></span><span class="cardgo">Open '+sp.breeds.length+' records →</span></span></button>'}).join("")
+  :'<div class="empty"><h3 class="serif" style="font-size:26px;color:var(--green)">Nothing in the archive matches that yet.</h3><p>Try a breed like Sahiwal or Kamori, a place like Cholistan or Swat, or a trait like milk.</p><button class="morebtn" onclick="clearFilters()">Show all animals again</button></div>';
+}
+["exSearch","exStatus","exSort"].forEach(function(i){$(i).addEventListener("input",renderExplorer);$(i).addEventListener("change",renderExplorer)});
+renderExplorer();
+function showGaps(){curCat="All";document.querySelectorAll(".tab").forEach(function(x,j){x.classList.toggle("active",j===0)});
+ $("exStatus").value="No genome record found";$("exSort").value="gap";$("exSearch").value="";renderExplorer();goHome("explorer")}
+
+/* national tables */
+var POP=[["Cattle","55.86","61.96","cattle"],["Buffalo","47.74","49.1","buffalo"],["Sheep","44.59","33.5","sheep"],["Goats","95.83","91.8","goat"],["Camels","1.51","1.2","camel"],["Horses","0.553","0.4","horse"],["Donkeys (asses)","4.899","6.2","horse"],["Mules","0.296","0.2","horse"]];
+$("popTable").innerHTML='<table class="data"><tr><th>Animal</th><th class="n">PBS Census<br>2024</th><th class="n">Survey projection<br>2025–26</th></tr>'
+ +POP.map(function(r){return "<tr class='clickrow' onclick=\"openSpecies('"+r[3]+"')\" title='Open the "+r[0]+" records'><td><b style='color:var(--green)'>"+r[0]+"</b><span class='rowgo'>→</span></td><td class='n'>"+r[1]+"</td><td class='n' style='color:var(--muted)'>"+r[2]+"</td></tr>"}).join("")+"</table>"
+ +'<p class="srcnote">Tap any animal to open its breeds and published genetics.</p>' 
+ +'<p class="srcnote">The census found far more sheep and goats than the old projections assumed — and fewer donkeys. That gap is precisely why Pakistan needs a living animal data portal.</p>';
+var PROD=[["Milk, gross","74,689 thousand tonnes","traitJump('Milk')"],["— from buffalo","44,414","openSpecies('buffalo')"],["— from cattle","28,104","openSpecies('cattle')"],["— goat · camel · sheep","1,133 · 994 · 44","openSpecies('goat')"],["Meat, total","6,314 thousand tonnes","traitJump('Meat')"],["— beef · mutton · poultry","2,634 · 854 · 2,826","traitJump('Meat')"],["Eggs","28,279 million","traitJump('Eggs')"],["Poultry birds","2,474 million","openSpecies('poultry')"],["Rural / domestic poultry","98.48 million","openSpecies('poultry')"],["Wool · hair","50.8 · 34.5 thousand tonnes","traitJump('Wool & Hair')"]];
+$("prodTable").innerHTML='<table class="data">'+PROD.map(function(r){return "<tr class='clickrow' onclick=\""+r[2]+"\"><td>"+r[0]+"<span class='rowgo'>→</span></td><td class='n'>"+r[1]+"</td></tr>"}).join("")+"</table>"
+ +'<p class="srcnote">Tap a row to see the breeds behind that number.</p>';
+
+/* coverage */
+$("covChart").innerHTML=SPECIES.slice().sort(function(a,b){return coverage(b)-coverage(a)}).map(function(sp){
+ var cols={W:"#147a68",G:"#c2a13a",M:"#7fa8b8",N:"#f0e9d8"};
+ var segs=Object.keys(cols).map(function(s){var n=sp.breeds.filter(function(b){return b.st===s}).length;
+  return n?'<i style="width:'+(n/sp.breeds.length*100)+'%;background:'+cols[s]+'" title="'+ST[s]+': '+n+'"></i>':""}).join("");
+ return '<button class="covrow" onclick="openSpecies('+q(sp.id)+')"><b>'+sp.name+'</b><span class="covtrack">'+segs+'</span><span class="c">'+studied(sp)+' / '+sp.breeds.length+'</span></button>'}).join("");
+$("insightBox").innerHTML='<div class="eyebrow">The gap</div><div class="big" style="margin-top:18px">'+Math.round(NGAP/ALL.length*100)+'%</div>'
+ +'<h3>of these records have no published genome data</h3><p>'+NGAP+' of '+ALL.length+' breeds and populations in this portal have no whole-genome, SNP or marker study we could find. Cattle and buffalo lead; sheep, camels, poultry, wildlife and companion animals are the frontier — where AGRoP sequencing should go first.</p>'
+ +'<button onclick="showGaps()">Show the gaps →</button>';
+
+/* milestones */
+var MILES=[
+["2019","Eleven cattle breeds, whole genomes","NIBGE Faisalabad resequenced 20 sires from 11 Pakistani cattle breeds at about 16× coverage — 67.3 million SNPs and 1.08 million InDels. Red Sindhi and Sahiwal are the closest relatives.","https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0215065","PLoS ONE"],
+["2020","Nili-Ravi buffalo GWAS","UVAS Lahore genotyped 167 Nili-Ravi bulls, finding 13,039 SNPs, two lineages and association signals for milk and body weight.","https://pmc.ncbi.nlm.nih.gov/articles/PMC7685427/","PLoS ONE"],
+["2020","Camel SNPs, first panel","Genotyping-by-sequencing of Marecha and Lassi camels discovered 63,619 SNPs — still the only published SNP data for Pakistan's twenty camel breeds.","https://pubmed.ncbi.nlm.nih.gov/32421863/","Animal Genetics"],
+["2023","Buffalo breed markers","A 228-buffalo, 14-country resequencing dataset identified breed-specific markers for Nili (1,918), Nili-Ravi (1,549), Azakheli (404) and Kundi (341) — and showed Nili is still distinct.","https://pmc.ncbi.nlm.nih.gov/articles/PMC10416883/","Animals"],
+["2025","Beetal goat GWAS","631 Beetal goats on a 50K SNP chip: 45,744 quality-controlled SNPs and 10 significant markers for body weight — precision breeding material for AGRoP4Breeding.","https://link.springer.com/content/pdf/10.1186/s41936-025-00437-6.pdf","J. Basic & Applied Zoology"],
+["2025","Indus dolphin genome","A de novo draft genome revealed heterozygosity of just 0.0218% and an ancient bottleneck — genomic evidence for how carefully the remaining 1,816 counted dolphins must be managed.","https://pmc.ncbi.nlm.nih.gov/articles/PMC12103917/","Ecology & Evolution"],
+["2025","Snow leopards, counted by DNA","Pakistan's first national survey: 155 animals by camera trap, 167 by genetics, from more than 1,000 scats collected over six years.","https://tribune.com.pk/story/2573836/renewed-resolve-to-protect-155-endangered-mountain-cats-pakistan-houses?amp=1","National survey"],
+["2012–24","Aseel and village chickens","UVAS microsatellite work on four Aseel varieties, and mtDNA of 185 indigenous cockfighting chickens showing haplogroup D at 81.6%. No village-chicken genome yet.","https://doaj.org/article/ea5bf80e7b274900b3625aa32a889546","Pakistan Veterinary Journal"],
+["2024","A new national baseline","The PBS 7th Agricultural Census counted 251.3 million livestock and published breed-wise cattle populations — the denominator every future genome record should be measured against.","https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-NO-7.10.pdf","PBS Table 7.10"]];
+var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See national data"]];
+$("miles").innerHTML=MILES.map(function(m,i){return '<article class="mile"><span class="yr">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="acts"><button class="open" onclick="'+MILE_ACT[i][0]+'">'+MILE_ACT[i][1]+' →</button><a href="'+m[3]+'" target="_blank" rel="noopener">'+m[4]+' ↗</a></div></article>'}).join("");
+
+/* traits */
+var curTrait="Milk",traitAll=false;
+function renderTraits(){
+ $("traitBtns").innerHTML=TRAITS.map(function(t){return '<button class="traitbtn'+(t===curTrait?" active":"")+'" onclick="curTrait='+q(t)+';traitAll=false;renderTraits()">'+t+'</button>'}).join("");
+ var order={W:0,G:1,M:2,N:3};
+ var hits=allBreeds().filter(function(x){return x.b.traits.indexOf(curTrait)>-1}).sort(function(a,b){return order[a.b.st]-order[b.b.st]});
+ $("traitGrid").innerHTML=(traitAll?hits:hits.slice(0,18)).map(function(x){
+  return '<button class="tcard" onclick="openBreed('+q(x.sp.id)+','+q(x.b.name)+')"><img src="'+x.sp.img+'" alt="" loading="lazy" decoding="async"><span><b>'+x.b.name+'</b><small>'+x.sp.name+' · '+x.b.region+' · '+x.b.purpose+'</small><span class="g">'+ST[x.b.st]+'</span></span></button>'}).join("");
+ $("traitNote").innerHTML=hits.length+" records in the portal are known for "+curTrait.toLowerCase()+(hits.length>18&&!traitAll?" — showing the 18 with the strongest published genetics first.":".")+" Trait assignments follow published breed purpose and adaptation, not unproven gene claims."
+  +(hits.length>18?'<br><button class="morebtn" onclick="traitAll=!traitAll;renderTraits()">'+(traitAll?"Show fewer":"Show all "+hits.length+" records")+' →</button>':"");
+}
+renderTraits();
+function traitJump(t){curTrait=t;renderTraits();goHome("traits")}
+
+/* compare */
+var breedOptions=allBreeds().map(function(x,i){return '<option value="'+i+'">'+x.b.name+' — '+x.sp.name+'</option>'}).join("");
+$("cmpA").innerHTML=breedOptions;$("cmpB").innerHTML=breedOptions;
+function idxOf(n){var a=allBreeds();for(var i=0;i<a.length;i++)if(a[i].b.name===n)return i;return 0}
+$("cmpA").value=idxOf("Sahiwal");$("cmpB").value=idxOf("Nili-Ravi");
+function renderCompare(){
+ var A=allBreeds()[+$("cmpA").value],C=allBreeds()[+$("cmpB").value];
+ function row(l,f){return "<tr><td>"+l+"</td><td>"+f(A)+"</td><td>"+f(C)+"</td></tr>"}
+ $("cmpOut").innerHTML='<table class="cmp"><tr><th></th><th>'+A.b.name+'</th><th>'+C.b.name+'</th></tr>'
+ +row("Animal",function(x){return x.sp.name+"<br><small style='color:var(--faint)'>"+x.sp.sci+"</small>"})
+ +row("Region",function(x){return x.b.region})
+ +row("Purpose",function(x){return x.b.purpose})
+ +row("Population",function(x){return x.b.pop?("<b style='color:var(--green)'>"+x.b.pop+"</b><br><small style='color:var(--faint)'>"+x.b.popNote+"</small>"):"<span style='color:var(--faint)'>Not published</span>"})
+ +row("Genetics",function(x){return badge(x.b)})
+ +row("Known for",function(x){return x.b.traits.join(", ")})+"</table>"
+ +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px"><button class="btn ghost" onclick="openBreed('+q(A.sp.id)+','+q(A.b.name)+')">Open '+A.b.name+'</button><button class="btn ghost" onclick="openBreed('+q(C.sp.id)+','+q(C.b.name)+')">Open '+C.b.name+'</button></div>';
+}
+$("cmpA").onchange=renderCompare;$("cmpB").onchange=renderCompare;renderCompare();
+
+/* regions */
+var REGIONS=["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Gilgit-Baltistan","Azad Kashmir","Across Pakistan"],curRegion="Punjab";
+function renderRegions(){
+ $("regionBtns").innerHTML=REGIONS.map(function(r){var n=allBreeds().filter(function(x){return x.b.region===r}).length;
+  return '<button class="region'+(r===curRegion?" active":"")+'" onclick="curRegion='+q(r)+';renderRegions()"><b>'+r+'</b><small>'+n+' records</small></button>'}).join("");
+ var hits=allBreeds().filter(function(x){return x.b.region===curRegion});
+ $("regionLine").innerHTML="<b>"+curRegion+"</b> — "+hits.length+" breeds &amp; populations. Tap one to open its record.";
+ $("regionOut").innerHTML=hits.map(function(x){return '<button class="pill" onclick="openBreed('+q(x.sp.id)+','+q(x.b.name)+')">'+x.b.name+' <span style="color:var(--faint)">· '+x.sp.name+'</span></button>'}).join("");
+}
+renderRegions();
+
+/* tools */
+var TOOLS=[["01","AGRoP","The animal genome database — breeds, populations, census data and published studies, organised in one national archive.","explorer","Live data"],
+["02","AGRoPid","DNA barcoding and species identification — pangolin scales, dolphin water samples, market meat. One sequence in, a confident match out.","","Planned"],
+["03","AGRoP Assistant","A genomic and variant assistant that answers in plain language, with sources attached to every claim.","assistant","Live records"],
+["04","AGRoP4Breeding","Validated markers for precision breeding, starting from real Beetal, Nili-Ravi and cattle SNP studies.","","Planned"]];
+$("toolGrid").innerHTML=TOOLS.map(function(t){
+ return '<button class="tool" onclick="'+(t[3]?"goHome('"+t[3]+"')":"openTool("+q(t[1])+")")+'"><span class="num"><span>'+t[0]+' / 04</span><span class="tag">'+t[4]+'</span></span><h3>'+t[1]+'</h3><p>'+t[2]+'</p><span class="go">'+(t[3]?"Open":"See what it will do")+' →</span></button>'}).join("");
+$("miniTools").innerHTML=[["Genome Browser","Planned · chromosome by chromosome"],["BLAST","Planned · sequence similarity"],["SNP Hub","Planned · variants & InDels"],["GWAS","Planned · trait associations"],["Haplotype Tracker","Planned · inheritance blocks"],["Trait Explorer","Live · breed by trait"]].map(function(t){
+ return '<button class="minitool" onclick="'+(t[0]==="Trait Explorer"?"goHome('traits')":"openTool("+q(t[0])+")")+'">'+t[0]+'<small>'+t[1]+'</small></button>'}).join("");
+
+/* Planned tools open a real page: what the tool will do, what it needs before it
+   can run, and the published records in this portal it will open on. No sequence
+   service is faked — AGRoP does not hold the sequence files yet. */
+var TOOL_INFO={
+"AGRoPid":{sub:"DNA barcoding and species identification",
+ what:"One DNA barcode sequence in, a confident species match out — for pangolin scales seized at a border, water samples from the Indus, or meat in a market.",
+ steps:[["Paste or upload a sequence","a COI or cytochrome-b barcode read from the unknown sample."],["Match against the Pakistani reference library","voucher-backed barcodes, each tied to a named animal, place and permit."],["Read the answer","species, match confidence, the nearest reference records, and what to sample next if the match is weak."]],
+ needs:"A voucher-backed Pakistani barcode library. That library does not exist yet for the animals that need it most — which is why the pangolin reference set is a first AGRoP priority, not a finished service.",
+ recs:[["pangolin","Indian Pangolin — Potohar"],["dolphin","Indus River Dolphin"],["leopard","Snow Leopard — Pakistan"],["markhor","Flare-horned Markhor"]]},
+"AGRoP4Breeding":{sub:"Validated markers for precision breeding",
+ what:"Turn published SNP studies into breeding decisions: which markers are validated in which Pakistani breed, for which trait, and how strong the evidence is.",
+ steps:[["Choose a breed and a trait","milk, growth, fertility, heat tolerance or disease resistance."],["See only validated markers","each with its study, sample size and effect — unvalidated associations stay labelled as such."],["Plan the mating or the panel","a marker panel a breeder or station can actually order and use."]],
+ needs:"Marker effects re-validated in independent Pakistani herds, plus phenotype records linked to genotypes. The discovery studies below are real; the validated breeding panels are the next step.",
+ recs:[["goat","Beetal"],["buffalo","Nili-Ravi"],["cattle","Sahiwal"],["camel","Marecha"]],live:["traits","Use the live Trait Explorer"]},
+"Genome Browser":{sub:"Chromosome by chromosome",
+ what:"Walk along a Pakistani genome — genes, variants and trait signals on the same coordinates, breed beside breed.",
+ steps:[["Pick a genome","starting from the resequenced cattle and buffalo and the Indus dolphin draft genome."],["Move by chromosome, gene or region","annotated genes with the variants found in Pakistani animals."],["Compare breeds in place","where Sahiwal and Red Sindhi agree, and where they do not."]],
+ needs:"The sequence and annotation files themselves, deposited with AGRoP by the institutions that produced them. This portal cites those studies; it does not yet host their files.",
+ recs:[["cattle","Sahiwal"],["buffalo","Nili-Ravi"],["dolphin","Indus River Dolphin"]]},
+"BLAST":{sub:"Sequence similarity search",
+ what:"Ask whether a sequence you hold has been seen in a Pakistani animal before — and in which breed, population or study.",
+ steps:[["Paste a DNA or protein sequence","or upload a FASTA file."],["Search the AGRoP sequence collection","Pakistani genomes, gene sequences and barcodes first, public archives second."],["Open the matching record","every hit lands on the breed or population record in this portal."]],
+ needs:"A hosted sequence collection and search service. Until institutions deposit their sequence files, there is nothing honest to search against — so this page explains the tool instead of pretending to run it.",
+ recs:[["cattle","Sahiwal"],["dolphin","Indus River Dolphin"],["goat","Beetal"]]},
+"SNP Hub":{sub:"Variants and InDels",
+ what:"Every published variant for a Pakistani breed in one place: 67.3 million cattle SNPs, buffalo breed markers, camel and Beetal panels.",
+ steps:[["Filter by animal, breed or chromosome","variant type, frequency and study."],["See who carries it","which breeds share a variant and which carry it alone."],["Export a panel","a marker list ready for a genotyping order or a thesis."]],
+ needs:"Variant files (VCF) deposited per study, on one reference coordinate system per species. The counts and citations are already in the records below.",
+ recs:[["cattle","Sahiwal"],["buffalo","Nili"],["camel","Marecha"],["goat","Beetal"]]},
+"GWAS":{sub:"Trait associations",
+ what:"Association signals for milk, growth and adaptation, shown with their sample sizes — so a strong signal and a small-sample hint never look the same.",
+ steps:[["Start from a trait","or from a breed with a published GWAS."],["Read the Manhattan plot with its caveats","animals genotyped, markers tested, significance threshold."],["Follow a signal to its record","candidate genes and what validation is still missing."]],
+ needs:"Summary statistics and phenotypes from each study team. Two Pakistani GWAS are already documented in this portal — Nili-Ravi buffalo and Beetal goat.",
+ recs:[["buffalo","Nili-Ravi"],["goat","Beetal"]]},
+"Haplotype Tracker":{sub:"Inheritance blocks",
+ what:"Follow blocks of DNA through breeds and generations — shared ancestry, recent crossbreeding, and the signatures of selection for heat, milk or mountains.",
+ steps:[["Choose two or more populations","for example the eleven resequenced cattle breeds."],["See shared and private blocks","where breeds are closest relatives, in the DNA rather than in folklore."],["Flag erosion","local blocks being lost where exotic crossbreeding is heaviest."]],
+ needs:"Phased genotype data across breeds. The cattle resequencing already shows Red Sindhi and Sahiwal are the closest relatives; the tracker makes that explorable.",
+ recs:[["cattle","Sahiwal"],["cattle","Red Sindhi"],["buffalo","Nili-Ravi"]]},
+"Contribute data":{sub:"Deposit a dataset with AGRoP",
+ what:"Scientists submit a dataset with its metadata, an institution reviews it, and the record publishes here with a permanent citation — so Pakistani work stops being scattered across journals and hard drives.",
+ steps:[["Describe the animals","species, breed, place, permits, phenotypes and how samples were taken."],["Deposit the data","sequences, variants or marker tables, with the study that produced them."],["Review, then publish","an institutional check, then a public record credited to the team that did the work."]],
+ needs:"The submission service and the review workflow, agreed with the institutions that will approve records. Until then, this page is the specification — and every record in the portal shows the fields a contribution will fill.",
+ recs:[["cattle","Rojhan"],["sheep","Kajli"],["ducks","Local Desi Duck"]]}
+};
+function openTool(name,context){
+ var t=TOOL_INFO[name]; if(!t)return;
+ var recs=t.recs.map(function(r){
+   var sp=SPECIES.filter(function(x){return x.id===r[0]})[0];
+   var b=sp&&sp.breeds.filter(function(x){return x.name===r[1]})[0];
+   return b?'<button class="pill" onclick="openBreed('+q(r[0])+','+q(r[1])+')">'+r[1]+' <span style="color:var(--faint)">· '+sp.name+'</span></button>':""}).join("");
+ showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="goHome(\'tools\')">The AGRoP Platform</button> › <span>'+name+'</span></div>'
+ +'<section style="padding:10px 0 84px"><span class="badge st-G">Planned · in development</span>'
+ +'<h1 class="serif" style="font-size:clamp(34px,4vw,50px);color:var(--green);margin:16px 0 6px">'+name+'</h1>'
+ +'<div class="sci" style="font-size:15px">'+t.sub+'</div>'
+ +'<p style="color:var(--muted);font-size:16.5px;line-height:1.75;max-width:760px;margin:14px 0 34px">'+t.what+(context?' You came here from the <b style="color:var(--green)">'+context+'</b> record.':'')+'</p>'
+ +'<div class="twocol"><div class="panel"><h3 class="t">What you will be able to do</h3><ul class="toolsteps">'
+ +t.steps.map(function(x,i){return '<li><b>'+(i+1)+'. '+x[0]+'</b> — '+x[1]+'</li>'}).join("")+'</ul></div>'
+ +'<div class="panel"><h3 class="t">What it needs before it can run</h3>'
+ +'<p style="color:var(--muted);font-size:14.5px;line-height:1.75;margin:0 0 20px">'+t.needs+'</p>'
+ +'<h3 class="t" style="margin:26px 0 12px">Real records it will open on</h3><div class="pillrow">'+recs+'</div>'
+ +(t.live?'<p style="margin-top:22px"><button class="btn gold" onclick="goHome(\''+t.live[0]+'\')">'+t.live[1]+' →</button></p>':"")
+ +'</div></div>'
+ +'<div style="margin-top:38px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn ghost" onclick="goHome(\'tools\')">← All AGRoP tools</button><button class="btn ghost" onclick="goHome(\'explorer\')">Species Explorer</button><button class="btn ghost" onclick="goHome(\'sources\')">Sources &amp; provenance</button></div>'
+ +'</section></div>');
+}
+
+/* sources */
+var SOURCES=[
+["Official statistics",[
+ ["Pakistan Economic Survey 2025–26, Chapter 2 — Agriculture","https://www.finance.gov.pk/survey/chapter_26/2_Agriculture.pdf","Livestock share, production, poultry, census baseline"],
+ ["PBS 7th Agricultural Census — Table 7.10","https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-NO-7.10.pdf","Breed-wise cattle populations, 2024"],
+ ["PBS Census National Report coverage","https://www.wealthpk.pk/news/32426042","251.3 million livestock; species totals"],
+ ["PARC — Animal Sciences Division","https://parc.gov.pk/Detail/NTVjZmUxOGEtMDdmMC00OGQwLWE3NTktY2YzMDg4NWUyOTIy","National livestock R&D, breed improvement"],
+ ["UVAS — indigenous poultry","https://uvas.edu.pk/advisory_service/PAS/Desi/imp.php","Aseel varieties, Desi, Naked Neck, Fayoumi"]]],
+["Genomics papers",[
+ ["Iqbal et al. 2019 — 11 cattle breeds resequenced","https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0215065","67.3m SNPs · NIBGE Faisalabad"],
+ ["Islam et al. 2020 — Nili-Ravi GWAS","https://pmc.ncbi.nlm.nih.gov/articles/PMC7685427/","167 bulls · 13,039 SNPs · UVAS"],
+ ["Buffalo breed SNP markers, 2023","https://pmc.ncbi.nlm.nih.gov/articles/PMC10416883/","228 buffalo · 34.7m SNPs"],
+ ["Beetal GWAS, 2025","https://link.springer.com/content/pdf/10.1186/s41936-025-00437-6.pdf","631 goats · 45,744 SNPs"],
+ ["Marecha & Lassi camel SNPs, 2020","https://pubmed.ncbi.nlm.nih.gov/32421863/","63,619 SNPs discovered"],
+ ["Sheep microsatellite diversity","https://www.sciencedirect.com/science/article/abs/pii/S0921448816303832","Five breeds · 18 markers"],
+ ["Indus dolphin draft genome, 2025","https://pmc.ncbi.nlm.nih.gov/articles/PMC12103917/","Heterozygosity 0.0218%"]]],
+["Wildlife & breeds",[
+ ["IUCN — Markhor assessment","https://www.iucnredlist.org/fr/species/3787/97218336/pdf","Near Threatened, 2015"],
+ ["Northern Pakistan markhor population","https://www.mdpi.com/2071-1050/14/15/9567","7,579 estimated, 2019–21"],
+ ["First national snow leopard survey","https://tribune.com.pk/story/2573836/renewed-resolve-to-protect-155-endangered-mountain-cats-pakistan-houses?amp=1","155 camera · 167 genetic, 2025"],
+ ["WWF Indus dolphin count","https://www.dawn.com/news/1376234","1,816 counted, 2017"],
+ ["Indian pangolin study, 2024","https://pubmed.ncbi.nlm.nih.gov/39336154/","District population estimate"],
+ ["Khan et al. 2008 — goat breeds","https://api.fspublishers.org/viewPaper/88921_..pdf","36 named breeds · 2006 populations"],
+ ["Pakistan bird checklist","https://en.wikipedia.org/wiki/List_of_birds_of_Pakistan","Recorded avifauna, chukar to houbara"],
+ ["Wildlife of Sindh review, 2018","https://www.researchgate.net/profile/Ubaid-Ullah-15/publication/326261299_REVIEW_OF_THE_DISTRIBUTION_STATUS_AND_CONSERVATION_OF_THE_WILDLIFE_OF_SINDH/links/5fed64bca6fdccdcb81b0298/REVIEW-OF-THE-DISTRIBUTION-STATUS-AND-CONSERVATION-OF-THE-WILDLIFE-OF-SINDH.pdf","420 bird, 82 mammal species in Sindh surveys"],
+ ["Mammals of Pakistan checklist","https://en.wikipedia.org/wiki/List_of_mammals_of_Pakistan","Cats, canids, deer, bats, rodents"],
+ ["Grey langur genetics, Pakistan","https://define.pk/document.php?id=1794438790389&type=thesis","86 non-invasive samples · markers & mtDNA"],
+ ["Duck & quail farming guidance","https://zartash.pk/agriculture-in-pakistan/quail-and-duck-farming-in-pakistan/","Poultry Research Institute breeds"],
+ ["Biodiversity Action Plan (IUCN)","https://portals.iucn.org/library/sites/library/files/documents/2000-081.pdf","Mammal, bird, reptile and fish counts"]]]];
+$("srcGrid").innerHTML=SOURCES.map(function(g){
+ return '<div class="src"><h3>'+g[0]+'</h3><ul>'+g[1].map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+' ↗</a><br>'+s[2]+'</li>'}).join("")+"</ul></div>"}).join("");
+
+/* detail pages */
+function openSpecies(id){
+ var sp=SPECIES.filter(function(s){return s.id===id})[0]; if(!sp)return;
+ var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
+ showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="goHome(\'explorer\')">Species Explorer</button> › <span>'+sp.name+'</span></div>'
+ +'<div class="detailhero"><div class="photo"><img src="'+sp.img+'" alt="'+sp.name+'"><span class="catbadge">'+sp.cat+'</span></div><div>'
+ +'<div class="kicker">'+sp.cat+'</div><h1>'+sp.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+'</div><p class="lede">'+sp.desc+'</p>'
+ +'<div class="kpis"><div class="kpi"><b>'+sp.pop+'</b><span>Population</span><em>'+sp.popNote+'</em></div><div class="kpi"><b>'+sp.breeds.length+'</b><span>Records</span></div><div class="kpi"><b>'+studied(sp)+'</b><span>With published genetics</span></div><div class="kpi"><b>'+w+'</b><span>Whole-genome data</span></div></div>'
+ +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar" style="height:8px"><i style="width:'+coverage(sp)+'%"></i></span>'
+ +'<p class="srcnote">Status reflects published evidence found in December 2026. Each record carries its own citation.</p></div></div>'
+ +'<section style="padding:6px 0 84px"><div class="sec-head"><div><div class="kicker">Breeds &amp; populations</div><h2>Choose a record to see the evidence.</h2></div></div>'
+ +sp.breeds.map(function(b){
+   return '<button class="breedrow" onclick="openBreed('+q(sp.id)+','+q(b.name)+')"><img src="'+sp.img+'" alt="">'
+   +'<span><h3>'+b.name+'</h3><small>'+b.region+' · '+b.purpose+'</small></span>'
+   +'<span class="hideS">'+badge(b)+'</span>'
+   +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'+(b.pop||"Population not published")+'</b><br><small>'+(b.popNote||b.traits.join(" · "))+'</small></span>'
+   +'<span class="arrow">→</span></button>'}).join("")
+ +'</section></div>');
+}
+function openBreed(id,name){
+ var sp=SPECIES.filter(function(s){return s.id===id})[0]; if(!sp)return;
+ var b=sp.breeds.filter(function(x){return x.name===name})[0]; if(!b)return openSpecies(id);
+ var related=allBreeds().filter(function(x){return x.b!==b&&x.b.traits.some(function(t){return b.traits.indexOf(t)>-1})&&x.sp.cat===sp.cat}).slice(0,8);
+ showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="goHome(\'explorer\')">Species</button> › <button onclick="openSpecies('+q(sp.id)+')">'+sp.name+'</button> › <span>'+b.name+'</span></div>'
+ +'<div class="detailhero"><div class="photo"><img src="'+sp.img+'" alt="'+sp.name+'"><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
+ +badge(b)+'<h1>'+b.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
+ +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>'+(b.pop||"Not published")+'</b><span>Population</span><em>'+(b.popNote||"No reliable published figure found")+'</em></div><div class="kpi"><b style="font-size:20px">'+b.purpose+'</b><span>Purpose / status</span><em>'+b.region+'</em></div></div>'
+ +'<div class="pillrow">'+b.traits.map(function(t){return '<button class="pill" onclick="traitJump('+q(t)+')">'+t+'</button>'}).join("")+'</div>'
+ +'</div></div>'
+ +'<section style="padding:4px 0 84px"><div class="twocol">'
+ +'<div class="panel"><h3 class="t">Documented genetics research</h3><p class="sub">What is actually published — nothing more, nothing invented.</p>'
+ +'<div class="evidence">'+b.research+'</div>'
+ +'<h3 class="t" style="margin-top:32px">Record</h3><dl class="facts">'
+ +'<div><dt>Animal</dt><dd>'+sp.name+' · <i>'+sp.sci+'</i></dd></div>'
+ +'<div><dt>Home region</dt><dd>'+b.region+'</dd></div>'
+ +'<div><dt>Purpose / status</dt><dd>'+b.purpose+'</dd></div>'
+ +'<div><dt>Population</dt><dd>'+(b.pop?b.pop+(b.popNote?" — "+b.popNote:""):"Not published in the sources reviewed")+'</dd></div>'
+ +'<div><dt>Species population</dt><dd>'+sp.pop+' — '+sp.popNote+'</dd></div>'
+ +'<div><dt>Research status</dt><dd>'+ST[b.st]+'</dd></div></dl></div>'
+ +'<div class="panel"><h3 class="t">'+(b.st==="N"?"This is a research opportunity":"What AGRoP adds next")+'</h3>'
+ +'<p style="color:var(--muted);font-size:14.5px;line-height:1.75;margin:0 0 18px">'+(b.st==="N"
+   ? "No published genome record was found for "+b.name+". In AGRoP, a student or institution can register the first sampling project here — phenotype and population survey, DNA banking with permits, then sequencing — so the work is visible nationally and never duplicated."
+   : "The published work above is scattered across journals and institutions. AGRoP brings the sequences, variants, phenotypes and citations for "+b.name+" into one open record, then layers structural variants, larger population panels and validated trait markers on top.")+'</p>'
+ +'<button class="btn gold" onclick="openTool(\'Contribute data\','+q(b.name)+')">Contribute data · planned →</button>'
+ +'<h3 class="t" style="margin:34px 0 14px">Related records</h3><div class="pillrow">'
+ +related.map(function(x){return '<button class="pill" onclick="openBreed('+q(x.sp.id)+','+q(x.b.name)+')">'+x.b.name+' <span style="color:var(--faint)">· '+x.sp.name+'</span></button>'}).join("")
+ +'</div><p class="srcnote">Related by purpose and adaptation within '+sp.cat.toLowerCase()+'.</p></div>'
+ +'</div><div style="margin-top:40px;display:flex;gap:9px;flex-wrap:wrap"><button class="btn ghost" onclick="openSpecies('+q(sp.id)+')">← All '+sp.name.toLowerCase()+' records</button><button class="btn ghost" onclick="goHome(\'sources\')">Sources &amp; provenance</button></div>'
+ +'</section></div>');
+}
+
+/* search */
+function searchHits(query){
+ var raw=query.trim().toLowerCase(); if(!raw)return[];
+ var SYN={monkey:"macaque",monkeys:"macaque",bandar:"macaque",batakh:"duck",ducks:"duck",birds:"bird",goats:"goat",camels:"camel",buffaloes:"buffalo",chickens:"chicken",dogs:"dog",cats:"cat",horses:"horse",donkeys:"donkey",snakes:"snake",turtles:"turtle",frogs:"frog",bats:"bat",bees:"bee",cows:"cattle",cow:"cattle",bhains:"buffalo",bakri:"goat",oont:"camel",murghi:"chicken"};
+ var toks=[];
+ raw.split(/[^a-z0-9]+/).forEach(function(w){if(!w)return;w=SYN[w]||w;if(toks.indexOf(w)<0)toks.push(w)});
+ if(!toks.length)return[];
+ function has(hay){return toks.every(function(w){return hay.indexOf(w)>-1})}
+ function score(name,hay){
+  var n=name.toLowerCase(),sc=0;
+  if(n===raw)sc+=120; else if(n.indexOf(raw)===0)sc+=90; else if(n.indexOf(raw)>-1)sc+=70;
+  toks.forEach(function(w){if(n.indexOf(w)===0)sc+=30;else if(n.indexOf(w)>-1)sc+=20;else if(hay.indexOf(w)>-1)sc+=4});
+  return sc}
+ var hits=[];
+ SPECIES.forEach(function(sp){
+  var shay=(sp.name+" "+sp.sci+" "+sp.cat).toLowerCase();
+  if(has(shay))hits.push({sp:sp,label:sp.name,sub:sp.cat+" · "+sp.breeds.length+" records · "+sp.pop,sc:score(sp.name,shay)+6});
+  sp.breeds.forEach(function(b){
+   var hay=(b.name+" "+sp.name+" "+sp.sci+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+ST[b.st]).toLowerCase();
+   if(has(hay))hits.push({sp:sp,b:b,label:b.name,sub:sp.name+" · "+b.region+" · "+ST[b.st],sc:score(b.name,hay)})})});
+ return hits.sort(function(a,b){return b.sc-a.sc}).slice(0,8)}
+$("heroSearch").addEventListener("input",function(){
+ var hits=searchHits(this.value),r=$("heroResults");
+ if(!this.value.trim()){r.classList.remove("open");return}
+ r.innerHTML=hits.length?hits.map(function(h){
+  return '<button class="result" onclick="'+(h.b?"openBreed("+q(h.sp.id)+","+q(h.b.name)+")":"openSpecies("+q(h.sp.id)+")")+'"><img src="'+h.sp.img+'" alt=""><span><b>'+h.label+'</b><small>'+h.sub+'</small></span></button>'}).join("")
+  :'<div style="padding:19px;color:var(--muted);font-size:14.5px">No record matches yet — try Sahiwal, Kamori, markhor or Sindh.</div>';
+ r.classList.add("open")});
+$("heroSearch").addEventListener("keydown",function(e){if(e.key==="Enter")heroGo()});
+document.addEventListener("click",function(e){if(!e.target.closest(".searchbox"))$("heroResults").classList.remove("open")});
+function heroGo(){var h=searchHits($("heroSearch").value)[0];
+ if(h){h.b?openBreed(h.sp.id,h.b.name):openSpecies(h.sp.id)}
+ else{$("exSearch").value=$("heroSearch").value;renderExplorer();goHome("explorer")}}
+function quick(s){var hits=searchHits(s);var h=hits.filter(function(x){return x.b&&x.b.name.toLowerCase().indexOf(s.toLowerCase())===0})[0]||hits.filter(function(x){return x.b})[0]||hits[0];
+ if(h)h.b?openBreed(h.sp.id,h.b.name):openSpecies(h.sp.id)}
+
+/* AGRoP Assistant over portal data */
+var QS=["Which cattle breeds have no genome data?","What research exists on Sahiwal?","How many snow leopards are in Pakistan?","Where should a student start a thesis?","What research exists on ducks in Pakistan?","Which monkeys live in Pakistan?"];
+$("qBtns").innerHTML=QS.map(function(x){return '<button class="qbtn" onclick="askText(this.textContent)">'+x+'</button>'}).join("");
+function addMsg(html,me){var d=document.createElement("div");d.className="msg "+(me?"me":"ai");d.innerHTML=html;$("chatLog").appendChild(d);$("chatLog").scrollTop=99999}
+addMsg("Assalam-o-Alaikum. I am the <b>AGRoP Assistant</b>. I answer only from the "+ALL.length+" sourced records in this portal — census populations, breeds, published genetics and research gaps.");
+function answer(query){
+ var s=query.toLowerCase();
+ if(s.indexOf("snow leopard")>-1)return "Pakistan's first national survey (2025) estimated <b>155 snow leopards by camera trap</b> and <b>167 by genetics</b>, from more than 1,000 scats collected between 2017 and 2023. They live in Gilgit-Baltistan, Chitral and northern Khyber Pakhtunkhwa.<br><button onclick=\"openBreed('leopard','Snow Leopard — Pakistan')\">Open the record →</button>";
+ if(s.indexOf("dolphin")>-1)return "WWF-Pakistan counted <b>1,816 Indus river dolphins in 2017</b>. A draft genome published in 2025 found heterozygosity of just 0.0218% — very low genetic diversity.<br><button onclick=\"openBreed('dolphin','Indus River Dolphin')\">Open the record →</button>";
+ if(s.indexOf("population")>-1||s.indexOf("how many")>-1&&s.indexOf("livestock")>-1)return "The PBS 7th Agricultural Census 2024 counted <b>251.3 million livestock</b>: 95.83m goats, 55.86m cattle, 47.74m buffalo, 44.59m sheep, 4.90m donkeys and 1.51m camels. Economic Survey projections differ, and the portal shows both.<br><button onclick=\"goHome('national')\">See national data →</button>";
+ if(s.indexOf("duck")>-1||s.indexOf("batakh")>-1)return "Pakistan keeps <b>local Desi ducks, Khaki Campbell, Indian Runner, Muscovy, White Pekin and Aylesbury</b>, plus geese — about <b>0.31 million ducks</b> in the Economic Survey. Husbandry and production guidance exists, but <b>no published Pakistani duck genome or genetics study was found</b>. That makes the local duck a clean first AGRoP project.<br><button onclick=\"openSpecies('ducks')\">Open Ducks & Waterfowl →</button>";
+ if(s.indexOf("monkey")>-1||s.indexOf("langur")>-1||s.indexOf("macaque")>-1||s.indexOf("bandar")>-1)return "Pakistan has <b>rhesus macaques</b> in the northern hills and <b>grey langurs</b> in the Himalaya, Azad Kashmir and Tharparkar. Pakistani langur DNA has been studied with microsatellites and mitochondrial markers from 86 non-invasive samples; Pakistan's rhesus monkeys have no published population-genetics study yet.<br><button onclick=\"openSpecies('monkeys')\">Open Monkeys & Langurs →</button>";
+ if(s.indexOf("bird")>-1||s.indexOf("monal")>-1)return "The archive now covers <b>monal, tragopan, cheer and koklass pheasants, chukar, francolins, houbara, cranes, flamingos, pelicans, vultures, eagles, parakeets, myna, crow, barn owl and Sind sparrow</b> — and honestly, none has a published Pakistani genome record yet.<br><button onclick=\"openSpecies('birds')\">Open Wild Birds →</button>";
+ var gaps=allBreeds().filter(function(x){return x.b.st==="N"});
+ if(s.indexOf("no genome")>-1||s.indexOf("gap")>-1||s.indexOf("thesis")>-1||s.indexOf("start")>-1||s.indexOf("missing")>-1){
+  if(s.indexOf("cattle")>-1)return "Eleven Pakistani cattle breeds were whole-genome resequenced by NIBGE in 2019. The two documented breeds <b>without</b> a published genome record are <b>Rojhan</b> (569,426 head) and <b>Kankrej</b> (225,930) — a clean, finishable thesis.<br><button onclick=\"openBreed('cattle','Rojhan')\">Open Rojhan →</button>";
+  return "<b>"+gaps.length+" of "+ALL.length+" records</b> have no published genome, SNP or marker study we could find. The strongest first projects: a Pakistani sheep genome (none exists), the Kharai swimming camel, village Desi chicken, a pangolin DNA-barcode library, or any documented donkey population — 4.9 million animals, no genetics.<br><button onclick=\"showGaps()\">See all gaps →</button>"}
+ var hit=allBreeds().filter(function(x){return s.indexOf(x.b.name.toLowerCase().split(" (")[0])>-1})[0]
+   ||allBreeds().filter(function(x){var w=x.b.name.toLowerCase().split(" ")[0];return w.length>4&&s.indexOf(w)>-1})[0];
+ if(hit){var b=hit.b;
+  return "<b>"+b.name+"</b> — "+hit.sp.name+", "+b.region+". "+b.note+(b.pop?" Population: <b>"+b.pop+"</b>"+(b.popNote?" ("+b.popNote+")":"")+".":"")+"<br><br><b>Genetics:</b> "+b.research.replace(/<a [^>]*>/g,"").replace(/<\/a>/g,"")+"<br><button onclick=\"openBreed("+q(hit.sp.id)+","+q(b.name)+")\">Open the full record →</button>"}
+ var trait=TRAITS.filter(function(t){return s.indexOf(t.toLowerCase().split(" ")[0])>-1})[0];
+ if(trait){var hits=allBreeds().filter(function(x){return x.b.traits.indexOf(trait)>-1});
+  return "<b>"+hits.length+" records</b> are known for "+trait.toLowerCase()+", including <b>"+hits.slice(0,6).map(function(x){return x.b.name}).join(", ")+"</b>.<br><button onclick=\"traitJump("+q(trait)+")\">Open Trait Explorer →</button>"}
+ return "I can answer from the portal's real records — breeds, census populations, published genetics and gaps. Try: <i>“What research exists on Nili-Ravi?”</i>, <i>“How many Indus dolphins?”</i> or <i>“Which breeds are known for milk?”</i>"}
+function askText(x){addMsg(esc(x),true);setTimeout(function(){addMsg(answer(x))},320)}
+function ask(e){e.preventDefault();var v=$("chatInput").value.trim();if(!v)return false;$("chatInput").value="";askText(v);return false}
+</script>
+</body>
+</html>
