@@ -363,6 +363,147 @@ footer .motto em{color:var(--gold2)}
  .groupcard{grid-template-columns:1fr}.groupphoto{min-height:185px}.companionbar .pillrow{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ================= pages, navigation, motion ================= */
+html,body{overflow-anchor:none}
+nav{box-shadow:0 10px 34px rgba(6,32,24,.18)}
+.navin{gap:18px;min-height:70px}
+.navlinks{align-items:center;gap:0}
+.nlink{position:relative;background:none;border:0;color:#c9dcd1;padding:10px 11px;font-weight:600;font-size:13.5px;letter-spacing:.012em;white-space:nowrap;transition:color .18s}
+.nlink:after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:var(--gold2);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.nlink:hover{color:#fff}.nlink:hover:after{transform:scaleX(1)}
+.nlink.active{color:var(--gold2)}.nlink.active:after{transform:scaleX(1)}
+.nlink .car{display:inline-block;font-size:9px;margin-left:5px;vertical-align:2px;transition:transform .2s}
+.navdrop{position:relative}
+.navdrop.open .nlink .car{transform:rotate(180deg)}
+.dropmenu{position:absolute;top:calc(100% + 13px);left:50%;width:286px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:0 28px 64px rgba(6,32,24,.28);padding:8px;opacity:0;visibility:hidden;transform:translate(-50%,7px);transition:.2s cubic-bezier(.22,.61,.36,1);z-index:60}
+.navdrop.open .dropmenu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dropmenu button{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:0;border-radius:12px;padding:9px 11px;color:var(--ink)}
+.dropmenu button:hover{background:var(--sand)}
+.dropmenu img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none}
+.dropmenu b{font-family:"Source Serif 4",serif;font-size:16.5px;font-weight:600;color:var(--green);display:block;line-height:1.2}
+.dropmenu small{color:var(--faint);font-size:11.5px;display:block}
+.dropmenu .dn{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);font-weight:500}
+.dropmenu .allsp{border-top:1px solid var(--line2);border-radius:0 0 12px 12px;margin-top:5px;padding-top:13px;font-weight:700;font-size:13.5px;color:var(--teal);justify-content:space-between}
+.menubtn{display:none;margin-left:auto;background:rgba(255,255,255,.07);border:1px solid rgba(227,200,110,.5);color:#fff;border-radius:11px;padding:9px 15px;font-weight:700;font-size:13.5px;min-height:42px;align-items:center;gap:9px}
+.menubtn i,.menubtn i:before,.menubtn i:after{display:block;width:16px;height:2px;background:var(--gold2);border-radius:2px;position:relative}
+.menubtn i:before,.menubtn i:after{content:"";position:absolute;left:0}
+.menubtn i:before{top:-5px}.menubtn i:after{top:5px}
+
+/* page bar: back + breadcrumbs */
+.pagebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:30px 0 6px}
+.pagebar .crumbs{padding:0}
+.backbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--green);border-radius:99px;padding:9px 17px 9px 14px;font-weight:700;font-size:13.5px;min-height:42px;box-shadow:var(--shadow);transition:.18s}
+.backbtn span{color:var(--gold);font-size:16px;line-height:1;transition:transform .18s}
+.backbtn:hover{border-color:var(--gold)}.backbtn:hover span{transform:translateX(-3px)}
+.crumbs b{color:var(--green);font-weight:700}
+#pageBar:empty{display:none}
+#homeView>section[data-page]:not([data-page="home"]){padding-top:38px}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.page-in{animation:pageIn .38s cubic-bezier(.22,.61,.36,1) both}
+
+/* hero motion */
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herogrid{z-index:1}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.rv{animation:riseIn .85s cubic-bezier(.22,.61,.36,1) backwards}
+.rv1{animation-delay:.08s}.rv2{animation-delay:.17s}.rv3{animation-delay:.27s}.rv4{animation-delay:.38s}
+@keyframes kenburns{from{transform:scale(1.01)}to{transform:scale(1.09) translateY(-1.5%)}}
+.mainphoto img{animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
+.o1{animation:floaty 7.5s ease-in-out infinite}
+.o2{animation:floaty 9s ease-in-out -2.5s infinite}
+.o3{animation:floaty 8.2s ease-in-out -4s infinite}
+@keyframes seqPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.dnaseq{animation:seqPulse 4.5s ease-in-out infinite}
+.hero .eyebrow:before{animation:riseIn .8s .1s backwards}
+.collage{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.mainphoto .caption{left:82px}
+.stat b{font-variant-numeric:tabular-nums}
+
+/* group cards: the photograph leads, nothing sits on top of it */
+.groupgrid{gap:26px}
+.groupcard{display:flex;flex-direction:column;border-radius:20px}
+.groupphoto{display:block;width:100%;aspect-ratio:16/10;min-height:0;overflow:hidden;flex:none;background:var(--sand)}
+.groupphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.groupcard:hover .groupphoto img{transform:scale(1.05)}
+.groupphoto:hover{outline:none}
+.groupbd{padding:26px 28px 28px;flex:1}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.groupbd h3{font-size:31px}
+.gcount{text-align:right;flex:none}
+.gcount b{font-family:"Source Serif 4",serif;font-size:36px;font-weight:600;color:var(--green);line-height:1;display:block}
+.gcount span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.groupbd p{font-size:14.5px}
+.groupgo{padding:12px 20px}
+.groupcard.wide{margin-top:26px;display:grid;grid-template-columns:1.02fr .98fr}
+.groupcard.wide .groupphoto{aspect-ratio:auto;min-height:300px;height:100%}
+.card .ph{height:224px}
+.card .ph img{transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+
+/* group page */
+.grouphero{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;padding:26px 0 56px}
+.grouphero .photo{border-radius:22px;overflow:hidden;height:440px;box-shadow:var(--shadow-lg)}
+.grouphero .photo img{width:100%;height:100%;object-fit:cover}
+.grouphero h1{font-size:clamp(38px,4.4vw,56px);color:var(--green);margin:14px 0 8px}
+.grouphero .lede{color:var(--muted);font-size:16.5px;line-height:1.75;margin:10px 0 0}
+.recindex{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:28px}
+.recindex h3{font-size:13px;font-family:"Public Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:24px 0 11px}
+.recindex h3:first-child{margin-top:0}
+.pill .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.othergroups{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.otherg{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding:0;text-align:left;box-shadow:var(--shadow);transition:.22s}
+.otherg:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#d3c28d}
+.otherg img{width:100%;height:118px;object-fit:cover}
+.otherg span{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 17px}
+.otherg b{font-family:"Source Serif 4",serif;font-size:18px;font-weight:600;color:var(--green)}
+.otherg small{color:var(--faint);font-size:11.5px;font-weight:700;white-space:nowrap}
+
+/* home directory */
+.dirgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dircard{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px;text-align:left;box-shadow:var(--shadow);transition:.22s;display:flex;flex-direction:column;min-height:196px}
+.dircard:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#d3c28d}
+.dircard .num{font-family:"IBM Plex Mono",monospace;color:var(--gold);font-size:11.5px;letter-spacing:.2em}
+.dircard h3{font-size:23px;font-weight:600;color:var(--green);margin:16px 0 8px}
+.dircard p{color:var(--muted);font-size:13.5px;line-height:1.68;margin:0}
+.dircard .go{margin-top:auto;padding-top:18px;color:var(--teal);font-weight:700;font-size:13px}
+.footnav{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:34px}
+.footnav button{background:none;border:0;color:#c9dcd1;font-weight:600;font-size:13.5px;padding:6px 0}
+.footnav button:hover{color:var(--gold2)}
+
+@media(max-width:1120px){.nlink{padding:10px 8px;font-size:13px}.nlink:after{left:8px;right:8px}}
+@media(max-width:1020px){
+ .navin{flex-wrap:wrap;gap:6px 14px;padding-top:8px;padding-bottom:8px;min-height:62px}
+ .menubtn{display:inline-flex}
+ .navlinks{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;margin:4px 0 8px;border-top:1px solid rgba(255,255,255,.13);padding-top:10px}
+ nav.open .navlinks{display:flex}
+ .nlink{text-align:left;padding:12px 10px;font-size:15px;border-radius:11px;width:100%}
+ .nlink:after{display:none}
+ .nlink:hover{background:rgba(255,255,255,.08)}
+ .nlink.active{background:rgba(227,200,110,.13)}
+ .dropmenu{position:static;width:auto;transform:none;box-shadow:none;margin:4px 0 10px;display:none;opacity:1;visibility:visible}
+ .navdrop.open .dropmenu{display:block;transform:none}
+ .grouphero{grid-template-columns:1fr;gap:32px}
+ .grouphero .photo{height:360px}
+ .dirgrid{grid-template-columns:repeat(2,1fr)}
+ .othergroups{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+ .groupcard.wide{grid-template-columns:1fr}
+ .groupcard.wide .groupphoto{aspect-ratio:16/10;min-height:0}
+ .groupbd{padding:22px 20px 24px}
+ .grouphero .photo{height:252px;order:-1}
+ .grouphero{padding-top:16px;gap:26px}
+ .dirgrid{grid-template-columns:1fr}
+ .dircard{min-height:0}
+ .recindex{padding:22px 18px}
+ .pagebar{padding-top:22px;gap:12px}
+ .card .ph{height:208px}
+ .mainphoto .caption{left:64px;right:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
 </style>
 <script>
 /* Published copy: photos ship as text-encoded assets (assets/*.b64) and are
@@ -398,24 +539,34 @@ footer .motto em{color:var(--gold2)}
 </script>
 </head>
 <body>
-<nav><div class="wrap navin">
-<button class="logo" onclick="goHome('top')" aria-label="AGRoP home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c10 4 0 14 10 18M17 3C7 7 17 17 7 21M8.5 6h7M8 12h8M8.5 18h7"/></svg></span><span><b>AGRoP</b><small>Animal Genomic Resources of Pakistan</small></span></button>
-<div class="navlinks">
-<button onclick="goHome('groups')">Groups</button><button onclick="goHome('explorer')">Species</button><button onclick="goHome('national')">National Data</button><button onclick="goHome('research')">Genomics</button><button onclick="goHome('traits')">Traits</button><button onclick="goHome('tools')">Tools</button><button onclick="goHome('assistant')">Assistant</button><button onclick="goHome('sources')">Sources</button>
-</div><span class="livepill"><i></i>National archive</span>
+<nav id="topNav"><div class="wrap navin">
+<button class="logo" onclick="navTo('home')" aria-label="AGRoP home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c10 4 0 14 10 18M17 3C7 7 17 17 7 21M8.5 6h7M8 12h8M8.5 18h7"/></svg></span><span><b>AGRoP</b><small>Animal Genomic Resources of Pakistan</small></span></button>
+<button class="menubtn" id="menuBtn" onclick="toggleMenu()" aria-expanded="false" aria-label="Open menu"><i></i>Menu</button>
+<div class="navlinks" id="navLinks">
+<button class="nlink" data-nav="home" onclick="navTo('home')">Home</button>
+<span class="navdrop" id="animalsDrop"><button class="nlink" data-nav="animals" id="animalsBtn" onclick="toggleDrop(event)" aria-expanded="false" aria-haspopup="true">Animals<span class="car">▾</span></button><span class="dropmenu" id="dropMenu"></span></span>
+<button class="nlink" data-nav="statistics" onclick="navTo('statistics')">Statistics</button>
+<button class="nlink" data-nav="genomics" onclick="navTo('genomics')">Genomics</button>
+<button class="nlink" data-nav="traits" onclick="navTo('traits')">Traits</button>
+<button class="nlink" data-nav="compare" onclick="navTo('compare')">Compare</button>
+<button class="nlink" data-nav="tools" onclick="navTo('tools')">Tools</button>
+<button class="nlink" data-nav="assistant" onclick="navTo('assistant')">Assistant</button>
+<button class="nlink" data-nav="sources" onclick="navTo('sources')">Sources</button>
+</div>
 </div></nav>
 
+<div class="wrap" id="pageBar"></div>
 <main id="homeView">
-<header class="hero"><div class="wrap herogrid">
+<header class="hero" data-page="home"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="wrap herogrid">
 <div>
-<div class="eyebrow">A National Archive of Animal Genomes</div>
-<h1>Pakistan's animal genetic diversity, <em>decoded genome by genome.</em></h1>
-<p class="lede">Livestock, farming animals, wildlife, birds and companions — with real census populations, recognised breeds, and the genetics research actually published on each one.</p>
-<div class="searchbox">
+<div class="eyebrow rv">A National Archive of Animal Genomes</div>
+<h1 class="rv rv1">Pakistan's animal genetic diversity, <em>decoded genome by genome.</em></h1>
+<p class="lede rv rv2">Livestock, farming animals, wildlife, birds and companions — with real census populations, recognised breeds, and the genetics research actually published on each one.</p>
+<div class="searchbox rv rv3">
 <div class="searchrow"><input id="heroSearch" placeholder="Search a breed, animal, region or trait…" autocomplete="off" aria-label="Search AGRoP"><button onclick="heroGo()">Search</button></div>
 <div class="results" id="heroResults"></div>
 </div>
-<div class="chips"><span>Try</span>
+<div class="chips rv rv4"><span>Try</span>
 <button class="chip" onclick="quick('Sahiwal')">Sahiwal cattle</button>
 <button class="chip" onclick="quick('Nili-Ravi')">Nili-Ravi buffalo</button>
 <button class="chip" onclick="quick('Markhor')">Markhor</button>
@@ -423,9 +574,9 @@ footer .motto em{color:var(--gold2)}
 <button class="chip" onclick="quick('Khaki Campbell')">Ducks</button>
 <button class="chip" onclick="quick('Rhesus')">Monkeys</button>
 <button class="chip" onclick="quick('Himalayan Monal')">Wild birds</button></div>
-<p class="heronote"><span>◆</span><span><b>Every figure is sourced.</b> PBS Agricultural Census 2024, Pakistan Economic Survey 2025–26, IUCN and peer-reviewed genomics papers. Last updated 21 December 2026.</span></p>
+<p class="heronote rv rv4"><span>◆</span><span><b>Every figure is sourced.</b> PBS Agricultural Census 2024, Pakistan Economic Survey 2025–26, IUCN and peer-reviewed genomics papers. Last updated 21 December 2026.</span></p>
 </div>
-<div class="collage">
+<div class="collage rv rv2" id="collage">
 <button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor</b>Capra falconeri · National animal · IUCN Near Threatened<i>Open markhor records →</i></span></button>
 <button class="orbit o1" onclick="openSpecies('cattle')" aria-label="Open the Cattle records"><img src="assets/cattle.jpg" alt="Sahiwal cattle" decoding="async"></button>
 <button class="orbit o2" onclick="openSpecies('leopard')" aria-label="Open the Snow Leopard records"><img src="assets/leopard.jpg" alt="Snow leopard" decoding="async"></button>
@@ -434,21 +585,35 @@ footer .motto em{color:var(--gold2)}
 </div>
 </div></header>
 
-<div class="stats"><div class="wrap statsgrid" id="statsGrid"></div></div>
+<div class="stats" data-page="home"><div class="wrap statsgrid" id="statsGrid"></div></div>
 
-<section id="groups"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Animal Groups</div><h2>Every animal, in its group.</h2></div>
-<p>The whole archive organised the way people work with it — livestock, farming, wildlife and birds, with companion animals alongside. Open a group, or go straight to an animal inside it.</p></div>
+<section id="groups" data-page="home"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Explore the Archive</div><h2>Five groups. Each with its own page.</h2></div>
+<p>The whole archive organised the way people work with it. Open a group page, then an animal, then its breeds and the genetics published on each one — and step back at any point.</p></div>
 <div id="groupCards"></div>
 </div></section>
 
-<section style="padding-top:8px"><div class="wrap">
+<section style="padding-top:8px" data-page="home"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Genomes by Species</div><h2>Start with an animal. Follow its genome.</h2></div>
 <p>One path through the whole archive — animal, then breeds and populations, then the published genetics work on each record.</p></div>
 <div class="circles" id="circles"></div>
 </div></section>
 
-<section id="explorer"><div class="wrap">
+
+<section data-page="home" style="padding-top:8px"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Inside AGRoP</div><h2>One archive, opened six ways.</h2></div>
+<p>Counts, studies, traits and tools — each on its own page, all reading from the same sourced records.</p></div>
+<div class="dirgrid">
+<button class="dircard" onclick="navTo('statistics')"><span class="num">01 · STATISTICS</span><h3>Pakistan in numbers</h3><p>The PBS Agricultural Census 2024 beside Economic Survey projections, production, and research coverage animal by animal.</p><span class="go">Open Statistics →</span></button>
+<button class="dircard" onclick="navTo('genomics')"><span class="num">02 · GENOMICS</span><h3>The studies behind it</h3><p>Eleven cattle genomes, the Nili-Ravi GWAS, the Indus dolphin draft genome — the real milestones, with citations.</p><span class="go">Open Genomics →</span></button>
+<button class="dircard" onclick="navTo('traits')"><span class="num">03 · TRAITS</span><h3>Start from the trait</h3><p>Milk in the heat, loads in the desert, mountains and cold — find the breeds known for what you need.</p><span class="go">Open Trait Explorer →</span></button>
+<button class="dircard" onclick="navTo('compare')"><span class="num">04 · COMPARE</span><h3>Side by side, place by place</h3><p>Compare any two records before a breeding or research decision, or browse the archive region by region.</p><span class="go">Open Compare &amp; Regions →</span></button>
+<button class="dircard" onclick="navTo('tools')"><span class="num">05 · TOOLS</span><h3>The AGRoP platform</h3><p>The database, DNA identification, the assistant and precision breeding — live tools and planned ones, clearly labelled.</p><span class="go">Open Tools →</span></button>
+<button class="dircard" onclick="navTo('assistant')"><span class="num">06 · ASSISTANT</span><h3>Ask in plain language</h3><p>Questions answered only from the sourced records in this portal, with the full record one tap away.</p><span class="go">Open Assistant →</span></button>
+</div>
+</div></section>
+
+<section id="explorer" data-page="explorer"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Species Explorer</div><h2>What has been studied — and what hasn't?</h2></div>
 <p>Research status means documented evidence only: whole-genome data, SNP/GWAS studies, marker studies, or no published genome record found.</p></div>
 <div class="controls">
@@ -462,8 +627,8 @@ footer .motto em{color:var(--gold2)}
 <div class="grid" id="speciesGrid"></div>
 </div></section>
 
-<section id="national"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">National Data</div><h2>Pakistan's animals, counted.</h2></div>
+<section id="national" data-page="statistics"><div class="wrap">
+<div class="sec-head"><div><div class="kicker">Statistics · Pakistan in Numbers</div><h2>Pakistan's animals, counted.</h2></div>
 <p>The PBS 7th Agricultural Census 2024 is the new official baseline. Economic Survey figures are projections from earlier censuses — we show both, clearly labelled, never merged.</p></div>
 <div class="twocol">
 <div class="panel"><h3 class="t">Livestock population</h3><p class="sub">Million head. Census counts beside the Survey's projected series.</p>
@@ -474,7 +639,7 @@ footer .motto em{color:var(--gold2)}
 <p class="srcnote">Production parameters are pending reconciliation with the 2024 census, as the Survey itself notes. Wildlife context: Pakistan holds roughly 174–195 mammal taxa and 662–668 bird species depending on source and year (<a href="https://portals.iucn.org/library/sites/library/files/documents/2000-081.pdf" target="_blank" rel="noopener">Biodiversity Action Plan / IUCN</a>).</p></div>
 </div></div></section>
 
-<section id="coverage" style="padding-top:8px"><div class="wrap">
+<section id="coverage" data-page="statistics" style="padding-top:8px"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Research Coverage</div><h2>The national picture, in one glance.</h2></div>
 <p>Counted from the records in this portal and the published studies behind them — so a student can see exactly where new science is waiting.</p></div>
 <div class="covergrid">
@@ -485,13 +650,13 @@ footer .motto em{color:var(--gold2)}
 <aside class="insight" id="insightBox"></aside>
 </div></div></section>
 
-<section id="research" style="padding-top:8px"><div class="wrap">
+<section id="research" data-page="genomics" style="padding-top:36px"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Documented Genomics</div><h2>The studies behind the archive.</h2></div>
 <p>Real milestones from Pakistani and international teams — the foundation AGRoP will organise, extend and open to everyone.</p></div>
 <div class="miles" id="miles"></div>
 </div></section>
 
-<section id="traits"><div class="wrap">
+<section id="traits" data-page="traits"><div class="wrap">
 <div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer</div><h2>Start from the trait, find the breed.</h2></div>
 <p>A breeder rarely asks for a chromosome. They ask which animals give milk in the heat, carry loads in the desert, or need protecting first.</p></div>
 <div class="traitbtns" id="traitBtns"></div>
@@ -499,7 +664,7 @@ footer .motto em{color:var(--gold2)}
 <p id="traitNote" style="color:#93b0a1;font-size:13px;margin:22px 0 0"></p>
 </div></section>
 
-<section><div class="wrap">
+<section id="compare" data-page="compare"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Compare · Regions</div><h2>Side by side, and place by place.</h2></div>
 <p>Compare any two real records before a breeding or research decision, or browse the archive by the regions of Pakistan.</p></div>
 <div class="twocol">
@@ -512,14 +677,14 @@ footer .motto em{color:var(--gold2)}
 <p class="srcnote">Home tracts follow published breed descriptions (PARC, FAO country report and breed reviews). Many breeds range beyond their primary region; the interactive distribution map is a planned AGRoP layer.</p></div>
 </div></div></section>
 
-<section id="tools"><div class="wrap">
+<section id="tools" data-page="tools"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">The AGRoP Platform</div><h2>Four doors into the same archive.</h2></div>
 <p>Following the successful GRoP crop model — whole-genome sequencing and open access, extended from crop germplasm to Pakistan's animals. Tools marked “planned” are in development.</p></div>
 <div class="toolgrid" id="toolGrid"></div>
 <div class="minitools" id="miniTools"></div>
 </div></section>
 
-<section id="assistant"><div class="wrap chatgrid">
+<section id="assistant" data-page="assistant"><div class="wrap chatgrid">
 <div><div class="kicker">AGRoP Assistant</div>
 <h2 class="serif" style="font-size:clamp(29px,3.2vw,40px);color:var(--green);margin:14px 0 14px">Ask the archive in plain language.</h2>
 <p style="color:var(--muted);margin:0 0 26px;font-size:15.5px;line-height:1.7">Search the archive by question. Answers come only from the sourced records in AGRoP, with the full record one tap away.</p>
@@ -530,7 +695,7 @@ footer .motto em{color:var(--gold2)}
 <form class="askrow" onsubmit="return ask(event)"><input id="chatInput" placeholder="Ask about a breed, trait or research gap…" aria-label="Ask the AGRoP Assistant"><button>Ask</button></form>
 </div></div></section>
 
-<section id="sources" style="padding-top:8px"><div class="wrap">
+<section id="sources" data-page="sources" style="padding-top:36px"><div class="wrap">
 <div class="sec-head"><div><div class="kicker">Sources &amp; Provenance</div><h2>Where every number comes from.</h2></div>
 <p>Compiled from public sources, 21 December 2026. Official AGRoP species and genome data will replace and extend this public baseline as institutions contribute records.</p></div>
 <div class="srcgrid" id="srcGrid"></div>
@@ -543,6 +708,7 @@ footer .motto em{color:var(--gold2)}
 <footer><div class="wrap">
 <div class="eyebrow">AGRoP · Animal Genomic Resources of Pakistan</div>
 <p class="motto" style="margin:20px 0 0">Sequence once. Understand genes. <em>Improve breeds. Conserve diversity.</em></p>
+<div class="footnav"><button onclick="navTo('home')">Home</button><button onclick="openGroup('Livestock')">Livestock</button><button onclick="openGroup('Farming')">Farming</button><button onclick="openGroup('Wildlife')">Wildlife</button><button onclick="openGroup('Birds')">Birds</button><button onclick="openGroup('Companion')">Companion</button><button onclick="navTo('explorer')">Species Explorer</button><button onclick="navTo('statistics')">Statistics</button><button onclick="navTo('genomics')">Genomics</button><button onclick="navTo('traits')">Traits</button><button onclick="navTo('compare')">Compare</button><button onclick="navTo('tools')">Tools</button><button onclick="navTo('assistant')">Assistant</button><button onclick="navTo('sources')">Sources</button></div>
 <div class="footgrid"><span>Decode, Discover, Improve and Conserve — using animal genomic data.</span><span>Public data baseline · PBS Census 2024 · Economic Survey 2025–26 · IUCN · peer-reviewed genomics<br>Last updated 21 December 2026 · Planned tools are labelled as planned</span></div>
 </div></footer>
 <div id="toast" role="status"></div>
@@ -848,58 +1014,154 @@ function coverage(sp){return Math.round(studied(sp)/sp.breeds.length*100)}
 function badge(b){return '<span class="badge st-'+b.st+'">'+ST[b.st]+'</span>'}
 function q(s){return "'"+String(s).replace(/'/g,"\\'")+"'"}
 var toastT;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},3600)}
-var homeScroll=0;
+/* ================= pages =================
+   Hash-routed pages, so every group, animal and record has its own address,
+   the browser Back and Forward buttons work, and scroll position is kept
+   when you step back. Routes: home · group/<name> · animal/<id> ·
+   record/<animal>/<name> · explorer · statistics · genomics · traits ·
+   compare · tools · tool/<name> · assistant · sources */
+var PAGES={
+ home:{label:"Home",nav:"home"},
+ explorer:{label:"Species Explorer",nav:"animals"},
+ statistics:{label:"Statistics",nav:"statistics"},
+ genomics:{label:"Genomics",nav:"genomics"},
+ traits:{label:"Trait Explorer",nav:"traits"},
+ compare:{label:"Compare & Regions",nav:"compare"},
+ tools:{label:"Tools",nav:"tools"},
+ assistant:{label:"Assistant",nav:"assistant"},
+ sources:{label:"Sources & Provenance",nav:"sources"}};
+var curRoute=null,routeStack=[],scrollMem={},pendingFresh=false,pendingAnchor=null;
+if(history.scrollRestoration)history.scrollRestoration='manual';
+function closeMenus(){
+ var n=$("topNav"); if(n)n.classList.remove("open");
+ var m=$("menuBtn"); if(m)m.setAttribute("aria-expanded","false");
+ var d=$("animalsDrop"); if(d)d.classList.remove("open");
+ var b=$("animalsBtn"); if(b)b.setAttribute("aria-expanded","false")}
+function navTo(r,anchor){
+ closeMenus();
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ var res=$("heroResults"); if(res)res.classList.remove("open");
+ if(curRoute)scrollMem[curRoute]=window.pageYOffset;
+ pendingFresh=true; pendingAnchor=anchor||null;
+ if(location.hash==="#/"+r)renderRoute(); else location.hash="#/"+r}
+function goBack(fallback){
+ if(routeStack.length>1)history.back(); else navTo(fallback||"home")}
 function goHome(id){
- var wasDetail=!$("detailView").classList.contains("hidden");
- $("detailView").classList.add("hidden");$("homeView").classList.remove("hidden");
- if(id==="top"){homeScroll=0;window.scrollTo(0,0);return}
- if(id){var e=$(id);if(!e)return;
-  var nav=document.querySelector("nav");var off=nav?nav.offsetHeight+8:0;
-  window.scrollTo(0,Math.max(0,e.getBoundingClientRect().top+window.pageYOffset-off));return}
- window.scrollTo(0,wasDetail?homeScroll:0)}
+ if(!id||id==="top")return navTo("home");
+ if(id==="groups")return navTo("home","groups");
+ if(id==="national")return navTo("statistics");
+ if(id==="coverage")return navTo("statistics","coverage");
+ if(id==="research")return navTo("genomics");
+ return navTo(id)}
+function openGroup(g){navTo("group/"+encodeURIComponent(g))}
+function openSpecies(id){navTo("animal/"+encodeURIComponent(id))}
+function openBreed(id,name){navTo("record/"+encodeURIComponent(id)+"/"+encodeURIComponent(name))}
+function openTool(name,context){navTo("tool/"+encodeURIComponent(name)+(context?"/"+encodeURIComponent(context):""))}
+function pageTop(fallback,crumbs){
+ return '<div class="pagebar"><button class="backbtn" onclick="goBack('+q(fallback)+')"><span aria-hidden="true">←</span>Back</button>'
+ +'<div class="crumbs">'+crumbs+'</div></div>'}
+function crumbHome(){return '<button onclick="navTo(\'home\')">Home</button>'}
+function setNav(active){
+ document.querySelectorAll("[data-nav]").forEach(function(b){
+  var on=b.dataset.nav===active; b.classList.toggle("active",on);
+  if(on)b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current")})}
+function showStatic(page){
+ $("detailView").classList.add("hidden"); $("homeView").classList.remove("hidden");
+ Array.prototype.forEach.call($("homeView").children,function(el){
+  el.classList.toggle("hidden",el.getAttribute("data-page")!==page)});
+ $("pageBar").innerHTML=page==="home"?""
+  :pageTop("home",crumbHome()+' › <b>'+esc(PAGES[page].label)+'</b>');
+ document.title=page==="home"?"AGRoP — Animal Genomic Resources of Pakistan"
+  :PAGES[page].label+" · AGRoP";
+ setNav(PAGES[page].nav);
+ if(page==="home")runCounters()}
 function showDetail(html){
- if(!$("homeView").classList.contains("hidden"))homeScroll=window.pageYOffset;
- $("homeView").classList.add("hidden");var d=$("detailView");d.innerHTML=html;d.classList.remove("hidden");window.scrollTo(0,0)}
+ $("pageBar").innerHTML=""; $("homeView").classList.add("hidden");
+ var d=$("detailView"); d.innerHTML=html; d.classList.remove("hidden")}
+function dec(x){try{return decodeURIComponent(x)}catch(e){return x}}
+function renderRoute(){
+ var r=location.hash.replace(/^#\/?/,"")||"home";
+ var alias={top:"home",groups:"home",national:"statistics",coverage:"statistics",research:"genomics"};
+ if(alias[r])r=alias[r];
+ if(curRoute&&curRoute!==r)scrollMem[curRoute]=window.pageYOffset;
+ if(routeStack[routeStack.length-1]!==r){
+  if(routeStack[routeStack.length-2]===r)routeStack.pop(); else routeStack.push(r)}
+ curRoute=r; closeMenus();
+ var p=r.split("/").map(dec),sp,b;
+ if(PAGES[r])showStatic(r);
+ else if(p[0]==="group"&&groupInfo(p[1])){renderGroupPage(p[1]);document.title=p[1]+" · AGRoP";setNav("animals")}
+ else if(p[0]==="animal"&&(sp=SPECIES.filter(function(x){return x.id===p[1]})[0])){
+  renderSpeciesPage(sp.id);document.title=sp.name+" · "+sp.cat+" · AGRoP";setNav("animals")}
+ else if(p[0]==="record"&&(sp=SPECIES.filter(function(x){return x.id===p[1]})[0])&&(b=sp.breeds.filter(function(x){return x.name===p[2]})[0])){
+  renderBreedPage(sp.id,b.name);document.title=b.name+" · "+sp.name+" · AGRoP";setNav("animals")}
+ else if(p[0]==="tool"&&TOOL_INFO[p[1]]){renderToolPage(p[1],ALL.some(function(x){return x.b.name===p[2]})?p[2]:"");document.title=p[1]+" · AGRoP Tools";setNav("tools")}
+ else{curRoute="home";showStatic("home")}
+ var el=$("detailView").classList.contains("hidden")?$("homeView"):$("detailView");
+ el.classList.remove("page-in"); void el.offsetWidth; el.classList.add("page-in");
+ var anchor=pendingAnchor,y=(pendingFresh||scrollMem[r]==null)?0:scrollMem[r];
+ pendingFresh=false; pendingAnchor=null;
+ function place(){
+  if(anchor&&$(anchor)){
+   var nav=$("topNav"),off=nav?nav.offsetHeight+8:0,t=$(anchor);
+   window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-off))}
+  else{window.scrollTo(0,y);document.documentElement.scrollTop=y;document.body.scrollTop=y}}
+ place(); requestAnimationFrame(place); setTimeout(place,60); setTimeout(place,220)}
 function filterStatus(st){curCat="All";document.querySelectorAll(".tab").forEach(function(x,j){x.classList.toggle("active",j===0)});
  $("exStatus").value=st;$("exSearch").value="";renderExplorer();goHome("explorer")}
 function clearFilters(){curCat="All";document.querySelectorAll(".tab").forEach(function(x,j){x.classList.toggle("active",j===0)});
  $("exStatus").value="";$("exSearch").value="";$("exSort").value="coverage";renderExplorer();goHome("explorer")}
 
+function fmtCount(v,dec,suffix){
+ var t=dec?v.toFixed(dec):Math.round(v).toLocaleString("en-US");
+ return t+(suffix?'<small>'+suffix+'</small>':"")}
+var countersDone=false;
+function runCounters(){
+ if(countersDone)return; countersDone=true;
+ var els=document.querySelectorAll("[data-count]");
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var t0=null,D=1100;
+ function frame(t){
+  if(!t0)t0=t; var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);
+  els.forEach(function(el){
+   el.innerHTML=fmtCount(parseFloat(el.dataset.count)*e,+el.dataset.dec,el.dataset.suffix)});
+  if(k<1)requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)}
 /* stats — all sourced */
 var ALL=allBreeds(),NGAP=ALL.filter(function(x){return x.b.st==="N"}).length,NW=ALL.filter(function(x){return x.b.st==="W"}).length;
-[["251.3<small>m</small>","Livestock in Pakistan","PBS Census 2024","goHome('national')","National data"],
- ["62.4<small>%</small>","Of agriculture value","Economic Survey 2025–26","goHome('national')","National data"],
- ["74.7<small>Mt</small>","Milk produced","2025–26 · buffalo 44.4 Mt","traitJump('Milk')","Milk breeds"],
- [ALL.length,"Breed & population records","In this portal, sourced","goHome('explorer')","Browse records"],
- [NW,"With whole-genome data","Published studies only","filterStatus('Whole-genome data')","See them"],
- ["1,816","Indus dolphins counted","WWF-Pakistan, 2017","openSpecies('dolphin')","Open record"]].forEach(function(s){
- $("statsGrid").innerHTML+='<button class="stat" onclick="'+s[3]+'"><b>'+s[0]+'</b><i></i><span>'+s[1]+'</span><em>'+s[2]+'</em><span class="go">'+s[4]+' →</span></button>'});
+[[251.3,1,"m","Livestock in Pakistan","PBS Census 2024","goHome('national')","Statistics"],
+ [62.4,1,"%","Of agriculture value","Economic Survey 2025–26","goHome('national')","Statistics"],
+ [74.7,1,"Mt","Milk produced","2025–26 · buffalo 44.4 Mt","traitJump('Milk')","Milk breeds"],
+ [ALL.length,0,"","Breed & population records","In this portal, sourced","goHome('explorer')","Browse records"],
+ [NW,0,"","With whole-genome data","Published studies only","filterStatus('Whole-genome data')","See them"],
+ [1816,0,"","Indus dolphins counted","WWF-Pakistan, 2017","openSpecies('dolphin')","Open record"]].forEach(function(s){
+ $("statsGrid").innerHTML+='<button class="stat" onclick="'+s[5]+'"><b data-count="'+s[0]+'" data-dec="'+s[1]+'" data-suffix="'+s[2]+'">'+fmtCount(s[0],s[1],s[2])+'</b><i></i><span>'+s[3]+'</span><em>'+s[4]+'</em><span class="go">'+s[6]+' →</span></button>'});
 
 
 /* animal groups — every record belongs to exactly one group (sp.cat);
    counts are computed from the records, never typed by hand */
 var GROUPS=[
- {name:"Livestock",img:"assets/cattle.jpg",alt:"Sahiwal cattle",desc:"Cattle, buffalo, sheep, goats, camels, horses and donkeys — the breeds behind Pakistan's milk, meat, wool and draught power."},
- {name:"Farming",img:"assets/poultry.jpg",alt:"Farm chickens",desc:"Animals raised on farms and in village yards: chickens, ducks, turkey, quail and more, plus farmed fish, honeybees and silkworm."},
- {name:"Wildlife",img:"assets/markhor.jpg",alt:"Markhor in the mountains of Pakistan",desc:"Wild mammals — markhor, leopards, bears, monkeys and langurs — with reptiles, amphibians, the Indus dolphin and wild fish."},
- {name:"Birds",img:"assets/monal.jpg",alt:"Himalayan monal",desc:"Wild birds only: Himalayan pheasants, houbara, cranes, vultures, falcons and the winter visitors of the Indus Flyway. Farm poultry sits under Farming."}];
+ {name:"Livestock",img:"assets/cattle.jpg",alt:"Sahiwal cattle",pos:"50% 42%",desc:"Cattle, buffalo, sheep, goats, camels, horses and donkeys — the breeds behind Pakistan's milk, meat, wool and draught power."},
+ {name:"Farming",img:"assets/duck.jpg",alt:"A farm duck on the water",pos:"50% 38%",desc:"Animals raised on farms and in village yards: chickens, ducks, turkey, quail and more, plus farmed fish, honeybees and silkworm."},
+ {name:"Wildlife",img:"assets/markhor.jpg",alt:"Markhor in the mountains of Pakistan",pos:"42% 38%",desc:"Wild mammals — markhor, leopards, bears, monkeys and langurs — with reptiles, amphibians, the Indus dolphin and wild fish."},
+ {name:"Birds",img:"assets/monal.jpg",alt:"Himalayan monal",pos:"50% 32%",desc:"Wild birds only: Himalayan pheasants, houbara, cranes, vultures, falcons and the winter visitors of the Indus Flyway. Farm poultry sits under Farming."}];
+var COMPANION={name:"Companion",img:"assets/dog.jpg",alt:"A Pakistani dog",pos:"50% 42%",desc:"Dogs and cats, kept as their own small group — and no published Pakistani genetics for any of them yet. The clearest blank page in the national archive."};
+function groupInfo(g){return GROUPS.concat([COMPANION]).filter(function(x){return x.name===g})[0]}
 function groupSpecies(g){return SPECIES.filter(function(sp){return sp.cat===g})}
 function groupRecords(g){return groupSpecies(g).reduce(function(a,sp){return a+sp.breeds.length},0)}
 function groupStudied(g){return groupSpecies(g).reduce(function(a,sp){return a+studied(sp)},0)}
 function groupPills(g){return groupSpecies(g).map(function(sp){
  return '<button class="pill" onclick="openSpecies('+q(sp.id)+')">'+sp.name+' <span>'+sp.breeds.length+'</span></button>'}).join("")}
-$("groupCards").innerHTML='<div class="groupgrid">'+GROUPS.map(function(g){
+function groupCard(g,wide){
  var n=groupRecords(g.name),types=groupSpecies(g.name).length;
- return '<article class="groupcard"><button class="groupphoto" onclick="openGroup('+q(g.name)+')" aria-label="Open the '+g.name+' group"><img src="'+g.img+'" alt="'+g.alt+'" loading="lazy" decoding="async"><span class="groupcount"><b>'+n+'</b>records</span></button>'
- +'<div class="groupbd"><h3>'+g.name+'</h3><div class="gsub">'+types+(types===1?" animal type":" animal types")+' · '+groupStudied(g.name)+' of '+n+' records with published genetics</div><p>'+g.desc+'</p>'
- +'<div class="pillrow">'+groupPills(g.name)+'</div>'
- +'<button class="groupgo" onclick="openGroup('+q(g.name)+')">Open '+g.name+' — all '+n+' records \u2192</button></div></article>'}).join("")+'</div>'
- +'<div class="companionbar"><span class="imgs"><img src="assets/dog.jpg" alt="Pakistani dog" loading="lazy" decoding="async"><img src="assets/cat.jpg" alt="Domestic cat" loading="lazy" decoding="async"></span>'
- +'<div><h3>Companion animals</h3><p>Dogs and cats, kept as their own small group — '+groupRecords("Companion")+' records, and no published Pakistani genetics for any of them yet.</p></div>'
- +'<div class="pillrow">'+groupPills("Companion")+'<button class="pill" style="background:var(--green);color:#fff;border-color:var(--green)" onclick="openGroup(\'Companion\')">Open group \u2192</button></div></div>';
-function openGroup(g){curCat=g;$("exSearch").value="";$("exStatus").value="";
- document.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("active",x.dataset.cat===g)});
- renderExplorer();goHome("explorer")}
+ return '<article class="groupcard'+(wide?" wide":"")+'">'
+ +'<button class="groupphoto" onclick="openGroup('+q(g.name)+')" aria-label="Open the '+g.name+' page"><img src="'+g.img+'" alt="'+g.alt+'" style="object-position:'+(g.pos||"50% 50%")+'" loading="lazy" decoding="async"></button>'
+ +'<div class="groupbd"><div class="ghead"><div><h3>'+g.name+'</h3>'
+ +'<div class="gsub">'+types+(types===1?" animal type":" animal types")+' · '+groupStudied(g.name)+' of '+n+' with published genetics</div></div>'
+ +'<div class="gcount"><b>'+n+'</b><span>records</span></div></div>'
+ +'<p>'+g.desc+'</p><div class="pillrow">'+groupPills(g.name)+'</div>'
+ +'<button class="groupgo" onclick="openGroup('+q(g.name)+')">Open the '+g.name+' page →</button></div></article>'}
+$("groupCards").innerHTML='<div class="groupgrid">'+GROUPS.map(function(g){return groupCard(g)}).join("")+'</div>'
+ +groupCard(COMPANION,true);
 
 /* circles */
 var CIRCLE_IDS=["cattle","buffalo","sheep","goat","camel","poultry","ducks","monkeys","markhor","leopard","birds","dolphin"];
@@ -971,7 +1233,7 @@ var MILES=[
 ["2025","Snow leopards, counted by DNA","Pakistan's first national survey: 155 animals by camera trap, 167 by genetics, from more than 1,000 scats collected over six years.","https://tribune.com.pk/story/2573836/renewed-resolve-to-protect-155-endangered-mountain-cats-pakistan-houses?amp=1","National survey"],
 ["2012–24","Aseel and village chickens","UVAS microsatellite work on four Aseel varieties, and mtDNA of 185 indigenous cockfighting chickens showing haplogroup D at 81.6%. No village-chicken genome yet.","https://doaj.org/article/ea5bf80e7b274900b3625aa32a889546","Pakistan Veterinary Journal"],
 ["2024","A new national baseline","The PBS 7th Agricultural Census counted 251.3 million livestock and published breed-wise cattle populations — the denominator every future genome record should be measured against.","https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-NO-7.10.pdf","PBS Table 7.10"]];
-var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See national data"]];
+var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See Statistics"]];
 $("miles").innerHTML=MILES.map(function(m,i){return '<article class="mile"><span class="yr">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="acts"><button class="open" onclick="'+MILE_ACT[i][0]+'">'+MILE_ACT[i][1]+' →</button><a href="'+m[3]+'" target="_blank" rel="noopener">'+m[4]+' ↗</a></div></article>'}).join("");
 
 /* traits */
@@ -1073,17 +1335,17 @@ var TOOL_INFO={
  needs:"The submission service and the review workflow, agreed with the institutions that will approve records. Until then, this page is the specification — and every record in the portal shows the fields a contribution will fill.",
  recs:[["cattle","Rojhan"],["sheep","Kajli"],["ducks","Local Desi Duck"]]}
 };
-function openTool(name,context){
+function renderToolPage(name,context){
  var t=TOOL_INFO[name]; if(!t)return;
  var recs=t.recs.map(function(r){
    var sp=SPECIES.filter(function(x){return x.id===r[0]})[0];
    var b=sp&&sp.breeds.filter(function(x){return x.name===r[1]})[0];
    return b?'<button class="pill" onclick="openBreed('+q(r[0])+','+q(r[1])+')">'+r[1]+' <span style="color:var(--faint)">· '+sp.name+'</span></button>':""}).join("");
- showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="goHome(\'tools\')">The AGRoP Platform</button> › <span>'+name+'</span></div>'
+ showDetail('<div class="wrap">'+pageTop("tools",crumbHome()+' › <button onclick="navTo(\'tools\')">Tools</button> › <b>'+name+'</b>')
  +'<section style="padding:10px 0 84px"><span class="badge st-G">Planned · in development</span>'
  +'<h1 class="serif" style="font-size:clamp(34px,4vw,50px);color:var(--green);margin:16px 0 6px">'+name+'</h1>'
  +'<div class="sci" style="font-size:15px">'+t.sub+'</div>'
- +'<p style="color:var(--muted);font-size:16.5px;line-height:1.75;max-width:760px;margin:14px 0 34px">'+t.what+(context?' You came here from the <b style="color:var(--green)">'+context+'</b> record.':'')+'</p>'
+ +'<p style="color:var(--muted);font-size:16.5px;line-height:1.75;max-width:760px;margin:14px 0 34px">'+t.what+(context?' You came here from the <b style="color:var(--green)">'+esc(context)+'</b> record.':'')+'</p>'
  +'<div class="twocol"><div class="panel"><h3 class="t">What you will be able to do</h3><ul class="toolsteps">'
  +t.steps.map(function(x,i){return '<li><b>'+(i+1)+'. '+x[0]+'</b> — '+x[1]+'</li>'}).join("")+'</ul></div>'
  +'<div class="panel"><h3 class="t">What it needs before it can run</h3>'
@@ -1128,10 +1390,10 @@ $("srcGrid").innerHTML=SOURCES.map(function(g){
  return '<div class="src"><h3>'+g[0]+'</h3><ul>'+g[1].map(function(s){return '<li><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+' ↗</a><br>'+s[2]+'</li>'}).join("")+"</ul></div>"}).join("");
 
 /* detail pages */
-function openSpecies(id){
+function renderSpeciesPage(id){
  var sp=SPECIES.filter(function(s){return s.id===id})[0]; if(!sp)return;
  var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
- showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <span>'+sp.name+'</span></div>'
+ showDetail('<div class="wrap">'+pageTop("group/"+encodeURIComponent(sp.cat),crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <b>'+sp.name+'</b>')
  +'<div class="detailhero"><div class="photo"><img src="'+sp.img+'" alt="'+sp.name+'"><span class="catbadge">'+sp.cat+'</span></div><div>'
  +'<div class="kicker">'+sp.cat+' group</div><h1>'+sp.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+'</div><p class="lede">'+sp.desc+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+sp.pop+'</b><span>Population</span><em>'+sp.popNote+'</em></div><div class="kpi"><b>'+sp.breeds.length+'</b><span>Records</span></div><div class="kpi"><b>'+studied(sp)+'</b><span>With published genetics</span></div><div class="kpi"><b>'+w+'</b><span>Whole-genome data</span></div></div>'
@@ -1146,11 +1408,11 @@ function openSpecies(id){
    +'<span class="arrow">→</span></button>'}).join("")
  +'</section></div>');
 }
-function openBreed(id,name){
+function renderBreedPage(id,name){
  var sp=SPECIES.filter(function(s){return s.id===id})[0]; if(!sp)return;
- var b=sp.breeds.filter(function(x){return x.name===name})[0]; if(!b)return openSpecies(id);
+ var b=sp.breeds.filter(function(x){return x.name===name})[0]; if(!b)return renderSpeciesPage(id);
  var related=allBreeds().filter(function(x){return x.b!==b&&x.b.traits.some(function(t){return b.traits.indexOf(t)>-1})&&x.sp.cat===sp.cat}).slice(0,8);
- showDetail('<div class="wrap"><div class="crumbs"><button onclick="goHome()">Home</button> › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <button onclick="openSpecies('+q(sp.id)+')">'+sp.name+'</button> › <span>'+b.name+'</span></div>'
+ showDetail('<div class="wrap">'+pageTop("animal/"+sp.id,crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <button onclick="openSpecies('+q(sp.id)+')">'+sp.name+'</button> › <b>'+b.name+'</b>')
  +'<div class="detailhero"><div class="photo"><img src="'+sp.img+'" alt="'+sp.name+'"><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
  +badge(b)+'<h1>'+b.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>'+(b.pop||"Not published")+'</b><span>Population</span><em>'+(b.popNote||"No reliable published figure found")+'</em></div><div class="kpi"><b style="font-size:20px">'+b.purpose+'</b><span>Purpose / status</span><em>'+b.region+'</em></div></div>'
@@ -1224,11 +1486,11 @@ function answer(query){
  var s=query.toLowerCase();
  if(s.indexOf("snow leopard")>-1)return "Pakistan's first national survey (2025) estimated <b>155 snow leopards by camera trap</b> and <b>167 by genetics</b>, from more than 1,000 scats collected between 2017 and 2023. They live in Gilgit-Baltistan, Chitral and northern Khyber Pakhtunkhwa.<br><button onclick=\"openBreed('leopard','Snow Leopard — Pakistan')\">Open the record →</button>";
  if(s.indexOf("dolphin")>-1)return "WWF-Pakistan counted <b>1,816 Indus river dolphins in 2017</b>. A draft genome published in 2025 found heterozygosity of just 0.0218% — very low genetic diversity.<br><button onclick=\"openBreed('dolphin','Indus River Dolphin')\">Open the record →</button>";
- if(s.indexOf("population")>-1||s.indexOf("how many")>-1&&s.indexOf("livestock")>-1)return "The PBS 7th Agricultural Census 2024 counted <b>251.3 million livestock</b>: 95.83m goats, 55.86m cattle, 47.74m buffalo, 44.59m sheep, 4.90m donkeys and 1.51m camels. Economic Survey projections differ, and the portal shows both.<br><button onclick=\"goHome('national')\">See national data →</button>";
+ if(s.indexOf("population")>-1||s.indexOf("how many")>-1&&s.indexOf("livestock")>-1)return "The PBS 7th Agricultural Census 2024 counted <b>251.3 million livestock</b>: 95.83m goats, 55.86m cattle, 47.74m buffalo, 44.59m sheep, 4.90m donkeys and 1.51m camels. Economic Survey projections differ, and the portal shows both.<br><button onclick=\"goHome('national')\">See Statistics →</button>";
  if(s.indexOf("duck")>-1||s.indexOf("batakh")>-1)return "Pakistan keeps <b>local Desi ducks, Khaki Campbell, Indian Runner, Muscovy, White Pekin and Aylesbury</b>, plus geese — about <b>0.31 million ducks</b> in the Economic Survey. Husbandry and production guidance exists, but <b>no published Pakistani duck genome or genetics study was found</b>. That makes the local duck a clean first AGRoP project.<br><button onclick=\"openSpecies('ducks')\">Open Ducks & Waterfowl →</button>";
  if(s.indexOf("monkey")>-1||s.indexOf("langur")>-1||s.indexOf("macaque")>-1||s.indexOf("bandar")>-1)return "Pakistan has <b>rhesus macaques</b> in the northern hills and <b>grey langurs</b> in the Himalaya, Azad Kashmir and Tharparkar. Pakistani langur DNA has been studied with microsatellites and mitochondrial markers from 86 non-invasive samples; Pakistan's rhesus monkeys have no published population-genetics study yet.<br><button onclick=\"openSpecies('monkeys')\">Open Monkeys & Langurs →</button>";
  if(s.indexOf("bird")>-1||s.indexOf("monal")>-1)return "The archive now covers <b>monal, tragopan, cheer and koklass pheasants, chukar, francolins, houbara, cranes, flamingos, pelicans, vultures, eagles, parakeets, myna, crow, barn owl and Sind sparrow</b> — and honestly, none has a published Pakistani genome record yet.<br><button onclick=\"openSpecies('birds')\">Open Wild Birds →</button>";
- if(s.indexOf("group")>-1||s.indexOf("farming")>-1||s.indexOf("categories")>-1)return "The archive is organised into groups, and every record sits in exactly one: <b>Livestock</b> ("+groupRecords("Livestock")+" records — cattle, buffalo, sheep, goats, camels, horses and donkeys), <b>Farming</b> ("+groupRecords("Farming")+" — chickens, ducks, turkey, quail, farmed fish, bees and silkworm), <b>Wildlife</b> ("+groupRecords("Wildlife")+" — wild mammals including monkeys, reptiles, the Indus dolphin and wild fish), <b>Birds</b> ("+groupRecords("Birds")+" wild birds), and <b>Companion</b> ("+groupRecords("Companion")+" — dogs and cats).<br><button onclick=\"goHome('groups')\">See the groups \u2192</button>";
+ if(s.indexOf("group")>-1||s.indexOf("farming")>-1||s.indexOf("categories")>-1)return "The archive is organised into groups, and every record sits in exactly one: <b>Livestock</b> ("+groupRecords("Livestock")+" records — cattle, buffalo, sheep, goats, camels, horses and donkeys), <b>Farming</b> ("+groupRecords("Farming")+" — chickens, ducks, turkey, quail, farmed fish, bees and silkworm), <b>Wildlife</b> ("+groupRecords("Wildlife")+" — wild mammals including monkeys, reptiles, the Indus dolphin and wild fish), <b>Birds</b> ("+groupRecords("Birds")+" wild birds), and <b>Companion</b> ("+groupRecords("Companion")+" — dogs and cats).<br><button onclick=\"goHome('groups')\">See the group pages \u2192</button>";
  var gaps=allBreeds().filter(function(x){return x.b.st==="N"});
  if(s.indexOf("no genome")>-1||s.indexOf("gap")>-1||s.indexOf("thesis")>-1||s.indexOf("start")>-1||s.indexOf("missing")>-1){
   if(s.indexOf("cattle")>-1)return "Eleven Pakistani cattle breeds were whole-genome resequenced by NIBGE in 2019. The two documented breeds <b>without</b> a published genome record are <b>Rojhan</b> (569,426 head) and <b>Kankrej</b> (225,930) — a clean, finishable thesis.<br><button onclick=\"openBreed('cattle','Rojhan')\">Open Rojhan →</button>";
@@ -1243,6 +1505,119 @@ function answer(query){
  return "I can answer from the portal's real records — breeds, census populations, published genetics and gaps. Try: <i>“What research exists on Nili-Ravi?”</i>, <i>“How many Indus dolphins?”</i> or <i>“Which breeds are known for milk?”</i>"}
 function askText(x){addMsg(esc(x),true);setTimeout(function(){addMsg(answer(x))},320)}
 function ask(e){e.preventDefault();var v=$("chatInput").value.trim();if(!v)return false;$("chatInput").value="";askText(v);return false}
+
+/* ================= group pages ================= */
+var GROUP_NOTE={
+ Livestock:"251.3 million livestock were counted in the PBS Agricultural Census 2024. Cattle and buffalo already have whole-genome data; sheep, camels, horses and donkeys are where the national sequencing frontier sits.",
+ Farming:"From village Desi chickens and Aseel to ducks, quail, farmed fish, honeybees and silkworm. Husbandry is well documented in Pakistan — published genomes for these animals are not, which makes this group a clean first project for a student.",
+ Wildlife:"The national animal, snow leopards counted by DNA, the Indus dolphin draft genome, monkeys and langurs, reptiles and wild fish. Conservation decisions here increasingly start with a sample, not a sighting.",
+ Birds:"Pakistan records more than 660 bird species on the Indus Flyway, from Himalayan monal and tragopan to houbara, cranes and vultures. None of the records on this page has a published Pakistani genome yet.",
+ Companion:"Dogs and cats live in millions of Pakistani homes, and not one of these records has published Pakistani genetics. A baseline diversity and inherited-health panel would be the country's first companion-animal dataset."};
+function speciesCard(sp){
+ var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
+ return '<button class="card" onclick="openSpecies('+q(sp.id)+')"><span class="ph"><img src="'+sp.img+'" alt="'+sp.name+'" loading="lazy" decoding="async"></span><span class="bd">'
+ +'<h3>'+sp.name+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
+ +'<span class="poprow"><b>'+sp.pop+'</b><span>'+sp.popNote+'</span></span>'
+ +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar"><i style="width:'+coverage(sp)+'%"></i></span>'
+ +'<span class="meta"><div><b>'+sp.breeds.length+'</b><span>Records</span></div><div><b>'+w+'</b><span>Whole-genome</span></div><div><b>'+(sp.breeds.length-studied(sp))+'</b><span>No record</span></div></span>'
+ +'<span class="cardgo">Open the '+sp.name+' page →</span></span></button>'}
+function renderGroupPage(name){
+ var g=groupInfo(name); if(!g)return;
+ var types=groupSpecies(name),n=groupRecords(name),st=groupStudied(name);
+ var w=types.reduce(function(a,sp){return a+sp.breeds.filter(function(b){return b.st==="W"}).length},0);
+ var cols={W:"#147a68",G:"#c2a13a",M:"#7fa8b8",N:"#c98a72"};
+ showDetail('<div class="wrap">'+pageTop("home",crumbHome()+' › <b>'+name+'</b>')
+ +'<div class="grouphero"><div><div class="kicker">Animal Group</div><h1>'+name+'</h1>'
+ +'<p class="lede">'+g.desc+'</p><p class="lede" style="font-size:15px">'+GROUP_NOTE[name]+'</p>'
+ +'<div class="kpis"><div class="kpi"><b>'+n+'</b><span>Records</span></div>'
+ +'<div class="kpi"><b>'+types.length+'</b><span>Animal types</span></div>'
+ +'<div class="kpi"><b>'+st+'</b><span>With published genetics</span></div>'
+ +'<div class="kpi"><b>'+w+'</b><span>Whole-genome data</span></div></div>'
+ +'<span class="barlab"><span>Records with published genetics</span><span>'+st+' / '+n+'</span></span>'
+ +'<span class="bar" style="height:8px"><i style="width:'+Math.round(st/n*100)+'%"></i></span>'
+ +'<p class="srcnote">Status reflects published evidence found in December 2026. Every record carries its own citation.</p></div>'
+ +'<div class="photo"><img src="'+g.img+'" alt="'+g.alt+'" style="object-position:'+(g.pos||"50% 50%")+'"></div></div>'
+ +'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">Animals in this group</div><h2>Choose an animal. Follow its genome.</h2></div>'
+ +'<p>Each animal has its own page — population, breeds and populations, and the genetics research actually published on every record.</p></div>'
+ +'<div class="grid"'+(types.length===1?' style="grid-template-columns:minmax(0,560px)"':"")+'>'+types.map(speciesCard).join("")+'</div></section>'
+ +'<section style="padding:0 0 64px"><div class="sec-head"><div><div class="kicker">Record Index</div><h2>All '+n+' '+name.toLowerCase()+' records.</h2></div>'
+ +'<p>Go straight to any breed or population. The dot is its research status — green whole-genome, gold SNP/GWAS, blue marker studies, clay no genome record found.</p></div>'
+ +'<div class="recindex">'+types.map(function(sp){
+    return '<h3>'+sp.name+' · '+sp.breeds.length+'</h3><div class="pillrow">'
+    +sp.breeds.map(function(b){
+      return '<button class="pill" onclick="openBreed('+q(sp.id)+','+q(b.name)+')" title="'+ST[b.st]+'"><span class="dot" style="background:'+cols[b.st]+'"></span>'+b.name+'</button>'}).join("")
+    +'</div>'}).join("")+'</div></section>'
+ +'<section style="padding:0 0 88px"><div class="sec-head"><div><div class="kicker">Keep Exploring</div><h2>The other groups.</h2></div></div>'
+ +'<div class="othergroups">'+GROUPS.concat([COMPANION]).filter(function(x){return x.name!==name}).map(function(x){
+    return '<button class="otherg" onclick="openGroup('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" loading="lazy" decoding="async"><span><b>'+x.name+'</b><small>'+groupRecords(x.name)+' records →</small></span></button>'}).join("")
+ +'</div></section></div>')}
+
+/* ================= menu ================= */
+function toggleMenu(){
+ var n=$("topNav"),open=n.classList.toggle("open");
+ $("menuBtn").setAttribute("aria-expanded",open?"true":"false")}
+function toggleDrop(e){
+ if(e)e.stopPropagation();
+ var d=$("animalsDrop"),open=d.classList.toggle("open");
+ $("animalsBtn").setAttribute("aria-expanded",open?"true":"false")}
+document.addEventListener("click",function(e){
+ if(!e.target.closest("#animalsDrop")){var d=$("animalsDrop");if(d)d.classList.remove("open");
+  var b=$("animalsBtn");if(b)b.setAttribute("aria-expanded","false")}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus()});
+$("dropMenu").innerHTML=GROUPS.concat([COMPANION]).map(function(g){
+ return '<button onclick="openGroup('+q(g.name)+')"><img src="'+g.img+'" alt=""><span><b>'+g.name+'</b><small>'
+ +groupSpecies(g.name).length+(groupSpecies(g.name).length===1?" animal type":" animal types")+'</small></span><span class="dn">'+groupRecords(g.name)+'</span></button>'}).join("")
+ +'<button class="allsp" onclick="navTo(\'explorer\')"><span>Species Explorer — all '+ALL.length+' records</span><span>→</span></button>';
+
+/* ================= hero motion =================
+   A slow field of gold and teal points drifting behind the hero, joined
+   faintly when they pass close — sequence data, not confetti. It pauses
+   off the home page and never runs for reduced-motion readers. */
+(function(){
+ var cv=$("heroCanvas"); if(!cv||!cv.getContext)return;
+ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var ctx=cv.getContext("2d"),W=0,H=0,pts=[];
+ function size(){
+  var r=cv.parentNode.getBoundingClientRect(),d=Math.min(1.5,window.devicePixelRatio||1);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  var n=Math.max(22,Math.min(52,Math.round(W/26)));
+  pts=[];for(var i=0;i<n;i++)pts.push({
+   x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*1.7,
+   vx:(Math.random()-.5)*.14,vy:-(.05+Math.random()*.16),
+   ph:Math.random()*6.28,gold:Math.random()<.55})}
+ size(); window.addEventListener("resize",size);
+ function frame(t){
+  requestAnimationFrame(frame);
+  if(document.hidden||$("homeView").classList.contains("hidden")||curRoute!=="home")return;
+  if(window.pageYOffset>H+80)return;
+  ctx.clearRect(0,0,W,H);
+  var i,j,p;
+  for(i=0;i<pts.length;i++){p=pts[i];
+   p.x+=p.vx+Math.sin(t/2400+p.ph)*.07; p.y+=p.vy;
+   if(p.y<-8){p.y=H+8;p.x=Math.random()*W}
+   if(p.x<-8)p.x=W+8; if(p.x>W+8)p.x=-8}
+  ctx.lineWidth=1;
+  for(i=0;i<pts.length;i++)for(j=i+1;j<pts.length;j++){
+   var a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+   if(d2<15000){ctx.strokeStyle="rgba(227,200,110,"+(0.13*(1-d2/15000)).toFixed(3)+")";
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}
+  for(i=0;i<pts.length;i++){p=pts[i];
+   var tw=.55+.45*Math.sin(t/1300+p.ph);
+   ctx.fillStyle=p.gold?"rgba(227,200,110,"+(0.75*tw).toFixed(3)+")":"rgba(127,216,190,"+(0.6*tw).toFixed(3)+")";
+   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill()}}
+ requestAnimationFrame(frame);
+ /* gentle parallax on the collage, fine pointers only */
+ var hero=cv.parentNode,col=$("collage");
+ if(col&&window.matchMedia&&matchMedia("(pointer: fine)").matches){
+  hero.addEventListener("mousemove",function(e){
+   var r=hero.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   col.style.transform="translate("+(x*10).toFixed(1)+"px,"+(y*8).toFixed(1)+"px)"});
+  hero.addEventListener("mouseleave",function(){col.style.transform=""})}
+})();
+
+window.addEventListener("hashchange",renderRoute);
+renderRoute();
 </script>
 </body>
 </html>
