@@ -239,6 +239,41 @@ table.data th.n{text-align:right}
 .tcard b{font-family:"Source Serif 4",serif;font-weight:600;font-size:17.5px;display:block;line-height:1.25}
 .tcard small{color:#a4bfb0;display:block;font-size:12px;line-height:1.5}
 .tcard .g{color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.tgchips{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 4px}
+.tgchip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);color:#e2ede6;border-radius:99px;padding:8px 15px;font-weight:600;font-size:13.5px;min-height:38px;transition:.18s}
+.tgchip:hover{border-color:var(--gold2);color:#fff}
+.tgchip .n{color:var(--gold2);font-size:11.5px;margin-left:6px;font-weight:700}
+.traitgroup{margin-top:38px;scroll-margin-top:150px}
+.traitgroup:first-child{margin-top:26px}
+.tghead{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.16)}
+.tghead img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(227,200,110,.55)}
+.tghead h3{color:#fff;font-size:24px;font-weight:600;margin:0;line-height:1.15}
+.tghead .sci2{color:#93b0a1;font-size:12.5px;font-style:italic}
+.tgcount{background:rgba(227,200,110,.16);border:1px solid rgba(227,200,110,.45);color:var(--gold2);border-radius:99px;padding:5px 13px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.tgtoggle{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.28);color:#e2ede6;border-radius:99px;padding:8px 15px;font-weight:600;font-size:13px;min-height:38px;transition:.18s;white-space:nowrap}
+.tgtoggle:hover{border-color:var(--gold2);color:#fff}
+.tgtoggle .chev{display:inline-block;transition:.2s;margin-left:6px}
+.tgtoggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+
+/* ---------- genes on record pages ---------- */
+.geneblock{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.geneblock .ghead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.geneblock h3{font-size:20px;font-weight:600;color:var(--green);margin:0}
+.geneblock .gcount{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);font-weight:500}
+.geneblock p{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 14px}
+.genebtns{display:flex;flex-wrap:wrap;gap:8px}
+.genebtn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 15px;text-align:left;transition:.18s;min-height:46px}
+.genebtn:hover{border-color:var(--gold);background:#fff;box-shadow:var(--shadow)}
+.genebtn b{color:var(--green);font-size:14.5px;display:block;line-height:1.3}
+.genebtn small{color:var(--faint);font-size:11.5px;display:block;margin-top:2px}
+.genebtn .seq{color:#7d5c00;font-weight:700}
+.geneall{margin-top:15px;background:none;border:0;color:var(--teal);font-weight:700;font-size:13.5px;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+button.fbtag{cursor:pointer}
+.fbtag.gene{color:var(--teal);font-weight:700}
+button.fbtag.gene:hover{border-color:var(--gold);color:var(--green)}
+.genesec{margin-top:38px}
+.genesec h2{font-size:clamp(24px,3vw,32px);color:var(--green);margin:10px 0 6px}
+.genesec .lede{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.7;max-width:680px}
 
 /* ---------- compare / regions ---------- */
 .twocol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -744,9 +779,10 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 
 <section id="traits" data-page="traits"><div class="wrap">
 <div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer</div><h2>Start from the trait, find the breed.</h2></div>
-<p>A breeder rarely asks for a chromosome. They ask which animals give milk in the heat, carry loads in the desert, or need protecting first.</p></div>
+<p>A breeder rarely asks for a chromosome. They ask which animals give milk in the heat, carry loads in the desert, or need protecting first. Pick a trait, then browse animal by animal — cattle, buffalo, goat, camel and the rest, each in its own group.</p></div>
 <div class="traitbtns" id="traitBtns"></div>
-<div class="traitgrid" id="traitGrid"></div>
+<div class="tgchips" id="traitGroupNav" aria-label="Animal groups in this trait"></div>
+<div id="traitGrid"></div>
 <p id="traitNote" style="color:#93b0a1;font-size:13px;margin:22px 0 0"></p>
 </div></section>
 
@@ -1175,6 +1211,7 @@ function renderRoute(){
  curRoute=r; closeMenus();
  var p=r.split("/").map(dec),sp,b;
  if(p[0]==="findby"){renderFindBy(p[1],p[2]);document.title=(p[2]?p[2]+" research":p[1]&&FB_FACETS[p[1]]?FB_FACETS[p[1]].label:"Find By")+" · AGRoP";setNav("findby")}
+ else if(p[0]==="gene"&&p[1]){renderGenePage(p[1],p[2],p[3]);document.title=p[1]+" · Genes · AGRoP";setNav("findby")}
  else if(PAGES[r])showStatic(r);
  else if(p[0]==="group"&&groupInfo(p[1])){renderGroupPage(p[1]);document.title=p[1]+" · AGRoP";setNav("animals")}
  else if(p[0]==="animal"&&(sp=SPECIES.filter(function(x){return x.id===p[1]})[0])){
@@ -1323,19 +1360,56 @@ var MILES=[
 var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See Statistics"]];
 $("miles").innerHTML=MILES.map(function(m,i){return '<article class="mile"><span class="yr">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="acts"><button class="open" onclick="'+MILE_ACT[i][0]+'">'+MILE_ACT[i][1]+' →</button><a href="'+m[3]+'" target="_blank" rel="noopener">'+m[4]+' ↗</a></div></article>'}).join("");
 
-/* traits */
-var curTrait="Milk",traitAll=false;
+/* traits — records grouped by animal type inside each trait, so cattle,
+   buffalo, goat and camel breeds never arrive as one mixed list */
+var curTrait="Milk";
+var TRAIT_GROUP_NAME={goat:"Goat",camel:"Camel",poultry:"Chicken",dog:"Dog",cat:"Cat",
+ horse:"Horse & Donkey",ducks:"Duck & Waterfowl",otherpoultry:"Turkey, Quail & More",
+ farmedfish:"Farmed Fish, Bees & Silkworm",fish:"Wild Fish",birds:"Wild Birds"};
+function traitGroupName(sp){return TRAIT_GROUP_NAME[sp.id]||sp.name}
+function traitGroups(){
+ var order={W:0,G:1,M:2,N:3},groups=[];
+ SPECIES.forEach(function(sp){
+  var hits=sp.breeds.filter(function(b){return b.traits.indexOf(curTrait)>-1})
+   .sort(function(a,b){return order[a.st]-order[b.st]||a.name.localeCompare(b.name)});
+  if(hits.length)groups.push({sp:sp,hits:hits})});
+ return groups}
 function renderTraits(){
- $("traitBtns").innerHTML=TRAITS.map(function(t){return '<button class="traitbtn'+(t===curTrait?" active":"")+'" onclick="curTrait='+q(t)+';traitAll=false;renderTraits()">'+t+'</button>'}).join("");
- var order={W:0,G:1,M:2,N:3};
- var hits=allBreeds().filter(function(x){return x.b.traits.indexOf(curTrait)>-1}).sort(function(a,b){return order[a.b.st]-order[b.b.st]});
- $("traitGrid").innerHTML=(traitAll?hits:hits.slice(0,18)).map(function(x){
-  return '<button class="tcard" onclick="openBreed('+q(x.sp.id)+','+q(x.b.name)+')"><img src="'+x.sp.img+'" alt="" loading="lazy" decoding="async"><span><b>'+x.b.name+'</b><small>'+x.sp.name+' · '+x.b.region+' · '+x.b.purpose+'</small><span class="g">'+ST[x.b.st]+'</span></span></button>'}).join("");
- $("traitNote").innerHTML=hits.length+" records in the portal are known for "+curTrait.toLowerCase()+(hits.length>18&&!traitAll?" — showing the 18 with the strongest published genetics first.":".")+" Trait assignments follow published breed purpose and adaptation, not unproven gene claims."
-  +(hits.length>18?'<br><button class="morebtn" onclick="traitAll=!traitAll;renderTraits()">'+(traitAll?"Show fewer":"Show all "+hits.length+" records")+' →</button>':"");
+ $("traitBtns").innerHTML=TRAITS.map(function(t){return '<button class="traitbtn'+(t===curTrait?" active":"")+'" onclick="curTrait='+q(t)+';renderTraits()">'+t+'</button>'}).join("");
+ var groups=traitGroups(),total=groups.reduce(function(a,g){return a+g.hits.length},0);
+ $("traitGroupNav").innerHTML=groups.map(function(g){
+  return '<button class="tgchip" onclick="traitGroupJump('+q("tg-"+g.sp.id)+')">'+traitGroupName(g.sp)
+  +'<span class="n">'+g.hits.length+'</span></button>'}).join("");
+ $("traitGrid").innerHTML=groups.map(function(g){
+  var name=traitGroupName(g.sp);
+  return '<div class="traitgroup" id="tg-'+g.sp.id+'">'
+  +'<div class="tghead"><img src="'+g.sp.img+'" alt="" loading="lazy" decoding="async">'
+  +'<div><h3>'+name+'</h3><span class="sci2">'+g.sp.sci+' · '+g.sp.cat+'</span></div>'
+  +'<span class="tgcount">'+g.hits.length+(g.hits.length===1?" record":" records")+'</span>'
+  +'<button class="tgtoggle" aria-expanded="true" aria-controls="tgbody-'+g.sp.id+'" onclick="traitGroupToggle(this,'+q("tgbody-"+g.sp.id)+')">'
+  +'<span class="tglab">Hide</span><span class="chev" aria-hidden="true">▾</span></button></div>'
+  +'<div class="traitgrid" id="tgbody-'+g.sp.id+'">'
+  +g.hits.map(function(b){
+    return '<button class="tcard" onclick="openBreed('+q(g.sp.id)+','+q(b.name)+')"><img src="'+g.sp.img+'" alt="" loading="lazy" decoding="async"><span><b>'+b.name+'</b><small>'+b.region+' · '+b.purpose+'</small><span class="g">'+ST[b.st]+'</span></span></button>'}).join("")
+  +'</div></div>'}).join("");
+ $("traitNote").innerHTML=total+" records in the portal are known for "+curTrait.toLowerCase()
+  +", grouped by animal — "+groups.map(function(g){return traitGroupName(g.sp)+" "+g.hits.length}).join(" · ")
+  +". Trait assignments follow published breed purpose and adaptation, not unproven gene claims.";
 }
 renderTraits();
 function traitJump(t){curTrait=t;renderTraits();goHome("traits")}
+function traitGroupJump(id){
+ var el=$(id); if(!el)return;
+ var nav=$("topNav"),off=nav?nav.offsetHeight+10:0;
+ var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-off),
+  behavior:reduced?"auto":"smooth"})}
+function traitGroupToggle(btn,bodyId){
+ var body=$(bodyId); if(!body)return;
+ var open=btn.getAttribute("aria-expanded")==="true";
+ btn.setAttribute("aria-expanded",open?"false":"true");
+ btn.querySelector(".tglab").textContent=open?"Show":"Hide";
+ body.classList.toggle("hidden",open)}
 
 /* compare */
 var breedOptions=allBreeds().map(function(x,i){return '<option value="'+i+'">'+x.b.name+' — '+x.sp.name+'</option>'}).join("");
@@ -1503,7 +1577,8 @@ function renderBreedPage(id,name){
  +'<div class="detailhero"><div class="photo"><img src="'+sp.img+'" alt="'+sp.name+'"><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
  +badge(b)+'<h1>'+b.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>'+(b.pop||"Not published")+'</b><span>Population</span><em>'+(b.popNote||"No reliable published figure found")+'</em></div><div class="kpi"><b style="font-size:20px">'+b.purpose+'</b><span>Purpose / status</span><em>'+b.region+'</em></div></div>'
- +'<div class="pillrow">'+b.traits.map(function(t){return '<button class="pill" onclick="traitJump('+q(t)+')">'+t+'</button>'}).join("")+'</div>'
+ +geneBlock(sp,b)
+ +'<div class="pillrow" style="margin-top:18px">'+b.traits.map(function(t){return '<button class="pill" onclick="traitJump('+q(t)+')">'+t+'</button>'}).join("")+'</div>'
  +'</div></div>'
  +'<section style="padding:4px 0 84px"><div class="twocol">'
  +'<div class="panel"><h3 class="t">Documented genetics research</h3><p class="sub">What is actually published — nothing more, nothing invented.</p>'
@@ -1764,7 +1839,7 @@ function fbCard(r){
   :'Location not stated in the NCBI record';
  var tags=r.species.map(function(s){return '<button class="fbtag sp" onclick="navTo(\'findby/species/'+encodeURIComponent(s)+'\')">'+esc(s)+'</button>'}).join("")
   +r.breeds.map(function(b){return '<span class="fbtag">'+esc(b)+'</span>'}).join("")
-  +r.genes.map(function(g){return '<span class="fbtag">'+esc(g)+'</span>'}).join("");
+  +r.genes.map(function(g){return '<button class="fbtag gene" onclick="openGene('+q(g)+')" aria-label="Open '+escA(g)+' gene page">'+esc(g)+' →</button>'}).join("");
  return '<article class="fbrec"><div class="top">'
  +'<span class="fbtype'+(r.type==="Sequence"?" seq":"")+'">'+r.type+'</span>'
  +'<span class="fbyear">'+r.year+'</span><span class="fbid">'+esc(r.id)+'</span></div>'
@@ -1773,6 +1848,130 @@ function fbCard(r){
  +'<div class="fbtags">'+tags+'</div>'
  +'<p class="fbloc">'+loc+'</p>'
  +'<a class="fbopen" href="'+escA(r.url)+'" target="_blank" rel="noopener">Open on NCBI ↗</a></article>';
+}
+/* ---- genes studied in a breed, from the same NCBI index ----
+   A breed's genes are the genes/markers named in NCBI records that name
+   that breed (within the matching species). Where no record names the
+   breed, species-level genes are shown and labelled as species-level.
+   Nothing is listed that is not in NCBI_RECORDS. */
+var NCBI_SPECIES_BY_PORTAL={cattle:["Cattle"],buffalo:["Buffalo"],sheep:["Sheep"],
+ goat:["Goat"],camel:["Camel"],poultry:["Chicken"],markhor:["Markhor"],
+ dolphin:["Indus River Dolphin"]};
+var NCBI_BREED_ALIAS={"azakheli":["azi kheli"],"cholistani buchi":["buchi","cholistani"]};
+function ncbiSpeciesFor(sp,b){
+ if(sp.id==="horse")return /donkey|mule/i.test(b.name)?["Donkey"]:["Horse"];
+ if(sp.id==="leopard")return /snow/i.test(b.name)?["Snow Leopard"]:["Leopard"];
+ if(sp.id==="mammals")return /wolf/i.test(b.name)?["Wolf"]:[];
+ if(sp.id==="farmedfish"||sp.id==="fish")return /^rohu/i.test(b.name)?["Rohu (Fish)"]:[];
+ return NCBI_SPECIES_BY_PORTAL[sp.id]||[]}
+function breedKey(name){
+ return fbNorm(String(name).replace(/\([^)]*\)/g," ").replace(/—.*$/,""))
+  .replace(/\s+(goat|sheep|camel|horse|chicken)$/,"")}
+function ncbiBreedMatches(recBreed,portalBreed){
+ var rk=fbNorm(recBreed),pk=breedKey(portalBreed);
+ return rk===pk||(NCBI_BREED_ALIAS[rk]||[]).indexOf(pk)>-1}
+function breedNcbiRecords(sp,b){
+ var sps=ncbiSpeciesFor(sp,b);
+ if(!sps.length)return{species:sps,breed:[],speciesLevel:[]};
+ var inSpecies=NCBI_RECORDS.filter(function(r){
+  return r.species.some(function(s){return sps.indexOf(s)>-1})});
+ return{species:sps,
+  breed:inSpecies.filter(function(r){
+   return r.breeds.some(function(rb){return ncbiBreedMatches(rb,b.name)})}),
+  speciesLevel:inSpecies}}
+function geneCounts(records){
+ var m={};
+ records.forEach(function(r){r.genes.forEach(function(g){
+  if(!m[g])m[g]={gene:g,papers:0,seqs:0};
+  if(r.type==="Sequence")m[g].seqs++;else m[g].papers++})});
+ return Object.keys(m).map(function(k){return m[k]})
+  .sort(function(a,b){return (b.papers+b.seqs)-(a.papers+a.seqs)||a.gene.localeCompare(b.gene)})}
+function geneBtnHtml(gc,spId,breedName){
+ var n=gc.papers+gc.seqs;
+ var sub=n+(n===1?" NCBI record":" NCBI records")
+  +(gc.seqs?' · <span class="seq">'+gc.seqs+(gc.seqs===1?" sequence":" sequences")+"</span>":"");
+ return '<button class="genebtn" onclick="openGene('+q(gc.gene)
+  +(spId?","+q(spId)+","+q(breedName):"")+')" aria-label="Open '+escA(gc.gene)+' gene page">'
+  +'<b>'+esc(gc.gene)+' →</b><small>'+sub+'</small></button>'}
+function geneBlock(sp,b){
+ var res=breedNcbiRecords(sp,b),genes,head,note,btns;
+ if(res.breed.length){
+  genes=geneCounts(res.breed);
+  head="Genes studied in "+b.name;
+  note=genes.length+(genes.length===1?" gene or marker has":" genes & markers have")
+   +" published work naming "+b.name+" in the AGRoP NCBI index ("
+   +res.breed.length+(res.breed.length===1?" record":" records")
+   +"). Tap a gene to see its papers and GenBank sequences on NCBI.";
+  btns=genes.map(function(gc){return geneBtnHtml(gc,sp.id,b.name)}).join("");
+ }else if(res.speciesLevel.length){
+  genes=geneCounts(res.speciesLevel);
+  head="Genes studied in "+b.name;
+  note="No NCBI gene record found for this breed yet in the AGRoP index. "
+   +"These genes have been studied at "+res.species.join(" / ")
+   +" level (species-level, not "+b.name+" specifically) — tap one to see its NCBI papers and sequences.";
+  btns=genes.map(function(gc){return geneBtnHtml(gc)}).join("");
+ }else{
+  return '<div class="geneblock"><div class="ghead"><h3>Genes studied in '+esc(b.name)+'</h3></div>'
+   +'<p style="margin:0">No NCBI gene record found for this breed yet in the AGRoP index. '
+   +'When Pakistani research on '+esc(b.name)+' reaches NCBI, its genes and sequences will appear here.</p></div>';
+ }
+ return '<div class="geneblock"><div class="ghead"><h3>'+esc(head)+'</h3>'
+  +'<span class="gcount">'+genes.length+(genes.length===1?" gene":" genes")+'</span></div>'
+  +'<p>'+esc(note)+'</p><div class="genebtns">'+btns+'</div>'
+  +(res.species.length?'<button class="geneall" onclick="navTo(\'findby/species/'
+    +encodeURIComponent(res.species[0])+'\')">All '+esc(res.species[0])
+    +' research in the NCBI index →</button>':"")
+  +'</div>'}
+function openGene(gene,spId,breedName){
+ navTo("gene/"+encodeURIComponent(gene)
+  +(spId&&breedName?"/"+encodeURIComponent(spId)+"/"+encodeURIComponent(breedName):""))}
+function renderGenePage(gene,spId,breedName){
+ var all=NCBI_RECORDS.filter(function(r){return r.genes.indexOf(gene)>-1})
+  .sort(function(a,b){return b.year-a.year||a.title.localeCompare(b.title)});
+ var sp=spId?SPECIES.filter(function(s){return s.id===spId})[0]:null;
+ var breedRecs=[];
+ if(sp&&breedName){
+  var b=sp.breeds.filter(function(x){return x.name===breedName})[0];
+  if(b)breedRecs=breedNcbiRecords(sp,b).breed
+   .filter(function(r){return r.genes.indexOf(gene)>-1})
+   .sort(function(a,b2){return b2.year-a.year||a.title.localeCompare(b2.title)})}
+ var rest=all.filter(function(r){return breedRecs.indexOf(r)===-1});
+ var np=all.filter(function(r){return r.type==="Paper"}).length,ns=all.length-np;
+ var crumbs=crumbHome()+' › <button onclick="navTo(\'findby\')">Find By</button>'
+  +' › <button onclick="navTo(\'findby/gene\')">By Gene</button> › <b>'+esc(gene)+'</b>';
+ var fallback=sp&&breedName?"record/"+encodeURIComponent(sp.id)+"/"+encodeURIComponent(breedName):"findby/gene";
+ function sec(kicker,title,lede,list){
+  if(!list.length)return"";
+  return '<div class="genesec"><div class="kicker">'+kicker+'</div><h2>'+title+'</h2>'
+   +'<p class="lede">'+lede+'</p><div class="fblist">'+list.map(fbCard).join("")+'</div></div>'}
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop(fallback,crumbs)
+ +'<div class="fbhead"><div class="kicker">Gene · NCBI Research Index</div>'
+ +'<h1>'+esc(gene)+'</h1>'
+ +'<p>'+all.length+(all.length===1?" record":" records")+' in the AGRoP NCBI index '
+ +(all.length===1?"studies":"study")+' this gene or marker — '+np+(np===1?" paper":" papers")
+ +' in PubMed and '+ns+(ns===1?" sequence":" sequences")
+ +' in GenBank, by Pakistani authors or on Pakistani populations.'
+ +(sp&&breedName?(breedRecs.length
+    ?' '+breedRecs.length+(breedRecs.length===1?" record names ":" records name ")
+      +esc(breedName)+' ('+esc(sp.name)+') and '+(breedRecs.length===1?"is":"are")+' shown first.'
+    :' No record in the index names '+esc(breedName)+' for this gene yet.')
+   :"")
+ +' Sequence cards carry their GenBank accession; every card opens the original record on NCBI.</p></div>'
+ +sec("In this breed","Studied in "+esc(breedName||""),
+   "Papers and GenBank sequences that name "+esc(breedName||"")+" and study "+esc(gene)
+   +". Open a sequence card to reach its accession on NCBI Nucleotide.",breedRecs)
+ +sec(breedRecs.length?"Also in Pakistan":"In Pakistan",
+   breedRecs.length?"Other Pakistani records for "+esc(gene):"Pakistani records for "+esc(gene),
+   "Every other paper and sequence for this gene in the index, newest first.",rest)
+ +(!all.length?'<div class="fbempty" style="margin-top:26px"><p style="margin:0 0 6px"><b style="color:var(--green)">No NCBI record for this gene in the index yet.</b></p>'
+   +'<p style="margin:0">Browse the genes that are indexed under Find By · By Gene.</p>'
+   +'<button class="morebtn" onclick="navTo(\'findby/gene\')">Open By Gene</button></div>':"")
+ +'<p class="srcnote" style="margin-top:26px">Source: NCBI PubMed &amp; NCBI Nucleotide (GenBank), retrieved 22 December 2026. '
+ +'A curated, verified set — not the complete NCBI catalogue. '
+ +'<button class="geneall" style="margin:0" onclick="navTo(\'findby/gene/'
+ +encodeURIComponent(gene)+'\')">See '+esc(gene)+' in Find By · By Gene →</button></p>'
+ +'</div></section>');
 }
 function renderFindByHome(){
  var np=NCBI_RECORDS.filter(function(r){return r.type==="Paper"}).length,ns=NCBI_RECORDS.length-np;
