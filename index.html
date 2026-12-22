@@ -605,13 +605,14 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 
 <script>
 (function(){var cache={};
-function fix(img){var src=img.getAttribute('src')||'';if(!/^assets\/[\w-]+\.(jpg|png)$/.test(src)||img.dataset.b64done)return;img.dataset.b64done='1';
+function base(src){return (src||'').split('?')[0];}
+function fix(img){var src=base(img.getAttribute('src'));if(!/^assets\/[\w-]+\.(jpg|png)$/.test(src))return;
 var mime=src.endsWith('.png')?'image/png':'image/jpeg';
-if(cache[src]){cache[src].then(function(d){img.src=d;});return;}
-cache[src]=fetch(src+'.b64').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){return 'data:'+mime+';base64,'+t.trim();});
-cache[src].then(function(d){img.src=d;}).catch(function(){delete cache[src];img.dataset.b64done='';});}
+if(!cache[src])cache[src]=fetch(src+'.b64').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){return 'data:'+mime+';base64,'+t.trim();});
+cache[src].then(function(d){if(base(img.getAttribute('src'))===src){img.classList.remove('ph-fail');img.src=d;}}).catch(function(){delete cache[src];});}
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/^assets\//.test(base(t.getAttribute('src')))){e.stopPropagation();fix(t);}},true);
 function scan(root){if(root.querySelectorAll)root.querySelectorAll('img').forEach(fix);if(root.tagName==='IMG')fix(root);}
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});if(m.type==='attributes'&&m.target.tagName==='IMG'){m.target.dataset.b64done='';fix(m.target);}});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
 document.addEventListener('DOMContentLoaded',function(){scan(document);});
 })();
 </script>
