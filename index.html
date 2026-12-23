@@ -607,6 +607,23 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 .microbadge.none{background:#f1e2dc;color:#8f4430}
 .otherg span{flex-wrap:wrap}
 @media(max-width:1020px){.microgrid,.plantgrid{grid-template-columns:1fr}}
+
+/* ================= Statistics / Genomics / Traits — three groups ================= */
+.tribar{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 36px}
+.tribtn{background:#fff;border:1px solid var(--line);color:var(--green);border-radius:99px;padding:10px 20px;font-weight:700;font-size:14px;min-height:44px;transition:.18s;box-shadow:var(--shadow)}
+.tribtn:hover{border-color:var(--gold)}
+.tribtn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.tribar.dark .tribtn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.24);color:#e2ede6;box-shadow:none}
+.tribar.dark .tribtn:hover{border-color:var(--gold2)}
+.tribar.dark .tribtn.active{background:var(--gold);color:#26200a;border-color:var(--gold)}
+#traits .tribar{margin:0 0 38px}
+.tritraitwrap{background:radial-gradient(800px 460px at 100% 0%,#14573f 0%,transparent 58%),var(--green);color:#fff;border-radius:22px;padding:44px 38px 34px;margin-top:6px}
+.tritraitwrap h2{color:#fff;text-align:center;font-size:clamp(27px,3.2vw,38px);margin:0 auto 12px;max-width:16em}
+.tritraitwrap .sub{color:#aec6b8;text-align:center;max-width:620px;margin:0 auto 34px;font-size:15px;line-height:1.7}
+.tritraitwrap .trinote{color:#93b0a1;font-size:13px;margin:26px 0 0;text-align:center;line-height:1.65}
+.trisec{padding:34px 0 84px}
+.trisec .miles{margin-top:6px}
+@media(max-width:640px){.tritraitwrap{padding:34px 20px 26px}.tribar{margin:22px 0 28px}}
 </style>
 <script>
 /* Image loader shim: on the published site photos ship as assets/*.jpg.b64
@@ -754,9 +771,9 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 <div class="sec-head"><div><div class="kicker">Inside AGRoP</div><h2>One archive, opened four ways.</h2></div>
 <p>Counts, studies, traits and comparisons — each on its own page, all reading from the same sourced records.</p></div>
 <div class="dirgrid">
-<button class="dircard" onclick="navTo('statistics')"><span class="num">01 · STATISTICS</span><h3>Pakistan in numbers</h3><p>The PBS Agricultural Census 2024 beside Economic Survey projections, production, and research coverage animal by animal.</p><span class="go">Open Statistics →</span></button>
-<button class="dircard" onclick="navTo('genomics')"><span class="num">02 · GENOMICS</span><h3>The studies behind it</h3><p>Eleven cattle genomes, the Nili-Ravi GWAS, the Indus dolphin draft genome — the real milestones, with citations.</p><span class="go">Open Genomics →</span></button>
-<button class="dircard" onclick="navTo('traits')"><span class="num">03 · TRAITS</span><h3>Start from the trait</h3><p>Milk in the heat, loads in the desert, mountains and cold — find the breeds known for what you need.</p><span class="go">Open Trait Explorer →</span></button>
+<button class="dircard" onclick="navTo('statistics')"><span class="num">01 · STATISTICS</span><h3>Pakistan in numbers</h3><p>Animals, microorganisms and plants — census and production figures beside the research coverage of each group.</p><span class="go">Open Statistics →</span></button>
+<button class="dircard" onclick="navTo('genomics')"><span class="num">02 · GENOMICS</span><h3>The studies behind it</h3><p>Eleven cattle genomes, the Pasteurella and anthrax genome studies, wheat GWAS — milestones for all three groups, with citations.</p><span class="go">Open Genomics →</span></button>
+<button class="dircard" onclick="navTo('traits')"><span class="num">03 · TRAITS</span><h3>Start from the trait</h3><p>Milk in the heat, vaccine targets, drought-tolerant crops — find the animal, microbe or plant known for what you need.</p><span class="go">Open Trait Explorer →</span></button>
 <button class="dircard" onclick="navTo('compare')"><span class="num">04 · COMPARE</span><h3>Side by side, place by place</h3><p>Compare any two records before a breeding or research decision, or browse the archive region by region.</p><span class="go">Open Compare &amp; Regions →</span></button>
 </div>
 </div></section>
@@ -776,7 +793,8 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 </div></section>
 
 <section id="national" data-page="statistics"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Statistics · Pakistan in Numbers</div><h2>Pakistan's animals, counted.</h2></div>
+<div class="tribar" data-tribar="statistics" aria-label="Statistics group"></div>
+<div class="sec-head"><div><div class="kicker">Statistics · Animals · Pakistan in Numbers</div><h2>Pakistan's animals, counted.</h2></div>
 <p>The PBS 7th Agricultural Census 2024 is the new official baseline. Economic Survey figures are projections from earlier censuses — we show both, clearly labelled, never merged.</p></div>
 <div class="twocol">
 <div class="panel"><h3 class="t">Livestock population</h3><p class="sub">Million head. Census counts beside the Survey's projected series.</p>
@@ -799,13 +817,15 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 </div></div></section>
 
 <section id="research" data-page="genomics" style="padding-top:36px"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Documented Genomics</div><h2>The studies behind the archive.</h2></div>
+<div class="tribar" data-tribar="genomics" aria-label="Genomics group"></div>
+<div class="sec-head"><div><div class="kicker">Genomics · Animals · Documented Studies</div><h2>The studies behind the archive.</h2></div>
 <p>Real milestones from Pakistani and international teams — the foundation AGRoP will organise, extend and open to everyone.</p></div>
 <div class="miles" id="miles"></div>
 </div></section>
 
 <section id="traits" data-page="traits"><div class="wrap">
-<div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer</div><h2>Start from the trait, find the breed.</h2></div>
+<div class="tribar dark" data-tribar="traits" aria-label="Traits group"></div>
+<div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer · Animals</div><h2>Start from the trait, find the breed.</h2></div>
 <p>Which animals give milk in the heat, carry loads in the desert, or need protecting first? Pick a trait, then choose an animal to see its breeds.</p></div>
 <div class="traitbtns" id="traitBtns"></div>
 <div class="traitcircles" id="traitCircles" aria-label="Animals known for this trait"></div>
@@ -1229,9 +1249,9 @@ function goHome(id){
  if(id==="tools"||id==="assistant"||id==="sources")return navTo("home");
  if(!id||id==="top")return navTo("home");
  if(id==="groups")return navTo("home","groups");
- if(id==="national")return navTo("statistics");
- if(id==="coverage")return navTo("statistics","coverage");
- if(id==="research")return navTo("genomics");
+ if(id==="national")return navTo("statistics/animals");
+ if(id==="coverage")return navTo("statistics/animals","coverage");
+ if(id==="research")return navTo("genomics/animals");
  return navTo(id)}
 function openGroup(g){navTo("group/"+encodeURIComponent(g))}
 function openMicroCat(c){navTo("microcat/"+encodeURIComponent(c))}
@@ -1252,10 +1272,11 @@ function showStatic(page){
  $("detailView").classList.add("hidden"); $("homeView").classList.remove("hidden");
  Array.prototype.forEach.call($("homeView").children,function(el){
   el.classList.toggle("hidden",el.getAttribute("data-page")!==page)});
+ var tri=(page==="statistics"||page==="genomics"||page==="traits");
  $("pageBar").innerHTML=page==="home"?""
-  :pageTop("home",crumbHome()+' › <b>'+esc(PAGES[page].label)+'</b>');
+  :pageTop("home",crumbHome()+' › '+(tri?'<button onclick="navTo(\''+page+'\')">'+esc(page==="traits"?"Traits":PAGES[page].label)+'</button> › <b>Animals</b>':'<b>'+esc(PAGES[page].label)+'</b>'));
  document.title=page==="home"?"AGRoP — Animal Genomic Resources of Pakistan"
-  :PAGES[page].label+" · AGRoP";
+  :PAGES[page].label+(tri?" · Animals":"")+" · AGRoP";
  setNav(PAGES[page].nav);
  if(page==="home")runCounters();
  if(page==="traits")renderTraits()}
@@ -1281,6 +1302,10 @@ function renderRoute(){
  else if(p[0]==="plant"&&PLANTS.filter(function(x){return x.id===p[1]})[0]){renderPlantRecord(p[1]);document.title=PLANTS.filter(function(x){return x.id===p[1]})[0].name+" · Plants · AGRoP";setNav("plants")}
  else if(p[0]==="findby"){renderFindByRoute(p[1],p[2],p[3]);setNav("findby")}
  else if(p[0]==="gene"&&p[1]){renderGenePage(p[1],p[2],p[3]);document.title=p[1]+" · Genes · AGRoP";setNav("findby")}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&!p[1]){renderTriHome(p[0]);setNav(p[0])}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&p[1]==="animals"){showStatic(p[0])}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&(p[1]==="microorganisms"||p[1]==="plants")&&!p[2]){renderTriGroup(p[0],p[1]);setNav(p[0])}
+ else if(p[0]==="traits"&&(p[1]==="microorganisms"||p[1]==="plants")&&p[2]&&p[3]){renderTriTraitRecords(p[1],p[2],p[3]);setNav("traits")}
  else if(p[0]==="trait"&&TRAITS.indexOf(p[1])>-1&&(sp=SPECIES.filter(function(x){return x.id===p[2]})[0])){
   renderTraitGroup(p[1],p[2]);document.title=traitGroupName(sp)+" \u00b7 "+p[1]+" \u00b7 Traits \u00b7 AGRoP";setNav("traits")}
  else if(PAGES[r])showStatic(r);
@@ -1427,7 +1452,7 @@ var MILES=[
 ["2025","Snow leopards, counted by DNA","Pakistan's first national survey: 155 animals by camera trap, 167 by genetics, from more than 1,000 scats collected over six years.","https://tribune.com.pk/story/2573836/renewed-resolve-to-protect-155-endangered-mountain-cats-pakistan-houses?amp=1","National survey"],
 ["2012–24","Aseel and village chickens","UVAS microsatellite work on four Aseel varieties, and mtDNA of 185 indigenous cockfighting chickens showing haplogroup D at 81.6%. No village-chicken genome yet.","https://doaj.org/article/ea5bf80e7b274900b3625aa32a889546","Pakistan Veterinary Journal"],
 ["2024","A new national baseline","The PBS 7th Agricultural Census counted 251.3 million livestock and published breed-wise cattle populations — the denominator every future genome record should be measured against.","https://www.pbs.gov.pk/wp-content/uploads/2020/07/TABLE-NO-7.10.pdf","PBS Table 7.10"]];
-var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See Statistics"]];
+var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["navTo('statistics/animals')","See Statistics"]];
 $("miles").innerHTML=MILES.map(function(m,i){return '<article class="mile"><span class="yr">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="acts"><button class="open" onclick="'+MILE_ACT[i][0]+'">'+MILE_ACT[i][1]+' →</button><a href="'+m[3]+'" target="_blank" rel="noopener">'+m[4]+' ↗</a></div></article>'}).join("");
 
 /* traits — minimal: trait pills, then one clean row of circular animal
@@ -1454,7 +1479,7 @@ function renderTraits(){
   +'<b>'+esc(name)+'</b></button>'}).join("");
 }
 renderTraits();
-function traitJump(t){curTrait=t;renderTraits();goHome("traits")}
+function traitJump(t){curTrait=t;renderTraits();navTo("traits/animals")}
 function openTraitGroup(id){navTo("trait/"+encodeURIComponent(curTrait)+"/"+encodeURIComponent(id))}
 function renderTraitGroup(trait,id){
  var sp=SPECIES.filter(function(x){return x.id===id})[0]; if(!sp)return;
@@ -2335,6 +2360,410 @@ function renderFindByHome(){
  +'<span class="soon">Coming soon</span></div>'
  +'</div></section>');
 }
+
+/* ================= Statistics / Genomics / Traits — three groups =================
+   Each of the three pages now opens with the same three groups as Find By:
+   Animals, Microorganisms and Plants. The Animals views are the original
+   pages (PBS census, documented milestones, minimal trait circles); the
+   Microorganisms and Plants views are built here from the same portal
+   records and NCBI index, so every count is computed, never typed in.
+   Pakistan context figures are labelled with source and year. */
+var TRI_ORDER=["animals","microorganisms","plants"];
+var TRI_PAGES={
+ statistics:{label:"Statistics",eyebrow:"Statistics · Pakistan in Numbers",
+  h1:'Pakistan, counted <em>three ways.</em>',
+  intro:"The same three groups as the rest of AGRoP. Animals carry the official census and production figures; microorganisms and plants are counted from the records and NCBI research in this portal, beside labelled national context. Choose a group to begin.",
+  cards:{animals:"PBS 7th Agricultural Census 2024 beside Economic Survey projections, milk and meat production, and research coverage animal by animal.",
+   microorganisms:"35 records in four groups and 64 NCBI papers — what is studied, where the research comes from, and which diseases carry the heaviest cost.",
+   plants:"59 records in six groups and 114 NCBI papers, beside Economic Survey crop production and the national forest figure."}},
+ genomics:{label:"Genomics",eyebrow:"Genomics · Documented Studies",
+  h1:'The studies behind <em>the whole archive.</em>',
+  intro:"Real milestones from Pakistani and international teams — cattle and dolphin genomes, bacterial and virus genome studies, wheat GWAS and salt-tolerance genes — each with its citation. Choose a group to begin.",
+  cards:{animals:"Eleven cattle breeds resequenced, the Nili-Ravi and Beetal GWAS, camel SNPs and the Indus dolphin draft genome.",
+   microorganisms:"Pasteurella and anthrax genome studies, lumpy skin and H9N2 virus genetics, and the first poultry-gut metagenomes from Faisalabad.",
+   plants:"Wheat drought GWAS, cotton genome-wide gene families, lucerne NHX salt genes, mango diversity and kallar-grass salinity genes."}},
+ traits:{label:"Traits",eyebrow:"Trait Explorer",
+  h1:'Start from the trait, <em>find the record.</em>',
+  intro:"Which animals give milk in the heat, which microbes can be vaccinated against, which plants tolerate drought and salt? Pick a group, then a trait, then a circle. Choose a group to begin.",
+  cards:{animals:"Milk, meat, eggs, wool, draught power, heat, mountains and conservation — the breeds known for each.",
+   microorganisms:"Disease and virulence, zoonotic risk, vaccine targets, drug resistance, transmission and genome sequencing.",
+   plants:"Yield, drought and heat, salt tolerance, disease resistance, quality and nutrition, fibre and timber."}}};
+function triMeta(group){
+ var G=FB_GROUPS[group],authors={};
+ G.records.forEach(function(r){r.authors.forEach(function(a){authors[a]=1})});
+ var portal=group==="animals"?ALL.length:group==="plants"?PLANTS.length:MICRO.length;
+ var cats=group==="animals"?["Livestock","Farming","Wildlife","Birds","Companion"]
+  :group==="plants"?PLANT_CATS.map(function(c){return c.name})
+  :MICRO_CATS.map(function(c){return c.name});
+ return {label:G.label,img:G.img,alt:G.alt,portal:portal,ncbi:G.records.length,
+  authors:Object.keys(authors).length,cats:cats}}
+function triBar(page,active){
+ return TRI_ORDER.map(function(g){
+  return '<button class="tribtn'+(g===active?" active":"")+'" onclick="navTo(\''+page+"/"+g+'\')"'
+   +(g===active?' aria-current="page"':"")+'>'+FB_GROUPS[g].label+"</button>"}).join("")}
+Array.prototype.forEach.call(document.querySelectorAll("[data-tribar]"),function(el){
+ el.innerHTML=triBar(el.getAttribute("data-tribar"),"animals")});
+function triCrumb(page,group,extra){
+ var c=crumbHome()+' › <button onclick="navTo(\''+page+'\')">'+TRI_PAGES[page].label+"</button>";
+ if(group)c+=" › "+(extra?'<button onclick="navTo(\''+page+"/"+group+'\')">'+FB_GROUPS[group].label+"</button> › <b>"+esc(extra)+"</b>"
+  :"<b>"+FB_GROUPS[group].label+"</b>");
+ return c}
+function renderTriHome(page){
+ var P=TRI_PAGES[page],total=0,ncbi=0,authors={};
+ TRI_ORDER.forEach(function(g){var m=triMeta(g);total+=m.portal;ncbi+=m.ncbi;
+  FB_GROUPS[g].records.forEach(function(r){r.authors.forEach(function(a){authors[a]=1})})});
+ document.title=P.label+" · AGRoP";
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("home",crumbHome()+" › <b>"+P.label+"</b>")
+ +'<div class="fbhero"><div class="eyebrow">'+P.eyebrow+"</div>"
+ +"<h1>"+P.h1+"</h1><p>"+P.intro+"</p>"
+ +'<div class="fbstats"><div><b>'+total+"</b><span>Portal records</span></div>"
+ +TRI_ORDER.map(function(g){return "<div><b>"+triMeta(g).portal+"</b><span>"+FB_GROUPS[g].label+"</span></div>"}).join("")
+ +"<div><b>"+ncbi+"</b><span>NCBI records indexed</span></div>"
+ +"<div><b>"+Object.keys(authors).length+"</b><span>Authors</span></div>"
+ +"</div></div>"
+ +'<div class="fbgroupgrid">'+TRI_ORDER.map(function(g){
+   var m=triMeta(g);
+   return '<button class="fbgroupcard" onclick="navTo(\''+page+"/"+g+'\')" aria-label="Open '+P.label+" · "+m.label+'">'
+   +'<img src="'+m.img+'" alt="'+escA(m.alt)+'"'+posStyle(m.img)+' loading="lazy" decoding="async">'
+   +'<span class="bd"><h3>'+m.label+"</h3><p>"+P.cards[g]+"</p>"
+   +'<span class="cats">'+m.cats.map(function(c){return "<span>"+esc(c)+"</span>"}).join("")+"</span>"
+   +'<span class="go">'+m.portal+" records · "+m.ncbi+" NCBI records · Open "+m.label+" →</span></span></button>"}).join("")+"</div>"
+ +"</div></section>")}
+function triHero(page,group,h1,intro,stats){
+ return '<div class="fbhero"><div class="eyebrow">'+TRI_PAGES[page].label+" · "+FB_GROUPS[group].label+"</div>"
+ +"<h1>"+h1+"</h1><p>"+intro+"</p>"
+ +'<div class="fbstats">'+stats.map(function(s){
+   return "<div><b>"+s[0]+"</b><span>"+s[1]+"</span></div>"}).join("")+"</div></div>"
+ +'<div class="tribar" aria-label="'+TRI_PAGES[page].label+' group">'+triBar(page,group)+"</div>"}
+function triList(group){return group==="plants"?PLANTS:MICRO}
+function triCats(group){return group==="plants"?PLANT_CATS:MICRO_CATS}
+function triOpenCat(group,cat){
+ return group==="plants"?"openPlantCat("+q(cat)+")":"openMicroCat("+q(cat)+")"}
+function triOpenRec(group,id){
+ return group==="plants"?"openPlant("+q(id)+")":"openMicro("+q(id)+")"}
+function triGeneCounts(group){
+ var m={};triList(group).forEach(function(r){(r.genes||[]).forEach(function(g){m[g]=(m[g]||0)+1})});
+ return Object.keys(m).map(function(k){return[k,m[k]]})
+  .sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])})}
+function renderTriGroup(page,group){
+ document.title=TRI_PAGES[page].label+" · "+FB_GROUPS[group].label+" · AGRoP";
+ if(page==="statistics")renderTriStats(group);
+ else if(page==="genomics")renderTriGenomics(group);
+ else renderTriTraits(group)}
+
+/* ---------- Statistics: Microorganisms & Plants ---------- */
+function triStatsContext(group){
+ if(group==="microorganisms")return '<div class="panel"><h3 class="t">Why these microbes matter, in numbers</h3>'
+  +'<p class="sub">National context, labelled by source and year — the burden these 35 records sit inside.</p>'
+  +'<table class="data"><tr><th>Figure</th><th>Value</th><th>Source</th></tr>'
+  +"<tr><td>Livestock in Pakistan</td><td><b>251.3 million</b></td><td>PBS 7th Agricultural Census 2024</td></tr>"
+  +"<tr><td>Livestock share of agriculture value</td><td><b>62.4%</b> · 14.6% of GDP</td><td>Pakistan Economic Survey 2025–26</td></tr>"
+  +"<tr><td>Foot-and-mouth disease</td><td>Most prevalent and economically most important infectious disease of cattle and buffalo in Pakistan</td><td>FAO-Pakistan, 2023</td></tr>"
+  +"<tr><td>Estimated annual FMD losses</td><td><b>USD 349.3 million</b> (estimate, based on Livestock Census 2006 data)</td><td>Lyons et al. 2021, cited by FAO-Pakistan 2023</td></tr></table>"
+  +'<p class="srcnote">Sources: PBS Census 2024 and <a href="https://www.finance.gov.pk/survey/chapter_26/2_Agriculture.pdf" target="_blank" rel="noopener">Pakistan Economic Survey 2025–26, Chapter 2</a>; <a href="https://assets-global.website-files.com/6316cc77196af58381036977/65aac0636a1e04d3c6dde8dd_Transboundary%20Animal%20Diseases%20of%20Ruminants%20in%20Pakistan.pdf" target="_blank" rel="noopener">FAO-Pakistan, Transboundary Animal Diseases of Ruminants in Pakistan (November 2023)</a>. The FMD loss figure is a published estimate on an older census base, shown as an estimate — not a current count.</p></div>';
+ return '<div class="panel"><h3 class="t">Pakistan\'s plants, in national numbers</h3>'
+  +'<p class="sub">Pakistan Economic Survey 2025–26 (provisional crop figures, PBS) — the production these 59 records sit inside.</p>'
+  +'<table class="data"><tr><th>Figure</th><th>2025–26</th><th>Note</th></tr>'
+  +"<tr><td>Agriculture share of GDP</td><td><b>23.4%</b></td><td>33.1% of employment</td></tr>"
+  +"<tr><td>Wheat production</td><td><b>29.61 million tonnes</b></td><td>+4.3% on 2024–25</td></tr>"
+  +"<tr><td>Sugarcane production</td><td><b>89.45 million tonnes</b></td><td>+6.2%</td></tr>"
+  +"<tr><td>Rice production</td><td><b>9.99 million tonnes</b></td><td>+2.8%, yield +6.6%</td></tr>"
+  +"<tr><td>Maize production</td><td><b>8.79 million tonnes</b></td><td>−2.7%</td></tr>"
+  +"<tr><td>Cotton production</td><td><b>7.05 million bales</b></td><td>−0.5%</td></tr>"
+  +"<tr><td>Forest area</td><td><b>4.11 million hectares</b></td><td>About 4.7% of land area; forestry grew 2.02%</td></tr></table>"
+  +'<p class="srcnote">Source: <a href="https://www.finance.gov.pk/survey/chapter_26/2_Agriculture.pdf" target="_blank" rel="noopener">Pakistan Economic Survey 2025–26, Chapter 2 (Agriculture)</a>, Finance Division. Crop figures are provisional and may be revised by PBS.</p></div>'}
+function renderTriStats(group){
+ var list=triList(group),cats=triCats(group),G=FB_GROUPS[group],m=triMeta(group);
+ var withNcbi=list.filter(function(r){return r.ncbi&&r.ncbi.length}).length;
+ var gaps=list.filter(function(r){return !r.ncbi||!r.ncbi.length});
+ var years=G.records.map(function(r){return r.year});
+ var prov=fbCounts("provinces",G.records),city=fbCounts("cities",G.records);
+ var genes=triGeneCounts(group);
+ var maxCat=Math.max.apply(null,cats.map(function(c){
+  return list.filter(function(r){return r.cat===c.name}).length}));
+ var catRows=cats.map(function(c){
+  var n=list.filter(function(r){return r.cat===c.name}).length;
+  var papers=G.records.filter(function(r){return r.breeds.indexOf(c.name)>-1}).length;
+  return '<button class="covrow" onclick="'+triOpenCat(group,c.name)+'" aria-label="Open '+escA(c.name)+'">'
+  +"<b>"+esc(c.name)+'</b><span class="covtrack"><i style="width:'+Math.round(n/maxCat*100)+'%;background:#147a68"></i></span>'
+  +'<span class="c">'+n+" records<br>"+papers+" papers</span></button>"}).join("");
+ var isMicro=group==="microorganisms";
+ var h1=isMicro?'The unseen half, <em>counted.</em>':"Pakistan's green archive, <em>counted.</em>";
+ var intro=isMicro
+  ?"Bacteria, viruses, parasites and metagenomes — counted from the records in this portal and the Pakistani research already on NCBI, so a student can see exactly where the science is strong and where it is missing."
+  :"Forests, floriculture, fodder, forage, medicinal herbs and cash crops — counted from the records in this portal and the Pakistani research already on NCBI, beside the national crop and forest figures.";
+ var coverage=isMicro
+  ?"<p><b>"+withNcbi+" of "+list.length+"</b> microorganism records already carry NCBI research by Pakistani authors. The honest gaps — no NCBI paper in this index yet — are "
+    +gaps.map(function(r){return esc(r.name)}).join(", ")+".</p>"
+    +"<p>Of the "+list.length+" records, <b>"+triTraitCount(group,"Zoonotic Risk")+"</b> are tagged zoonotic in Traits, <b>"
+    +triTraitCount(group,"Vaccine Targets")+"</b> vaccine-preventable or vaccine-target diseases, and <b>"
+    +triTraitCount(group,"Antimicrobial Resistance")+"</b> carry a drug-resistance story.</p>"
+  :"<p>All <b>"+list.length+" of "+list.length+"</b> plant records already carry NCBI research — "+m.ncbi
+    +" unique papers ("+list.reduce(function(s,r){return s+r.ncbi.length},0)
+    +" plant–paper links; a few papers serve two plants).</p>"
+    +"<p>Of the "+list.length+" records, <b>"+triTraitCount(group,"Drought & Heat Tolerance")
+    +"</b> are tagged for drought and heat tolerance in Traits and <b>"+triTraitCount(group,"Salt Tolerance")
+    +"</b> for salt tolerance — the two stresses Pakistani farming feels first.</p>";
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("statistics",triCrumb("statistics",group))
+ +triHero("statistics",group,h1,intro,[
+   [m.portal,"Portal records"],[cats.length,"Categories"],[m.ncbi,"NCBI papers"],
+   [m.authors,"Authors"],[Math.min.apply(null,years)+"–"+Math.max.apply(null,years),"Research years"]])
+ +'<div class="twocol">'
+ +'<div class="panel"><h3 class="t">Records by category</h3><p class="sub">Portal records and the NCBI papers indexed under each. Tap a row to open that category.</p>'
+ +catRows+"</div>"
+ +'<aside class="insight"><div class="kicker" style="color:var(--gold2)">Research Coverage</div>'
+ +'<div class="big">'+withNcbi+"/"+list.length+"</div><h3>Records with NCBI research</h3>"
+ +coverage
+ +'<button onclick="navTo(\'findby/'+group+'\')">Find By · '+m.label+" →</button></aside>"
+ +"</div>"
+ +'<div class="twocol" style="margin-top:24px">'
+ +'<div class="panel"><h3 class="t">Where the research comes from</h3><p class="sub">Province and city from the author affiliation or sample origin stated on each NCBI record.</p>'
+ +'<table class="data"><tr><th>Province / territory</th><th>Papers</th></tr>'
+ +prov.slice(0,7).map(function(x){return "<tr><td>"+esc(x[0])+"</td><td><b>"+x[1]+"</b></td></tr>"}).join("")+"</table>"
+ +'<div class="cats" style="margin-top:18px">'+city.slice(0,8).map(function(x){
+   return "<span>"+esc(x[0])+" · "+x[1]+"</span>"}).join("")+"</div></div>"
+ +'<div class="panel"><h3 class="t">Genes &amp; markers most studied</h3><p class="sub">Counted from the gene and marker lists on the portal records themselves.</p>'
+ +'<table class="data"><tr><th>Gene / marker</th><th>Records naming it</th></tr>'
+ +genes.slice(0,8).map(function(x){return "<tr><td>"+esc(x[0])+"</td><td><b>"+x[1]+"</b></td></tr>"}).join("")+"</table>"
+ +'<p class="srcnote">Search the papers behind these genes under <button class="clearbtn" style="padding:0" onclick="navTo(\'findby/'+group+'/gene\')">Find By · By Gene</button>.</p></div>'
+ +"</div>"
+ +'<div style="margin-top:24px">'+triStatsContext(group)+"</div>"
+ +'<p class="srcnote" style="margin:26px 0 0">'+G.srcnote+"</p>"
+ +"</div></section>")}
+
+/* ---------- Genomics: Microorganisms & Plants ---------- */
+var TRI_MILES={
+ microorganisms:[
+  ["ndv","PMID 24293827","Newcastle disease, characterised","Genetic characterisation of Newcastle disease virus in Pakistan and what it means for molecular diagnosis — the earliest virus-genetics paper in this index."],
+  ["mycoplasma","PMID 32601044","First CCPP strain isolated","The first isolation and molecular characterisation of a Pakistani Mycoplasma capricolum subsp. capripneumoniae strain, the cause of contagious caprine pleuropneumonia."],
+  ["pasteurella-multocida","PMID 37710174","Haemorrhagic septicaemia genomes","Genomic and comparative genomic analysis of HS-associated Pasteurella multocida serotype B:2 strains from Pakistan — the buffalo and cattle killer, sequenced."],
+  ["lsdv","PMID 38007412","Lumpy skin disease, typed","Molecular characterisation of lumpy skin disease virus from the recent Pakistani outbreaks, the basis for judging vaccine match."],
+  ["avian-influenza","PMID 38687107","H9N2 markers mapped","Genetic markers associated with antigenicity and host range in H9N2 avian influenza viruses infecting Pakistani poultry."],
+  ["haemonchus","PMID 38655530","Worm phylogeny, resistance gene","Epidemiology and phylogeny of Haemonchus contortus through its ITS2 gene — the same worm whose beta-tubulin gene tracks benzimidazole resistance."],
+  ["bacillus-anthracis","PMID 40549420","Anthrax from the environment","Genomic reconstruction of Bacillus anthracis from complex environmental samples in Pakistan, enabling lineage assignment without isolating the bacterium first."],
+  ["poultry-gut-microbiome","PMID 40187012","Poultry gut metagenomes","The faecal microbiota landscape of commercial poultry farms in Faisalabad, read by 16S rRNA metagenomics."],
+  ["e-coli","PMID 41837626","E. coli ST405 compared","Comparative genomic analyses of Escherichia coli ST405 strains from Pakistan — a lineage watched worldwide for antimicrobial resistance."]],
+ plants:[
+  ["mangroves","PMID 23809632","Mangrove salt genes, sequenced","Sequence analysis of enoyl-CoA hydratase from Avicennia marina, the stress-tolerant Indus Delta mangrove."],
+  ["petunia","PMID 38475587","Flowering-time genes","Comprehensive analyses of four PhNF-YC genes from Petunia hybrida and their impact on flowering time."],
+  ["kallar-grass","PMID 40893112","Kallar grass salt gene at work","Overexpression of the Leptochloa fusca LfVP1 gene improves salinity and drought tolerance — a Pakistani salt-grass gene, proven in tobacco."],
+  ["sugarcane","PMID 39874980","Sugarcane microRNAs found","Computational identification and experimental validation of novel Saccharum officinarum microRNAs and their targets by RT-PCR."],
+  ["sorghum-jowar-fodder","PMID 38155285","Sorghum miRNAs validated","Identification and validation of functional miRNAs and their main targets in Sorghum bicolor."],
+  ["lucerne-alfalfa","PMID 41969202","Lucerne NHX salt genes","Salt-, drought- and combined-stress-responsive NHX gene family identified and characterised in Medicago sativa."],
+  ["wheat","PMID 43050865","Wheat drought GWAS","UAV phenomics and GWAS uncover the genetic architecture of early drought tolerance in wheat."],
+  ["cotton","PMID 43145324","Cotton gene family, genome-wide","Genome-wide characterisation and expression divergence of the germin-like protein family in upland cotton under abiotic stress."],
+  ["mango","PMID 42104244","Mango diversity mapped","Genetic diversity and population structure of mango germplasm using microsatellite markers — the export fruit, fingerprinted."]]};
+function renderTriGenomics(group){
+ var list=triList(group),m=triMeta(group),genes=triGeneCounts(group);
+ var isMicro=group==="microorganisms";
+ var miles=TRI_MILES[group].map(function(x){
+  var rec=list.filter(function(r){return r.id===x[0]})[0];
+  var paper=rec?(rec.ncbi||[]).filter(function(p){return p.id===x[1]})[0]:null;
+  if(!rec||!paper)return "";
+  return '<article class="mile"><span class="yr">'+paper.year+" · "+esc(rec.cat)+"</span><h3>"+esc(x[2])+"</h3><p>"+esc(x[3])+"</p>"
+  +'<div class="acts"><button class="open" onclick="'+triOpenRec(group,rec.id)+'">Open '+esc(rec.name)+' →</button>'
+  +'<a href="'+paper.url+'" target="_blank" rel="noopener">'+esc(paper.id)+" ↗</a></div></article>"}).join("");
+ var seqRows=genes.slice(0,6).map(function(x){
+  return "<tr><td>"+esc(x[0])+"</td><td><b>"+x[1]+"</b> of "+list.length+" records</td></tr>"}).join("");
+ var gaps=isMicro
+  ?"<p>Three records have no NCBI paper in this index yet — goat pox &amp; sheep pox viruses, the rumen microbiome and water &amp; wastewater metagenomes. They are marked as gaps, not filled in.</p>"
+   +"<p>Whole-genome sequencing is named on <b>"+(genes.filter(function(x){return x[0]==="Whole-genome sequencing"})[0]||[0,0])[1]
+   +"</b> records and shotgun metagenomics on <b>"+(genes.filter(function(x){return x[0]==="Shotgun metagenomics"})[0]||[0,0])[1]
+   +"</b>; most parasite and bacterial records still rest on marker genes such as 16S and 18S rRNA. That is the next sequencing frontier AGRoP should organise.</p>"
+  :"<p>No whole-genome assembly of a Pakistani plant variety sits in this index yet. The documented work is gene families, GWAS, miRNAs and marker diversity — ITS is named on <b>"
+   +(genes.filter(function(x){return x[0]==="ITS"})[0]||[0,0])[1]+"</b> records and SSR on <b>"
+   +(genes.filter(function(x){return x[0]==="SSR"})[0]||[0,0])[1]+"</b>.</p>"
+   +"<p>Forest and floriculture records lean on chemistry and ecology papers; their conservation genetics is the thinnest part of the archive and the clearest gap to fill.</p>";
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("genomics",triCrumb("genomics",group))
+ +triHero("genomics",group,
+   isMicro?'Microbe genomes, <em>documented.</em>':'Plant genomes, <em>documented.</em>',
+   isMicro?"Real milestones from Pakistani teams — bacterial and virus genome studies, parasite phylogenies and the first metagenomes — each opening its record and its NCBI paper."
+    :"Real milestones from Pakistani teams — wheat GWAS, cotton gene families, salt-tolerance genes and marker diversity — each opening its record and its NCBI paper.",
+   [[m.portal,"Portal records"],[m.ncbi,"NCBI papers"],[m.authors,"Authors"],[genes.length,"Genes & markers named"]])
+ +'<div class="miles">'+miles+"</div>"
+ +'<div class="twocol" style="margin-top:24px">'
+ +'<div class="panel"><h3 class="t">What is being sequenced</h3><p class="sub">Genes and marker systems named across the portal records.</p>'
+ +'<table class="data"><tr><th>Gene / system</th><th>Coverage</th></tr>'+seqRows+"</table>"
+ +'<p class="srcnote">Every paper behind these genes is searchable under <button class="clearbtn" style="padding:0" onclick="navTo(\'findby/'+group+'/gene\')">Find By · By Gene</button>.</p></div>'
+ +'<aside class="insight"><div class="kicker" style="color:var(--gold2)">Honest Gaps</div><h3>What is not sequenced yet</h3>'
+ +gaps
+ +'<button onclick="navTo(\'findby/'+group+'\')">Find By · '+m.label+" →</button></aside>"
+ +"</div>"
+ +'<p class="srcnote" style="margin:26px 0 0">'+FB_GROUPS[group].srcnote+"</p>"
+ +"</div></section>")}
+
+/* ---------- Traits: Microorganisms & Plants ----------
+   Minimal, like Animals: trait pills, then one row of circular category
+   icons with the name below. No counts, no Show/Hide; records open on
+   their own page when a circle is clicked. Assignments follow the
+   disease, host, use and gene information already on each record. */
+var MICRO_TRAITS=["Disease & Virulence","Zoonotic Risk","Vaccine Targets","Antimicrobial Resistance","Transmission & Environment","Genome Sequencing"];
+var MICRO_TRAIT_MAP={
+ "brucella-abortus":["Disease & Virulence","Zoonotic Risk","Vaccine Targets"],
+ "brucella-melitensis":["Disease & Virulence","Zoonotic Risk","Vaccine Targets"],
+ "mycobacterium-bovis":["Disease & Virulence","Zoonotic Risk"],
+ "mycoplasma":["Disease & Virulence","Antimicrobial Resistance"],
+ "pasteurella-multocida":["Disease & Virulence","Vaccine Targets","Genome Sequencing"],
+ "clostridium-perfringens":["Disease & Virulence","Vaccine Targets"],
+ "e-coli":["Disease & Virulence","Zoonotic Risk","Antimicrobial Resistance","Genome Sequencing"],
+ "salmonella":["Disease & Virulence","Zoonotic Risk","Antimicrobial Resistance"],
+ "staphylococcus-aureus":["Disease & Virulence","Antimicrobial Resistance","Genome Sequencing"],
+ "bacillus-anthracis":["Disease & Virulence","Zoonotic Risk","Vaccine Targets","Transmission & Environment","Genome Sequencing"],
+ "fmdv":["Disease & Virulence","Vaccine Targets","Genome Sequencing"],
+ "pprv":["Disease & Virulence","Vaccine Targets"],
+ "ndv":["Disease & Virulence","Vaccine Targets","Genome Sequencing"],
+ "avian-influenza":["Disease & Virulence","Zoonotic Risk","Genome Sequencing"],
+ "lsdv":["Disease & Virulence","Vaccine Targets","Transmission & Environment","Genome Sequencing"],
+ "capripox":["Disease & Virulence","Vaccine Targets"],
+ "bluetongue":["Disease & Virulence","Vaccine Targets","Transmission & Environment"],
+ "rabies":["Disease & Virulence","Zoonotic Risk","Vaccine Targets","Transmission & Environment"],
+ "ibdv":["Disease & Virulence","Vaccine Targets"],
+ "ibv":["Disease & Virulence","Vaccine Targets","Genome Sequencing"],
+ "theileria":["Disease & Virulence","Vaccine Targets","Transmission & Environment"],
+ "babesia":["Disease & Virulence","Transmission & Environment"],
+ "anaplasma":["Disease & Virulence","Transmission & Environment"],
+ "trypanosoma-evansi":["Disease & Virulence","Transmission & Environment"],
+ "eimeria":["Disease & Virulence","Vaccine Targets","Antimicrobial Resistance"],
+ "fasciola":["Disease & Virulence","Zoonotic Risk","Transmission & Environment"],
+ "haemonchus":["Disease & Virulence","Antimicrobial Resistance"],
+ "toxoplasma":["Disease & Virulence","Zoonotic Risk","Transmission & Environment"],
+ "echinococcus":["Disease & Virulence","Zoonotic Risk","Transmission & Environment"],
+ "rumen-microbiome":["Transmission & Environment","Genome Sequencing"],
+ "poultry-gut-microbiome":["Transmission & Environment","Genome Sequencing"],
+ "tick-microbiome":["Transmission & Environment","Genome Sequencing"],
+ "milk-microbiome":["Transmission & Environment","Genome Sequencing"],
+ "soil-metagenome":["Transmission & Environment","Genome Sequencing"],
+ "water-metagenome":["Antimicrobial Resistance","Transmission & Environment","Genome Sequencing"]};
+var PLANT_TRAITS=["Yield & Production","Drought & Heat Tolerance","Salt Tolerance","Disease Resistance","Quality & Nutrition","Fibre, Timber & Flowers"];
+var PLANT_TRAIT_MAP={
+ "chir-pine":["Fibre, Timber & Flowers"],
+ "deodar-cedar":["Fibre, Timber & Flowers"],
+ "blue-pine":["Fibre, Timber & Flowers","Drought & Heat Tolerance"],
+ "himalayan-juniper":["Fibre, Timber & Flowers","Drought & Heat Tolerance"],
+ "mangroves":["Salt Tolerance"],
+ "shisham":["Fibre, Timber & Flowers","Disease Resistance"],
+ "kikar-babul":["Fibre, Timber & Flowers","Drought & Heat Tolerance","Salt Tolerance"],
+ "eucalyptus":["Yield & Production","Fibre, Timber & Flowers"],
+ "poplar":["Yield & Production","Fibre, Timber & Flowers"],
+ "chilgoza-pine":["Fibre, Timber & Flowers","Drought & Heat Tolerance","Quality & Nutrition"],
+ "rose":["Fibre, Timber & Flowers","Salt Tolerance"],
+ "marigold":["Fibre, Timber & Flowers","Drought & Heat Tolerance"],
+ "jasmine-motia":["Fibre, Timber & Flowers","Quality & Nutrition"],
+ "tuberose":["Fibre, Timber & Flowers"],
+ "gladiolus":["Fibre, Timber & Flowers","Salt Tolerance"],
+ "chrysanthemum":["Fibre, Timber & Flowers"],
+ "bougainvillea":["Fibre, Timber & Flowers","Drought & Heat Tolerance"],
+ "petunia":["Fibre, Timber & Flowers"],
+ "orchids":["Fibre, Timber & Flowers"],
+ "berseem":["Yield & Production","Quality & Nutrition"],
+ "lucerne-alfalfa":["Yield & Production","Quality & Nutrition","Salt Tolerance","Drought & Heat Tolerance"],
+ "sorghum-jowar-fodder":["Yield & Production","Drought & Heat Tolerance","Salt Tolerance"],
+ "maize-fodder":["Yield & Production","Drought & Heat Tolerance"],
+ "millet-bajra-fodder":["Yield & Production","Drought & Heat Tolerance","Salt Tolerance"],
+ "guar":["Yield & Production","Drought & Heat Tolerance","Salt Tolerance"],
+ "oats":["Yield & Production","Salt Tolerance"],
+ "rhodes-grass":["Yield & Production","Salt Tolerance"],
+ "cenchrus-grass":["Drought & Heat Tolerance"],
+ "lasiurus-grass":["Drought & Heat Tolerance"],
+ "panicum-grass":["Drought & Heat Tolerance"],
+ "dichanthium-grass":["Drought & Heat Tolerance"],
+ "saltbush":["Salt Tolerance","Drought & Heat Tolerance"],
+ "mesquite-jand":["Drought & Heat Tolerance","Salt Tolerance"],
+ "acacia-forage-shrubs":["Drought & Heat Tolerance","Salt Tolerance"],
+ "kallar-grass":["Salt Tolerance","Drought & Heat Tolerance"],
+ "ashwagandha":["Quality & Nutrition"],
+ "neem":["Quality & Nutrition","Disease Resistance","Drought & Heat Tolerance"],
+ "moringa-sohanjna":["Quality & Nutrition","Yield & Production"],
+ "aloe-vera":["Quality & Nutrition","Drought & Heat Tolerance"],
+ "mint-podina":["Quality & Nutrition"],
+ "tulsi-basil":["Quality & Nutrition"],
+ "mulethi-liquorice":["Quality & Nutrition","Salt Tolerance"],
+ "berberis-zarishk":["Quality & Nutrition"],
+ "saussurea-kuth":["Quality & Nutrition"],
+ "ephedra":["Quality & Nutrition","Drought & Heat Tolerance"],
+ "wheat":["Yield & Production","Drought & Heat Tolerance","Disease Resistance","Quality & Nutrition"],
+ "rice-basmati":["Yield & Production","Disease Resistance","Quality & Nutrition","Salt Tolerance"],
+ "sugarcane":["Yield & Production","Disease Resistance"],
+ "cotton":["Yield & Production","Fibre, Timber & Flowers","Disease Resistance","Drought & Heat Tolerance"],
+ "maize":["Yield & Production","Drought & Heat Tolerance","Quality & Nutrition"],
+ "potato":["Yield & Production","Disease Resistance","Quality & Nutrition"],
+ "onion":["Yield & Production","Quality & Nutrition"],
+ "tomato":["Yield & Production","Disease Resistance","Quality & Nutrition","Salt Tolerance"],
+ "citrus-kinnow":["Yield & Production","Quality & Nutrition"],
+ "mango":["Yield & Production","Quality & Nutrition"],
+ "dates":["Yield & Production","Drought & Heat Tolerance","Salt Tolerance","Quality & Nutrition"],
+ "tobacco":["Yield & Production","Drought & Heat Tolerance"],
+ "sunflower":["Yield & Production","Quality & Nutrition","Drought & Heat Tolerance"],
+ "canola-mustard":["Yield & Production","Quality & Nutrition","Drought & Heat Tolerance"]};
+var curMicroTrait="Disease & Virulence",curPlantTrait="Yield & Production";
+function triTraitList(group){return group==="plants"?PLANT_TRAITS:MICRO_TRAITS}
+function triTraitMap(group){return group==="plants"?PLANT_TRAIT_MAP:MICRO_TRAIT_MAP}
+function triCurTrait(group){return group==="plants"?curPlantTrait:curMicroTrait}
+function triTraitHits(group,trait){
+ var map=triTraitMap(group);
+ return triList(group).filter(function(r){return (map[r.id]||[]).indexOf(trait)>-1})}
+function triTraitCount(group,trait){return triTraitHits(group,trait).length}
+function setTriTrait(group,trait){
+ if(group==="plants")curPlantTrait=trait;else curMicroTrait=trait;
+ renderTriTraits(group)}
+var TRI_CAT_SHORT={"Medicinal Herbs & Shrubs":"Medicinal Herbs"};
+function renderTriTraits(group){
+ var isMicro=group==="microorganisms",cur=triCurTrait(group),m=triMeta(group);
+ var hits=triTraitHits(group,cur);
+ var circles=triCats(group).filter(function(c){
+   return hits.some(function(r){return r.cat===c.name})}).map(function(c){
+  var name=TRI_CAT_SHORT[c.name]||c.name;
+  return '<button class="tcircle" onclick="navTo(\'traits/'+group+"/"
+   +encodeURIComponent(cur)+"/"+encodeURIComponent(c.name)
+   +'\')" aria-label="'+escA(name)+" — "+escA(cur)+' records">'
+   +'<span class="ring"><img src="'+c.img+'" alt=""'+posStyle(c.img)+' loading="lazy" decoding="async"></span>'
+   +"<b>"+esc(name)+"</b></button>"}).join("");
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("traits",triCrumb("traits",group))
+ +triHero("traits",group,
+   isMicro?'Start from the trait, <em>find the microbe.</em>':'Start from the trait, <em>find the plant.</em>',
+   isMicro?"Which microbes can be vaccinated against, which jump to people, which are beating our drugs? Pick a trait, then choose a group to see its records."
+    :"Which plants yield in the heat, tolerate salt, or resist disease? Pick a trait, then choose a group to see its records.",
+   [[m.portal,"Portal records"],[m.ncbi,"NCBI papers"],[triTraitList(group).length,"Traits"]])
+ +'<div class="tritraitwrap"><h2>'+esc(cur)+"</h2>"
+ +'<p class="sub">'+(isMicro
+   ?"Grouped by type — bacteria, viruses, parasites and metagenomes. Tap a circle to open its records."
+   :"Grouped by plant group — forests to cash crops. Tap a circle to open its records.")+"</p>"
+ +'<div class="traitbtns">'+triTraitList(group).map(function(t){
+   return '<button class="traitbtn'+(t===cur?" active":"")+'" onclick="setTriTrait('+q(group)+","+q(t)+')">'+esc(t)+"</button>"}).join("")+"</div>"
+ +'<div class="traitcircles" aria-label="'+m.label+' known for this trait">'+circles+"</div>"
+ +'<p class="trinote">Trait assignments follow the '+(isMicro?"disease, host and gene":"use, region and gene")
+ +" information already on each portal record, not unproven claims.</p>"
+ +"</div></div></section>")}
+function renderTriTraitRecords(group,trait,cat){
+ var c=triCats(group).filter(function(x){return x.name===cat})[0];
+ if(!c||triTraitList(group).indexOf(trait)===-1){renderTriTraits(group);return}
+ if(group==="plants")curPlantTrait=trait;else curMicroTrait=trait;
+ var hits=triTraitHits(group,trait).filter(function(r){return r.cat===cat});
+ var isMicro=group==="microorganisms";
+ document.title=cat+" · "+trait+" · Traits · AGRoP";
+ showDetail('<div class="wrap">'
+ +pageTop("traits/"+group,triCrumb("traits",group,trait+" · "+cat))
+ +'<div class="tghero"><img src="'+c.img+'" alt="'+escA(c.alt)+'"'+posStyle(c.img)+">"
+ +'<div><div class="kicker">Trait Explorer · '+FB_GROUPS[group].label+" · "+esc(trait)+"</div><h1>"+esc(cat)+"</h1>"
+ +'<p class="tgcountline">'+hits.length+(hits.length===1?" record":" records")+" known for "+esc(trait.toLowerCase())+"</p></div></div>"
+ +'<section style="padding:6px 0 84px">'
+ +hits.map(function(r){
+   return '<button class="breedrow" onclick="'+triOpenRec(group,r.id)+'"><img loading="lazy" decoding="async" src="'+r.img+'" alt=""'+posStyle(r.img)+">"
+   +"<span><h3>"+esc(r.name)+"</h3><small>"+esc(r.sci)+" · "+esc(isMicro?r.disease:r.use)+"</small></span>"
+   +'<span class="hideS"><small>'+esc((r.genes||[]).join(" · "))+"</small></span>"
+   +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'
+   +((r.ncbi&&r.ncbi.length)?r.ncbi.length+(r.ncbi.length===1?" NCBI paper":" NCBI papers"):"No NCBI paper yet")
+   +"</b><br><small>"+esc(isMicro?r.hosts:r.region)+"</small></span>"
+   +'<span class="arrow">→</span></button>'}).join("")
+ +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">'
+ +'<button class="btn ghost" onclick="navTo(\'traits/'+group+'\')">← All '+FB_GROUPS[group].label.toLowerCase()+" traits</button>"
+ +'<button class="btn ghost" onclick="'+triOpenCat(group,cat)+'">All '+esc(cat.toLowerCase())+" records</button></div>"
+ +"</section></div>")}
+
 
 /* ================= hero motion =================
    A slow field of gold and teal points drifting behind the hero, joined
