@@ -863,6 +863,86 @@ footer .motto{max-width:860px}
  footer{background:#fff;color:#333;border-top:1px solid #ccc}
  footer .motto,.footbrand b{color:var(--green)}
 }
+
+/* ================= Submit research (sequence submission) ================= */
+.nlink.subnavbtn{border:1px solid rgba(227,200,110,.7);border-radius:99px;color:var(--gold2);margin-left:10px;padding:8px 17px}
+.nlink.subnavbtn:after{display:none}
+.nlink.subnavbtn:hover{background:var(--gold);color:#26200a}
+.nlink.subnavbtn.active{background:var(--gold);color:#26200a}
+@media(max-width:1020px){.nlink.subnavbtn{margin:8px 0 2px;text-align:center}}
+.subnote{display:inline-flex;align-items:center;gap:9px;margin-top:24px;border:1px solid rgba(227,200,110,.45);border-radius:99px;padding:8px 16px;font-size:12.5px;color:#e6d9ae;font-weight:600;line-height:1.5}
+.subnote i{width:7px;height:7px;border-radius:50%;background:var(--gold2);flex:none}
+.stepper{display:flex;gap:6px;margin:30px 0 0;padding:0;list-style:none;flex-wrap:wrap}
+.stepper li{flex:1;min-width:132px}
+.stepper button{width:100%;display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 15px;text-align:left;box-shadow:var(--shadow);transition:.18s;min-height:56px}
+.stepper button:hover{border-color:var(--gold)}
+.stepper .sdot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--faint);flex:none;background:var(--paper)}
+.stepper b{font-size:13.5px;color:var(--muted);line-height:1.3;display:block}
+.stepper small{font-size:11px;color:var(--faint);display:block;line-height:1.3}
+.stepper li.on button{border-color:var(--green);background:var(--green)}
+.stepper li.on b{color:#fff}.stepper li.on small{color:#a9c2b4}
+.stepper li.on .sdot{background:var(--gold);border-color:var(--gold);color:#26200a;font-weight:700}
+.stepper li.done .sdot{background:#ddefe4;border-color:#b9dcc6;color:#11603e}
+.stepper li.done b{color:var(--green)}
+.subcard{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:34px;margin-top:20px}
+.subcard h2{font-size:clamp(24px,3vw,31px);color:var(--green);margin:10px 0 8px}
+.subcard .sublede{color:var(--muted);font-size:14.5px;line-height:1.7;margin:0 0 26px;max-width:680px}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.field legend{font-size:13px;font-weight:700;color:var(--green);letter-spacing:.01em}
+.field .req{color:#b3542e;font-weight:700}
+.field .hint{font-size:12px;color:var(--faint);line-height:1.55;font-weight:400}
+.subin{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px 14px;background:var(--paper);color:var(--ink);min-height:48px;font-size:15px;transition:border-color .15s}
+textarea.subin{min-height:104px;resize:vertical;line-height:1.65}
+textarea.subin.fasta{font-family:"IBM Plex Mono",monospace;font-size:13px;min-height:190px;line-height:1.7;white-space:pre}
+.subin:focus{outline:2px solid rgba(194,161,58,.55);outline-offset:0;border-color:var(--gold);background:#fff}
+.subin[aria-invalid="true"]{border-color:#c96a4a;background:#fdf6f2}
+.ferr{font-size:12.5px;color:#a03d1c;font-weight:600;line-height:1.5}
+fieldset.field{border:0;margin:0;padding:0}
+.radiocards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rcard{position:relative}
+.rcard input{position:absolute;top:15px;right:15px;width:18px;height:18px;accent-color:var(--green);cursor:pointer;z-index:1}
+.rcard span{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--paper);transition:.18s;height:100%}
+.rcard b{font-family:"Source Serif 4",serif;font-size:18px;font-weight:600;color:var(--green);display:block;line-height:1.25}
+.rcard small{color:var(--faint);font-size:12px;line-height:1.5;display:block;margin-top:4px}
+.rcard input:checked+span{border-color:var(--green);background:#eef5ef;box-shadow:inset 0 0 0 1px var(--green)}
+.rcard input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+.rcard:hover span{border-color:var(--gold)}
+.seqtools{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-top:2px}
+.seqtools .btn{padding:10px 16px;min-height:42px;font-size:13px}
+.seqstats{display:flex;flex-wrap:wrap;gap:10px 26px;background:var(--sand);border:1px solid var(--line2);border-radius:12px;padding:14px 17px;font-size:13px;color:var(--muted)}
+.seqstats b{color:var(--green);font-family:"IBM Plex Mono",monospace;font-size:14px}
+.seqstats .bad{color:#a03d1c;font-weight:700}
+.seqstats .ok{color:#11603e;font-weight:700}
+.subnav{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line2)}
+.subnav .draft{font-size:12.5px;color:var(--faint)}
+.subnav .btns{display:flex;gap:10px;flex-wrap:wrap;margin-left:auto}
+.errbox{background:#fdf1ec;border:1px solid #ecc4b4;border-radius:12px;padding:15px 18px;color:#8a3418;font-size:14px;line-height:1.65;margin-bottom:22px}
+.errbox b{display:block;margin-bottom:4px}
+.revsec{border:1px solid var(--line2);border-radius:14px;padding:20px 22px;margin-bottom:16px;background:var(--paper)}
+.revsec .rhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+.revsec h3{font-size:18px;font-weight:600;color:var(--green)}
+.revsec .facts div{grid-template-columns:190px 1fr;padding:9px 0}
+.decl{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line2);border-radius:12px;padding:15px 17px;margin-bottom:11px;background:#fff;cursor:pointer}
+.decl input{width:19px;height:19px;margin-top:2px;accent-color:var(--green);flex:none}
+.decl span{font-size:14px;line-height:1.65;color:var(--ink)}
+.decl:has(input:checked){border-color:#b9dcc6;background:#f3f9f4}
+.success{text-align:left}
+.success .tick{width:64px;height:64px;border-radius:50%;background:#ddefe4;color:#11603e;display:grid;place-items:center;font-size:30px;margin-bottom:20px}
+.refbox{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:center;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:22px 0}
+.refbox .ref{font-family:"IBM Plex Mono",monospace;font-size:clamp(20px,3vw,27px);font-weight:500;color:var(--green);letter-spacing:.02em}
+.refbox small{display:block;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:3px}
+.dlbtns{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+@media(max-width:760px){
+ .subcard{padding:24px 19px}
+ .subgrid{grid-template-columns:1fr}
+ .radiocards{grid-template-columns:1fr}
+ .stepper li{min-width:calc(50% - 6px)}
+ .revsec .facts div{grid-template-columns:1fr;gap:2px}
+ .subnav .btns{margin-left:0;width:100%}
+ .subnav .btns .btn{flex:1}
+}
 </style>
 <script>
 /* Image loader shim: on the published site photos ship as assets/*.jpg.b64
@@ -942,6 +1022,7 @@ footer .motto{max-width:860px}
 <button class="nlink" data-nav="genomics" onclick="navTo('genomics')">Genomics</button>
 <button class="nlink" data-nav="traits" onclick="navTo('traits')">Traits</button>
 <button class="nlink" data-nav="findby" onclick="navTo('findby')">Find By</button>
+<button class="nlink subnavbtn" data-nav="submit" onclick="navTo('submit')">Submit</button>
 <button class="nlink" data-nav="compare" onclick="navTo('compare')">Compare</button>
 </div>
 </div></nav>
@@ -1009,13 +1090,14 @@ footer .motto{max-width:860px}
 
 
 <section data-page="home" style="padding-top:8px"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Inside AGRoP</div><h2>One archive, opened four ways.</h2></div>
-<p>Counts, studies, traits and comparisons — each on its own page, all reading from the same sourced records.</p></div>
+<div class="sec-head"><div><div class="kicker">Inside AGRoP</div><h2>One archive, opened five ways.</h2></div>
+<p>Counts, studies, traits and comparisons — each on its own page, all reading from the same sourced records. And a door for your own research, too.</p></div>
 <div class="dirgrid">
 <button class="dircard" onclick="navTo('statistics')"><span class="num">01 · STATISTICS</span><h3>Pakistan in numbers</h3><p>Animals, microorganisms and plants — census and production figures beside the research coverage of each group.</p><span class="go">Open Statistics →</span></button>
 <button class="dircard" onclick="navTo('genomics')"><span class="num">02 · GENOMICS</span><h3>The studies behind it</h3><p>Eleven cattle genomes, the Pasteurella and anthrax genome studies, wheat GWAS — milestones for all three groups, with citations.</p><span class="go">Open Genomics →</span></button>
 <button class="dircard" onclick="navTo('traits')"><span class="num">03 · TRAITS</span><h3>Start from the trait</h3><p>Milk in the heat, vaccine targets, drought-tolerant crops — find the animal, microbe or plant known for what you need.</p><span class="go">Open Trait Explorer →</span></button>
 <button class="dircard" onclick="navTo('compare')"><span class="num">04 · COMPARE</span><h3>Side by side, place by place</h3><p>Compare any two records — animals, microorganisms or plants — before a breeding or research decision, or browse the archive region by region.</p><span class="go">Open Compare &amp; Regions →</span></button>
+<button class="dircard" onclick="navTo('submit')"><span class="num">05 · SUBMIT</span><h3>Deposit your sequence</h3><p>Students and scientists: submit your own study and sequence — animals, microorganisms or plants — in four guided steps, NCBI-style.</p><span class="go">Submit Research →</span></button>
 </div>
 </div></section>
 
@@ -1095,7 +1177,7 @@ footer .motto{max-width:860px}
 <div class="footbrand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M7.5 2.8c9 4.4 0 14 9 18.4M16.5 2.8c-9 4.4 0 14-9 18.4"/><path d="M8.6 5.6h6.8M7.9 9.4h8.2M7.9 14.6h8.2M8.6 18.4h6.8" stroke-width="1.3" opacity=".75"/><circle cx="7.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/></svg></span><span><b>AGR<i>o</i>P</b><small>Animal Genomic Resources of Pakistan</small></span></div>
 <div class="eyebrow">A National Archive of Animal Genomes</div>
 <p class="motto" style="margin:20px 0 0">Sequence once. Understand genes. <em>Improve breeds. Conserve diversity.</em></p>
-<div class="footnav"><button onclick="navTo('home')">Home</button><button onclick="openGroup('Livestock')">Livestock</button><button onclick="openGroup('Farming')">Farming</button><button onclick="openGroup('Wildlife')">Wildlife</button><button onclick="openGroup('Birds')">Birds</button><button onclick="openGroup('Companion')">Companion</button><button onclick="navTo('micro')">Microorganisms</button><button onclick="openMicroCat('Bacteria')">Bacteria</button><button onclick="openMicroCat('Viruses')">Viruses</button><button onclick="openMicroCat('Parasites')">Parasites</button><button onclick="openMicroCat('Metagenomics')">Metagenomics</button><button onclick="navTo('plants')">Plants</button><button onclick="openPlantCat('Forests')">Forests</button><button onclick="openPlantCat('Floriculture')">Floriculture</button><button onclick="openPlantCat('Fodder')">Fodder</button><button onclick="openPlantCat('Forage')">Forage</button><button onclick="openPlantCat('Medicinal Herbs &amp; Shrubs')">Medicinal Herbs &amp; Shrubs</button><button onclick="openPlantCat('Cash Crops')">Cash Crops</button><button onclick="navTo('explorer')">Species Explorer</button><button onclick="navTo('statistics')">Statistics</button><button onclick="navTo('genomics')">Genomics</button><button onclick="navTo('traits')">Traits</button><button onclick="navTo('findby')">Find By</button><button onclick="navTo('compare')">Compare</button></div>
+<div class="footnav"><button onclick="navTo('home')">Home</button><button onclick="openGroup('Livestock')">Livestock</button><button onclick="openGroup('Farming')">Farming</button><button onclick="openGroup('Wildlife')">Wildlife</button><button onclick="openGroup('Birds')">Birds</button><button onclick="openGroup('Companion')">Companion</button><button onclick="navTo('micro')">Microorganisms</button><button onclick="openMicroCat('Bacteria')">Bacteria</button><button onclick="openMicroCat('Viruses')">Viruses</button><button onclick="openMicroCat('Parasites')">Parasites</button><button onclick="openMicroCat('Metagenomics')">Metagenomics</button><button onclick="navTo('plants')">Plants</button><button onclick="openPlantCat('Forests')">Forests</button><button onclick="openPlantCat('Floriculture')">Floriculture</button><button onclick="openPlantCat('Fodder')">Fodder</button><button onclick="openPlantCat('Forage')">Forage</button><button onclick="openPlantCat('Medicinal Herbs &amp; Shrubs')">Medicinal Herbs &amp; Shrubs</button><button onclick="openPlantCat('Cash Crops')">Cash Crops</button><button onclick="navTo('explorer')">Species Explorer</button><button onclick="navTo('statistics')">Statistics</button><button onclick="navTo('genomics')">Genomics</button><button onclick="navTo('traits')">Traits</button><button onclick="navTo('findby')">Find By</button><button onclick="navTo('submit')">Submit Research</button><button onclick="navTo('compare')">Compare</button></div>
 <div class="footgrid"><span>Decode, Discover, Improve and Conserve — using animal genomic data.</span><span>Public data baseline · PBS Census 2024 · Economic Survey 2025–26 · IUCN · peer-reviewed genomics<br>Last updated 23 December 2026</span></div>
 </div></footer>
 <div id="toast" role="status"></div>
@@ -1545,6 +1627,7 @@ function renderRoute(){
  else if(p[0]==="plantcat"&&plantCatInfo(p[1])){renderPlantCat(p[1]);document.title=p[1]+" · Plants · AGRoP";setNav("plants")}
  else if(p[0]==="plant"&&PLANTS.filter(function(x){return x.id===p[1]})[0]){renderPlantRecord(p[1]);document.title=PLANTS.filter(function(x){return x.id===p[1]})[0].name+" · Plants · AGRoP";setNav("plants")}
  else if(p[0]==="findby"){renderFindByRoute(p[1],p[2],p[3]);setNav("findby")}
+ else if(p[0]==="submit"){renderSubmit(false);setNav("submit")}
  else if(p[0]==="gene"&&p[1]){renderGenePage(p[1],p[2],p[3]);document.title=p[1]+" · Genes · AGRoP";setNav("findby")}
  else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits"||p[0]==="compare")&&!p[1]){renderTriHome(p[0]);setNav(p[0])}
  else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits"||p[0]==="compare")&&p[1]==="animals"){showStatic(p[0])}
@@ -2633,8 +2716,8 @@ function renderFindByHome(){
  +'<p>Records were retrieved from NCBI in <b>December 2026</b>: PubMed searches for Pakistani-affiliation research and Pakistani breeds, varieties and microbes, plus sequence records from NCBI Nucleotide (GenBank). Each record was checked before inclusion, and every card links to its live NCBI page (PMID or GenBank accession).</p>'
  +'<p>This is a <b>curated set of '+total+' records</b> across animals, microorganisms and plants — not the complete NCBI catalogue, which holds far more Pakistani research than is indexed here yet. Province and city come from the author affiliation or sample origin exactly as stated in the NCBI record; where a record states neither, the card says so. Breeds, types, groups and genes are those named in the paper title, abstract or sequence record.</p></div>'
  +'<div class="fbsubmit"><div><h3>Submit your research</h3>'
- +'<p>Like NCBI, AGRoP will let Pakistani researchers deposit their own papers and sequences. That door is being built — for now, browse and search what is already on NCBI.</p></div>'
- +'<span class="soon">Coming soon</span></div>'
+ +'<p>Like NCBI, AGRoP lets Pakistani students and scientists deposit their own studies and sequences — animals, microorganisms and plants, in four guided steps.</p></div>'
+ +'<button class="btn gold" onclick="navTo(\'submit\')">Submit Research →</button></div>'
  +'</div></section>');
 }
 
@@ -3185,6 +3268,438 @@ function renderTriTraitRecords(group,trait,cat){
  +'<button class="btn ghost" onclick="'+triOpenCat(group,cat)+'">All '+esc(cat.toLowerCase())+" records</button></div>"
  +"</section></div>")}
 
+
+
+/* ================= Submit research — sequence submission =================
+   NCBI BankIt-style deposit for students and scientists: submitter and
+   authors, organism and study, the sequence in FASTA, then review.
+   AGRoP has no receiving server yet, so nothing here pretends otherwise:
+   the form validates everything, issues a submission reference and
+   prepares a downloadable package (JSON + FASTA) to send to the AGRoP
+   team. When online receiving opens, this same form submits directly.
+   The draft is kept in memory while the tab is open. */
+var SUB_PROVINCES=["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Gilgit-Baltistan","Azad Jammu & Kashmir","Islamabad Capital Territory","Other / outside Pakistan"];
+var SUB_STEPS=[
+ {t:"Submitter & authors",s:"Who is depositing"},
+ {t:"Organism & study",s:"What was sequenced"},
+ {t:"Sequence",s:"FASTA & release"},
+ {t:"Review & submit",s:"Check & declare"}];
+function subBlank(){return {fullName:"",email:"",role:"",institution:"",city:"",province:"",coAuthors:"",
+ group:"",sciName:"",commonName:"",breed:"",gene:"",title:"",abstract:"",
+ collProvince:"",collCity:"",collDate:"",method:"",seqType:"",fasta:"",
+ accession:"",pmid:"",release:"immediate",decl1:false,decl2:false,decl3:false}}
+var SUB={step:1,max:1,data:subBlank(),err:{},ref:null,done:false};
+function subSet(k,v){SUB.data[k]=v;if(SUB.err[k]){delete SUB.err[k];
+ var e=$("err_"+k);if(e)e.remove();
+ var i=$("sub_"+k);if(i)i.removeAttribute("aria-invalid")}}
+function subCheck(k,v){SUB.data[k]=v}
+function subErr(k){return SUB.err[k]?'<span class="ferr" id="err_'+k+'">'+esc(SUB.err[k])+'</span>':""}
+function subField(k,label,opts){
+ opts=opts||{};var d=SUB.data,v=d[k];
+ var req=opts.req?' <span class="req" aria-hidden="true">*</span>':"";
+ var hint=opts.hint?'<span class="hint" id="hint_'+k+'">'+opts.hint+'</span>':"";
+ var desc=(opts.hint?"hint_"+k:"")+(SUB.err[k]?(opts.hint?" ":"")+"err_"+k:"");
+ var aria=' id="sub_'+k+'"'+(opts.req?' aria-required="true"':"")
+  +(SUB.err[k]?' aria-invalid="true"':"")+(desc?' aria-describedby="'+desc+'"':"");
+ var ctrl;
+ if(opts.type==="textarea"){
+  ctrl='<textarea class="subin'+(opts.cls?" "+opts.cls:"")+'"'+aria
+   +' placeholder="'+escA(opts.ph||"")+'" oninput="subSet(\''+k+'\',this.value)"'
+   +(opts.live?' oninput="subSet(\''+k+'\',this.value);subSeqStats()"':"")
+   +'>'+esc(v)+'</textarea>';
+  if(opts.live)ctrl='<textarea class="subin fasta"'+aria+' spellcheck="false"'
+   +' placeholder="'+escA(opts.ph||"")+'"'
+   +' oninput="subSet(\''+k+'\',this.value);subSeqStats()">'+esc(v)+'</textarea>';
+ }else if(opts.type==="select"){
+  ctrl='<select class="subin"'+aria+' onchange="subSet(\''+k+'\',this.value)">'
+   +'<option value="">'+esc(opts.ph||"Select…")+'</option>'
+   +opts.options.map(function(o){
+     return '<option value="'+escA(o)+'"'+(v===o?" selected":"")+'>'+esc(o)+'</option>'}).join("")
+   +'</select>';
+ }else{
+  ctrl='<input class="subin" type="'+(opts.type||"text")+'"'+aria
+   +' value="'+escA(v)+'" placeholder="'+escA(opts.ph||"")+'"'
+   +(opts.autocomplete?' autocomplete="'+opts.autocomplete+'"':"")
+   +(opts.max?' max="'+opts.max+'"':"")
+   +' oninput="subSet(\''+k+'\',this.value)">';
+ }
+ return '<div class="field'+(opts.full?" full":"")+'"><label for="sub_'+k+'">'
+  +label+req+'</label>'+hint+ctrl+subErr(k)+'</div>'}
+function subParseFasta(text){
+ var lines=String(text||"").split(/\r?\n/),records=[],cur=null,invalid={};
+ lines.forEach(function(ln){
+  var t=ln.trim();if(!t)return;
+  if(t.charAt(0)===">"){cur={header:t.slice(1).trim(),seq:""};records.push(cur)}
+  else if(cur){cur.seq+=t.replace(/\s+/g,"").toUpperCase()}
+  else{cur={header:"",seq:t.replace(/\s+/g,"").toUpperCase()};records.push(cur)}});
+ var bases=0,gc=0,acgt=0;
+ records.forEach(function(r){
+  bases+=r.seq.length;
+  for(var i=0;i<r.seq.length;i++){var c=r.seq.charAt(i);
+   if("ACGTU".indexOf(c)>-1){acgt++;if(c==="G"||c==="C")gc++}
+   else if("NRYSWKMBDHV-.".indexOf(c)===-1)invalid[c]=1}});
+ return {records:records,bases:bases,gc:acgt?Math.round(gc/acgt*1000)/10:null,
+  invalid:Object.keys(invalid),
+  noHeader:records.some(function(r){return !r.header}),
+  emptySeq:records.some(function(r){return !r.seq})}}
+function subSeqStatsHTML(){
+ var f=SUB.data.fasta;
+ if(!f.trim())return '<span>Paste or upload your sequence — length and GC content are checked here as you type.</span>';
+ var p=subParseFasta(f),out=[];
+ out.push('<span><b>'+p.records.length+'</b> '+(p.records.length===1?"record":"records")+'</span>');
+ out.push('<span><b>'+p.bases.toLocaleString("en-US")+'</b> bases</span>');
+ out.push('<span>GC content <b>'+(p.gc===null?"—":p.gc+"%")+'</b></span>');
+ if(p.invalid.length)out.push('<span class="bad">Invalid characters: '+esc(p.invalid.join(" "))+' — only A C G T U N and ambiguity codes are accepted.</span>');
+ else if(p.noHeader)out.push('<span class="bad">Missing FASTA header — each record must start with a &gt; line.</span>');
+ else if(p.emptySeq)out.push('<span class="bad">A record has a header but no sequence.</span>');
+ else if(p.bases<30)out.push('<span class="bad">Sequence is very short ('+p.bases+' bases) — check nothing was cut off.</span>');
+ else out.push('<span class="ok">✓ Valid FASTA</span>');
+ return out.join("")}
+function subSeqStats(){var el=$("seqStats");if(el)el.innerHTML=subSeqStatsHTML()}
+function subExample(){
+ SUB.data.fasta=">Sahiwal_cattle_CSN3_partial Pakistan, Punjab\n"
+ +"ATGGAAAACATCACTATCCTAGCATGTCTGGTGGCTCTGGCCCTAGCCCGACCAAAGCATCCAATAAAAAG\n"
+ +"CAACAGAGCTGTAGCCAACAACCCCGTGGCCGTGGTGCAGACCAAACTGCCCCAGAGTGTTGTGGTGCCCCC\n"
+ +"ATTCTTGCAACCTGAAGTTATGGGTGTCTCCAAAGTGAAGGAGGCCATGGCTCCTAAGCACAAGCAAGAA\n"
+ +"ATGCCCTTCCCAAAAAGCCCCGTGGAGCCTTTTACAGAGTCACAGTCACTAACTACTGTGGAGCCACCTCA\n";
+ delete SUB.err.fasta;renderSubmit(false);
+ toast("Example sequence inserted — replace it with your own.")}
+function subFile(input){
+ var file=input.files&&input.files[0];if(!file)return;
+ if(file.size>2000000){toast("That file is over 2 MB — please paste the sequence or split the file.");return}
+ var rd=new FileReader();
+ rd.onload=function(){SUB.data.fasta=String(rd.result||"");delete SUB.err.fasta;
+  renderSubmit(false);toast("Loaded "+file.name+" — check the sequence below.")};
+ rd.onerror=function(){toast("Could not read that file — please paste the sequence instead.")};
+ rd.readAsText(file)}
+function subValidate(step){
+ var d=SUB.data,e={};
+ function req(k,msg){if(!String(d[k]||"").trim())e[k]=msg}
+ if(step===1){
+  req("fullName","Enter your full name.");
+  if(d.fullName.trim()&&d.fullName.trim().length<3)e.fullName="Enter your full name.";
+  req("email","Enter your email address.");
+  if(d.email.trim()&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim()))
+   e.email="That email address does not look complete.";
+  req("institution","Enter your university or institution.");
+  req("city","Enter your city.");
+  req("province","Select your province or territory.");
+ }
+ if(step===2){
+  req("group","Choose Animals, Microorganisms or Plants.");
+  req("sciName","Enter the scientific name, e.g. Bos indicus.");
+  req("title","Give your study a title.");
+  if(d.title.trim()&&d.title.trim().length<10)
+   e.title="A fuller title helps others find your study (at least 10 characters).";
+  req("abstract","Describe your study briefly.");
+  if(d.abstract.trim()&&d.abstract.trim().length<40)
+   e.abstract="Please write a little more — what was sampled, where, and what you found (at least 40 characters).";
+  req("collProvince","Select where the sample was collected.");
+  req("method","Select the sequencing method.");
+  if(d.collDate){
+   var today=new Date();today.setHours(23,59,59,999);
+   if(new Date(d.collDate+"T00:00:00")>today)e.collDate="Collection date cannot be in the future."}
+ }
+ if(step===3){
+  req("seqType","Select the sequence type.");
+  req("fasta","Paste or upload your sequence in FASTA format.");
+  if(d.fasta.trim()){
+   var p=subParseFasta(d.fasta);
+   if(p.noHeader)e.fasta="Each record must start with a FASTA header line beginning with >.";
+   else if(p.emptySeq)e.fasta="A record has a header but no sequence under it.";
+   else if(p.invalid.length)e.fasta="Invalid characters ("+p.invalid.join(" ")+") — only A C G T U N and ambiguity codes (R Y S W K M B D H V) are accepted.";
+   else if(p.bases<30)e.fasta="Sequence is only "+p.bases+" bases — check nothing was cut off when pasting."}
+  if(d.accession.trim()&&!/^[A-Za-z]{1,4}_?\d+(\.\d+)?$/.test(d.accession.trim()))
+   e.accession="That does not look like an NCBI accession (e.g. MN123456 or NC_037333).";
+  if(d.pmid.trim()&&!/^\d{5,9}$/.test(d.pmid.trim()))
+   e.pmid="A PMID is numbers only, e.g. 31000000.";
+ }
+ if(step===4){
+  if(!d.decl1)e.decl1="Please confirm this is your own work to deposit.";
+  if(!d.decl2)e.decl2="Please confirm co-author consent.";
+  if(!d.decl3)e.decl3="Please confirm the details are accurate.";
+ }
+ SUB.err=e;return Object.keys(e).length===0}
+function subGo(step){
+ if(step<SUB.step){SUB.step=step;SUB.err={};renderSubmit(true);return}
+ if(step>SUB.max)return;
+ for(var s=1;s<step;s++){
+  if(!subValidate(s)){SUB.step=s;renderSubmit(true);
+   var first=document.querySelector(".subcard [aria-invalid='true']");
+   if(first)first.focus();
+   toast("This step needs attention before you go further.");return}}
+ SUB.err={};SUB.step=step;renderSubmit(true)}
+function subNext(){
+ if(!subValidate(SUB.step)){renderSubmit(false);
+  var first=document.querySelector(".subcard [aria-invalid='true']");
+  if(first)first.focus();return}
+ SUB.max=Math.max(SUB.max,SUB.step+1);SUB.step++;renderSubmit(true)}
+function subBack(){if(SUB.step>1){SUB.step--;SUB.err={};renderSubmit(true)}}
+function subStepper(){
+ return '<ol class="stepper" aria-label="Submission progress">'+SUB_STEPS.map(function(s,i){
+  var n=i+1,cls=n===SUB.step?"on":(n<SUB.step||n<=SUB.max&&n<SUB.step?"done":"");
+  if(n<SUB.step)cls="done";
+  return '<li class="'+cls+'"><button type="button" onclick="subGo('+n+')"'
+   +(n===SUB.step?' aria-current="step"':"")+(n>SUB.max?" disabled":"")
+   +' aria-label="Step '+n+': '+escA(s.t)+'"><span class="sdot">'
+   +(n<SUB.step?"✓":n)+'</span><span><b>'+s.t+'</b><small>'+s.s+'</small></span></button></li>'}).join("")+'</ol>'}
+function subErrBox(){
+ var keys=Object.keys(SUB.err);if(!keys.length)return"";
+ return '<div class="errbox" role="alert"><b>Please check '+keys.length
+  +(keys.length===1?" field":" fields")+' below</b>'
+  +keys.map(function(k){return esc(SUB.err[k])}).join(" ")+'</div>'}
+function subStep1(){
+ return '<div class="kicker">Step 1 of 4</div><h2>Who is submitting?</h2>'
+ +'<p class="sublede">The submitter is the person AGRoP contacts about this deposit — usually the student or scientist who did the sequencing. Co-authors are listed exactly as they should appear on the record.</p>'
+ +subErrBox()+'<div class="subgrid">'
+ +subField("fullName","Full name",{req:1,ph:"e.g. Ayesha Khan",autocomplete:"name"})
+ +subField("email","Email address",{req:1,type:"email",ph:"you@university.edu.pk",autocomplete:"email",
+   hint:"Used only for questions about this submission."})
+ +subField("role","I am a",{type:"select",ph:"Select…",
+   options:["Student","Scientist / researcher","Faculty member","Breeder","Veterinarian","Other"]})
+ +subField("institution","University / institution",{req:1,ph:"e.g. University of Agriculture, Faisalabad"})
+ +subField("city","City",{req:1,ph:"e.g. Faisalabad",autocomplete:"address-level2"})
+ +subField("province","Province / territory",{req:1,type:"select",options:SUB_PROVINCES})
+ +subField("coAuthors","Co-authors",{type:"textarea",full:1,
+   ph:"One per line — Name, Institution\ne.g. Muhammad Iqbal, NIBGE Faisalabad",
+   hint:"Everyone who contributed to the study, in the order they should be credited. Leave blank if you worked alone."})
+ +'</div>'}
+function subStep2(){
+ var d=SUB.data;
+ var groups=[["Animals","Livestock, wildlife, birds, companion"],
+  ["Microorganisms","Bacteria, viruses, parasites, metagenomes"],
+  ["Plants","Forests, crops, fodder, medicinal plants"]];
+ return '<div class="kicker">Step 2 of 4</div><h2>Organism &amp; study</h2>'
+ +'<p class="sublede">What was sequenced, and the study behind it — the same details NCBI asks for, so your record sits naturally beside the research already indexed in Find By.</p>'
+ +subErrBox()
+ +'<fieldset class="field" style="margin-bottom:20px"><legend>Group <span class="req" aria-hidden="true">*</span></legend>'
+ +'<div class="radiocards" style="margin-top:9px">'+groups.map(function(g){
+   return '<label class="rcard"><input type="radio" name="sub_group" value="'+g[0]+'" aria-label="'+g[0]+'"'
+    +(d.group===g[0]?" checked":"")+' onchange="subSet(\'group\',this.value)">'
+    +'<span><b>'+g[0]+'</b><small>'+g[1]+'</small></span></label>'}).join("")+'</div>'
+ +subErr("group")+'</fieldset>'
+ +'<div class="subgrid">'
+ +subField("sciName","Scientific name",{req:1,ph:"e.g. Bos indicus",
+   hint:"Genus and species, as it should appear on the record."})
+ +subField("commonName","Common name",{ph:"e.g. Sahiwal cattle"})
+ +subField("breed","Breed / variety / strain",{ph:"e.g. Sahiwal · Basmati · FMDV serotype O",
+   hint:"The breed, plant variety or microbial strain, if it has one."})
+ +subField("gene","Gene / marker",{ph:"e.g. CSN3, COI, 16S rRNA, ITS",
+   hint:"The gene or marker sequenced, if this is a targeted sequence."})
+ +subField("title","Study title",{req:1,full:1,
+   ph:"e.g. CSN3 gene polymorphism in Sahiwal cattle of Punjab"})
+ +subField("abstract","Abstract / description",{req:1,type:"textarea",full:1,
+   ph:"What was sampled, where, how many samples, and what you found…",
+   hint:"A short paragraph is enough — this becomes the description on your AGRoP record."})
+ +subField("collProvince","Sample collected in",{req:1,type:"select",options:SUB_PROVINCES})
+ +subField("collCity","Collection city / area",{ph:"e.g. Okara district"})
+ +subField("collDate","Collection date",{type:"date",
+   max:new Date().toISOString().slice(0,10),hint:"Approximate is fine; leave blank if unknown."})
+ +subField("method","Sequencing method",{req:1,type:"select",ph:"Select…",
+   options:["Sanger sequencing","Illumina (short-read)","PacBio (long-read)",
+    "Oxford Nanopore (long-read)","PCR + Sanger","Genotyping array / SNP chip","Other"]})
+ +'</div>'}
+function subStep3(){
+ var d=SUB.data;
+ return '<div class="kicker">Step 3 of 4</div><h2>The sequence</h2>'
+ +'<p class="sublede">Paste your sequence in FASTA format — a header line starting with <span class="mono">&gt;</span>, then the bases. More than one record is welcome. It is checked here in your browser before anything is prepared.</p>'
+ +subErrBox()+'<div class="subgrid">'
+ +subField("seqType","Sequence type",{req:1,type:"select",ph:"Select…",
+   options:["Genomic DNA","mRNA / cDNA","Mitochondrial DNA","Chloroplast DNA",
+    "Ribosomal RNA gene (16S / 18S / ITS)","Plasmid","Whole-genome assembly","Other"]})
+ +subField("accession","NCBI accession (if already deposited)",
+   {ph:"e.g. MN123456",hint:"Already on GenBank? Give the accession and AGRoP will link to it."})
+ +'<div class="field full"><label for="sub_fasta">Sequence (FASTA) <span class="req" aria-hidden="true">*</span></label>'
+ +'<span class="hint" id="hint_fasta">Header line first, then A C G T U N bases. Ambiguity codes (R Y S W K M B D H V) are accepted.</span>'
+ +'<textarea class="subin fasta" id="sub_fasta" spellcheck="false" aria-required="true"'
+ +(SUB.err.fasta?' aria-invalid="true" aria-describedby="hint_fasta err_fasta"':' aria-describedby="hint_fasta"')
+ +' placeholder="&gt;Sahiwal_cattle_CSN3_partial Pakistan, Punjab&#10;ATGGAAAACATCACTATCCTAGCATGTCTGGTGGCTCTGGCC…"'
+ +' oninput="subSet(\'fasta\',this.value);subSeqStats()">'+esc(d.fasta)+'</textarea>'
+ +subErr("fasta")
+ +'<div class="seqtools"><label class="btn ghost" for="sub_file" style="display:inline-flex;align-items:center;cursor:pointer">Upload .fasta file</label>'
+ +'<input type="file" id="sub_file" accept=".fasta,.fa,.fna,.txt" class="hidden" onchange="subFile(this)">'
+ +'<button type="button" class="btn ghost" onclick="subExample()">Insert an example</button></div>'
+ +'<div class="seqstats" id="seqStats" aria-live="polite">'+subSeqStatsHTML()+'</div></div>'
+ +subField("pmid","PubMed ID (if published)",{ph:"e.g. 31000000",
+   hint:"If a paper is already published, its PMID links the sequence to it."})
+ +'<fieldset class="field"><legend>Release preference</legend>'
+ +'<div style="display:grid;gap:9px;margin-top:9px">'
+ +'<label class="decl" style="margin:0"><input type="radio" name="sub_release" value="immediate" aria-label="Release immediately"'
+ +(d.release==="immediate"?" checked":"")+' onchange="subSet(\'release\',this.value)">'
+ +'<span><b>Release immediately</b> — make the record public as soon as it is accepted.</span></label>'
+ +'<label class="decl" style="margin:0"><input type="radio" name="sub_release" value="hold" aria-label="Hold until publication"'
+ +(d.release==="hold"?" checked":"")+' onchange="subSet(\'release\',this.value)">'
+ +'<span><b>Hold until publication</b> — keep it private until my paper is published, like NCBI.</span></label>'
+ +'</div></fieldset>'
+ +'</div>'}
+function subRevRow(label,val){return '<div><dt>'+label+'</dt><dd>'+(val?esc(val):'<span style="color:var(--faint)">Not given</span>')+'</dd></div>'}
+function subStep4(){
+ var d=SUB.data,p=subParseFasta(d.fasta);
+ function sec(title,step,rows){
+  return '<div class="revsec"><div class="rhead"><h3>'+title+'</h3>'
+   +'<button type="button" class="clearbtn" onclick="subGo('+step+')">Edit</button></div>'
+   +'<dl class="facts">'+rows+'</dl></div>'}
+ return '<div class="kicker">Step 4 of 4</div><h2>Review &amp; submit</h2>'
+ +'<p class="sublede">Check everything once — this is exactly what will appear on your AGRoP record. Then confirm the declarations and prepare your submission package.</p>'
+ +subErrBox()
+ +sec("Submitter & authors",1,
+   subRevRow("Submitter",d.fullName+(d.role?" · "+d.role:""))
+  +subRevRow("Email",d.email)
+  +subRevRow("Institution",d.institution)
+  +subRevRow("Location",d.city+(d.province?", "+d.province:""))
+  +subRevRow("Co-authors",d.coAuthors))
+ +sec("Organism & study",2,
+   subRevRow("Group",d.group)
+  +subRevRow("Organism",d.sciName+(d.commonName?" ("+d.commonName+")":""))
+  +subRevRow("Breed / variety / strain",d.breed)
+  +subRevRow("Gene / marker",d.gene)
+  +subRevRow("Study title",d.title)
+  +subRevRow("Abstract",d.abstract)
+  +subRevRow("Collected",[d.collCity,d.collProvince,d.collDate].filter(Boolean).join(" · "))
+  +subRevRow("Method",d.method))
+ +sec("Sequence",3,
+   subRevRow("Type",d.seqType)
+  +subRevRow("FASTA",p.records.length+(p.records.length===1?" record · ":" records · ")
+    +p.bases.toLocaleString("en-US")+" bases"+(p.gc!==null?" · GC "+p.gc+"%":"")
+    +(p.records[0]&&p.records[0].header?" · >"+p.records[0].header:""))
+  +subRevRow("NCBI accession",d.accession)
+  +subRevRow("PubMed ID",d.pmid)
+  +subRevRow("Release",d.release==="hold"?"Hold until publication":"Release immediately"))
+ +'<fieldset class="field" style="margin-top:6px"><legend>Declarations <span class="req" aria-hidden="true">*</span></legend>'
+ +'<div style="margin-top:11px">'
+ +[["decl1","This sequence and study are my own work (or my team's), and I have the right to deposit them in AGRoP."],
+   ["decl2","All co-authors know about this submission and agree to be named on the record."],
+   ["decl3","The organism, sample origin and sequence details above are accurate to the best of my knowledge."]]
+  .map(function(x){
+   return '<label class="decl"><input type="checkbox" id="sub_'+x[0]+'" aria-label="'+escA(x[1])+'"'
+    +(d[x[0]]?" checked":"")+' onchange="subCheck(\''+x[0]+'\',this.checked)">'
+    +'<span>'+x[1]+'</span></label>'+subErr(x[0])}).join("")
+ +'</div></fieldset>'}
+function subNormFasta(){
+ var p=subParseFasta(SUB.data.fasta);
+ return p.records.map(function(r){
+  var lines=[];
+  for(var i=0;i<r.seq.length;i+=70)lines.push(r.seq.slice(i,i+70));
+  return ">"+(r.header||SUB.ref||"AGRoP_submission")+"\n"+lines.join("\n")}).join("\n")+"\n"}
+function subPackage(){
+ var d=SUB.data,p=subParseFasta(d.fasta);
+ return {reference:SUB.ref,portal:"AGRoP — Animal Genomic Resources of Pakistan",
+  packageVersion:1,preparedAt:new Date().toISOString(),
+  submitter:{fullName:d.fullName,email:d.email,role:d.role,institution:d.institution,
+   city:d.city,province:d.province,
+   coAuthors:d.coAuthors.split(/\n/).map(function(s){return s.trim()}).filter(Boolean)},
+  study:{group:d.group,scientificName:d.sciName,commonName:d.commonName,
+   breedVarietyStrain:d.breed,geneMarker:d.gene,title:d.title,abstract:d.abstract,
+   collection:{province:d.collProvince,city:d.collCity,date:d.collDate},
+   sequencingMethod:d.method},
+  sequence:{type:d.seqType,records:p.records.length,lengthBp:p.bases,
+   gcPercent:p.gc,fasta:subNormFasta()},
+  ncbi:{accession:d.accession,pmid:d.pmid},
+  releasePreference:d.release==="hold"?"hold-until-publication":"immediate",
+  declarations:{ownWork:!!d.decl1,coAuthorConsent:!!d.decl2,accurate:!!d.decl3}}}
+function subDownload(name,text,type){
+ var blob=new Blob([text],{type:type}),url=URL.createObjectURL(blob);
+ var a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(url)},4000)}
+function subDlJSON(){subDownload(SUB.ref+"-submission.json",
+ JSON.stringify(subPackage(),null,2),"application/json");
+ toast("Submission package downloaded — "+SUB.ref+"-submission.json")}
+function subDlFasta(){subDownload(SUB.ref+".fasta",subNormFasta(),"text/plain");
+ toast("Sequence downloaded — "+SUB.ref+".fasta")}
+function subSummaryText(){
+ var d=SUB.data,p=subParseFasta(d.fasta);
+ return ["AGRoP sequence submission — "+SUB.ref,
+  "Study: "+d.title,
+  "Organism: "+d.sciName+(d.commonName?" ("+d.commonName+")":"")
+   +(d.breed?" · "+d.breed:"")+" · "+d.group,
+  "Gene / marker: "+(d.gene||"—"),
+  "Sequence: "+d.seqType+" · "+p.records.length+" record(s) · "
+   +p.bases.toLocaleString("en-US")+" bases"+(p.gc!==null?" · GC "+p.gc+"%":""),
+  "Collected: "+[d.collCity,d.collProvince,d.collDate].filter(Boolean).join(", "),
+  "Method: "+d.method,
+  "Submitter: "+d.fullName+", "+d.institution+" ("+d.email+")",
+  d.coAuthors?"Co-authors: "+d.coAuthors.split(/\n/).map(function(s){return s.trim()}).filter(Boolean).join("; "):"",
+  d.accession?"NCBI accession: "+d.accession:"",
+  d.pmid?"PMID: "+d.pmid:"",
+  "Release: "+(d.release==="hold"?"Hold until publication":"Immediate")]
+  .filter(Boolean).join("\n")}
+function subCopy(){
+ var text=subSummaryText();
+ function done(){toast("Submission summary copied — paste it into your email to the AGRoP team.")}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done,function(){subCopyFallback(text,done)})}
+ else subCopyFallback(text,done)}
+function subCopyFallback(text,done){
+ var ta=document.createElement("textarea");ta.value=text;
+ ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+ ta.select();try{document.execCommand("copy");done()}
+ catch(e){toast("Copy did not work here — download the package instead.")}
+ ta.remove()}
+function subSubmit(){
+ for(var s=1;s<=4;s++){
+  if(!subValidate(s)){SUB.step=s;SUB.max=Math.max(SUB.max,s);
+   renderSubmit(true);
+   var first=document.querySelector(".subcard [aria-invalid='true']");
+   if(first)first.focus();
+   toast("One step needs attention before the package can be prepared.");return}}
+ var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
+ for(var i=0;i<4;i++)code+=chars.charAt(Math.floor(Math.random()*chars.length));
+ SUB.ref="AGRoP-"+new Date().getFullYear()+"-"+code;
+ SUB.done=true;SUB.err={};renderSubmit(true)}
+function subAnother(){
+ var d=SUB.data,keep={fullName:d.fullName,email:d.email,role:d.role,
+  institution:d.institution,city:d.city,province:d.province,coAuthors:d.coAuthors};
+ SUB={step:2,max:2,data:subBlank(),err:{},ref:null,done:false};
+ Object.keys(keep).forEach(function(k){SUB.data[k]=keep[k]});
+ renderSubmit(true);
+ toast("New submission started — your submitter details are kept.")}
+function subSuccess(){
+ var d=SUB.data;
+ return '<div class="success"><div class="tick" aria-hidden="true">✓</div>'
+ +'<div class="kicker">Submission package ready</div>'
+ +'<h2>Your sequence is ready to deposit.</h2>'
+ +'<p class="sublede" style="margin-bottom:0">Thank you, '+esc(d.fullName.split(" ")[0])
+ +'. Your study <b>“'+esc(d.title)+'”</b> has passed every check on this form and carries the reference below. '
+ +'AGRoP\'s online receiving system is still being connected, so nothing has been sent yet — download the package and send it to the AGRoP team, quoting your reference. When online receiving opens, this same form will submit directly.</p>'
+ +'<div class="refbox"><div><small>Submission reference</small><span class="ref">'+SUB.ref+'</span></div>'
+ +'<div><small>Organism</small><b style="color:var(--green)">'+esc(d.sciName)+'</b></div>'
+ +'<div><small>Release</small><b style="color:var(--green)">'+(d.release==="hold"?"Hold until publication":"Immediate")+'</b></div></div>'
+ +'<div class="dlbtns">'
+ +'<button type="button" class="btn gold" onclick="subDlJSON()">Download submission package (JSON)</button>'
+ +'<button type="button" class="btn" onclick="subDlFasta()">Download sequence (FASTA)</button>'
+ +'<button type="button" class="btn ghost" onclick="subCopy()">Copy summary</button>'
+ +'</div>'
+ +'<p class="srcnote" style="margin-top:24px">The JSON package holds everything you entered, including the sequence; the FASTA file is your sequence on its own, cleaned and wrapped. Keep both with your reference — they are your proof of exactly what was prepared, and when.</p>'
+ +'<div class="subnav"><span class="draft">Sequenced something else as well?</span>'
+ +'<div class="btns"><button type="button" class="btn ghost" onclick="navTo(\'findby\')">Browse Find By</button>'
+ +'<button type="button" class="btn" onclick="subAnother()">Submit another sequence</button></div></div></div>'}
+function renderSubmit(scroll){
+ document.title="Submit Research · AGRoP";
+ var body=SUB.done?subSuccess()
+  :[subStep1,subStep2,subStep3,subStep4][SUB.step-1]()
+   +'<div class="subnav"><span class="draft">Your draft is kept while this tab stays open.</span>'
+   +'<div class="btns">'
+   +(SUB.step>1?'<button type="button" class="btn ghost" onclick="subBack()">← Back</button>':"")
+   +(SUB.step<4
+     ?'<button type="button" class="btn" onclick="subNext()">Continue →</button>'
+     :'<button type="button" class="btn gold" onclick="subSubmit()">Prepare submission package</button>')
+   +'</div></div>';
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("findby",crumbHome()+' › <button onclick="navTo(\'findby\')">Find By</button> › <b>Submit Research</b>')
+ +'<div class="fbhero"><div class="eyebrow">Submit Research · Sequence Deposit</div>'
+ +'<h1>Deposit your sequence, <em>Pakistan.</em></h1>'
+ +'<p>Students and scientists: place your study in the national archive the way NCBI BankIt does it — who you are, what organism you sequenced, the sequence itself in FASTA, and a final review. Animals, microorganisms and plants are all welcome.</p>'
+ +'<span class="subnote"><i></i>Online receiving is being connected — today this form validates your deposit and prepares a package to send to the AGRoP team.</span>'
+ +'</div>'
+ +(SUB.done?"":subStepper())
+ +'<form class="subcard" id="subCard" novalidate onsubmit="return false">'+body+'</form>'
+ +'<p class="srcnote" style="margin-top:22px">Already deposited on NCBI? You can still register the study here with its accession or PMID, so it is findable beside the Pakistani research already indexed in <button class="clearbtn" style="padding:0" onclick="navTo(\'findby\')">Find By</button>.</p>'
+ +'</div></section>');
+ if(scroll){
+  var card=$("subCard"),nav=$("topNav");
+  if(card)window.scrollTo(0,Math.max(0,
+   card.getBoundingClientRect().top+window.pageYOffset-(nav?nav.offsetHeight+14:90)))}}
 
 /* ================= hero motion =================
    A slow field of gold and teal points drifting behind the hero, joined
