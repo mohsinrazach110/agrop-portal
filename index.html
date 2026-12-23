@@ -232,32 +232,27 @@ table.data th.n{text-align:right}
 /* ---------- traits ---------- */
 #traits{background:radial-gradient(800px 460px at 100% 0%,#14573f 0%,transparent 58%),var(--green);color:#fff}
 #traits .sec-head h2{color:#fff}#traits .sec-head p{color:#aec6b8}
-.traitbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.traitbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 .traitbtn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);color:#e2ede6;border-radius:99px;padding:9px 18px;font-weight:600;font-size:14px;min-height:42px;transition:.18s}
 .traitbtn:hover{border-color:var(--gold2)}
 .traitbtn.active{background:var(--gold);color:#26200a;border-color:var(--gold);font-weight:700}
-.traitgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tcard{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:16px 18px;text-align:left;color:#fff;display:flex;gap:14px;align-items:center;transition:.18s}
-.tcard:hover{border-color:rgba(227,200,110,.7);background:rgba(255,255,255,.09)}
-.tcard img{width:54px;height:54px;border-radius:50%;object-fit:cover;flex:none}
-.tcard b{font-family:"Source Serif 4",serif;font-weight:600;font-size:17.5px;display:block;line-height:1.25}
-.tcard small{color:#a4bfb0;display:block;font-size:12px;line-height:1.5}
-.tcard .g{color:var(--gold2);font-size:11.5px;font-weight:700;letter-spacing:.02em}
-.tgchips{display:flex;flex-wrap:wrap;gap:8px;margin:-10px 0 4px}
-.tgchip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.24);color:#e2ede6;border-radius:99px;padding:8px 15px;font-weight:600;font-size:13.5px;min-height:38px;transition:.18s}
-.tgchip:hover{border-color:var(--gold2);color:#fff}
-.tgchip .n{color:var(--gold2);font-size:11.5px;margin-left:6px;font-weight:700}
-.traitgroup{margin-top:38px;scroll-margin-top:150px}
-.traitgroup:first-child{margin-top:26px}
-.tghead{display:flex;align-items:center;gap:14px;margin-bottom:16px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.16)}
-.tghead img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;border:2px solid rgba(227,200,110,.55)}
-.tghead h3{color:#fff;font-size:24px;font-weight:600;margin:0;line-height:1.15}
-.tghead .sci2{color:#93b0a1;font-size:12.5px;font-style:italic}
-.tgcount{background:rgba(227,200,110,.16);border:1px solid rgba(227,200,110,.45);color:var(--gold2);border-radius:99px;padding:5px 13px;font-weight:700;font-size:12.5px;white-space:nowrap}
-.tgtoggle{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.28);color:#e2ede6;border-radius:99px;padding:8px 15px;font-weight:600;font-size:13px;min-height:38px;transition:.18s;white-space:nowrap}
-.tgtoggle:hover{border-color:var(--gold2);color:#fff}
-.tgtoggle .chev{display:inline-block;transition:.2s;margin-left:6px}
-.tgtoggle[aria-expanded="false"] .chev{transform:rotate(-90deg)}
+.traitcircles{display:flex;flex-wrap:wrap;justify-content:center;gap:38px 34px;padding:46px 0 20px}
+.tcircle{background:none;border:0;text-align:center;padding:0;width:118px}
+.tcircle .ring{display:block;width:118px;height:118px;border-radius:50%;padding:5px;border:1px solid rgba(255,255,255,.28);overflow:hidden;transition:.25s}
+.tcircle img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.tcircle:hover .ring{border-color:var(--gold2);transform:translateY(-4px)}
+.tcircle:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:18px}
+.tcircle:focus-visible .ring{border-color:var(--gold2)}
+.tcircle b{display:block;margin-top:14px;font-family:"Source Serif 4",serif;font-weight:600;font-size:17.5px;color:#fff;line-height:1.2}
+@media(max-width:640px){
+ .traitcircles{gap:28px 18px;padding:34px 0 12px}
+ .tcircle{width:92px}.tcircle .ring{width:92px;height:92px}
+ .tcircle b{font-size:15px;margin-top:11px}}
+/* trait group records page */
+.tghero{display:flex;align-items:center;gap:26px;padding:8px 0 36px;flex-wrap:wrap}
+.tghero img{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid rgba(194,161,58,.45);flex:none}
+.tghero h1{font-size:clamp(32px,4vw,46px);color:var(--green);margin:8px 0 4px}
+.tgcountline{color:var(--muted);margin:0;font-size:15px}
 
 /* ---------- genes on record pages ---------- */
 .geneblock{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
@@ -337,14 +332,14 @@ footer .motto em{color:var(--gold2)}
  .collage{min-height:400px;max-width:560px}
  .statsgrid{grid-template-columns:repeat(3,1fr)}.stat{border-bottom:1px solid var(--line2)}
  .circles{grid-template-columns:repeat(4,1fr)}
- .grid,.traitgrid,.miles{grid-template-columns:repeat(2,1fr)}
+ .grid,.miles{grid-template-columns:repeat(2,1fr)}
  
  .groupgrid{grid-template-columns:1fr}
  .twocol{grid-template-columns:minmax(0,1fr)}.navin{flex-wrap:wrap;gap:4px 14px;padding-top:8px;padding-bottom:10px}.navlinks{display:flex;order:3;width:100%;flex-wrap:wrap;margin-left:0;gap:2px}.navlinks button{padding:8px 11px;font-size:13.5px;min-height:38px}.livepill{margin-left:auto}section,header{scroll-margin-top:132px}
 }
 @media(max-width:640px){
  .wrap{padding:0 18px}section{padding:56px 0}.herogrid{padding:46px 18px 52px;gap:40px}
- .grid,.traitgrid,.miles{grid-template-columns:1fr}
+ .grid,.miles{grid-template-columns:1fr}
  .circles{grid-template-columns:repeat(3,1fr);gap:20px 15px}.circle b{font-size:15.5px}
  .filterrow{grid-template-columns:1fr}.statsgrid{grid-template-columns:repeat(2,1fr)}
  .kpis{grid-template-columns:repeat(2,1fr)}
@@ -602,18 +597,64 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 .otherg span{flex-wrap:wrap}
 @media(max-width:1020px){.microgrid{grid-template-columns:1fr}}
 </style>
-
 <script>
-(function(){var cache={};
-function base(src){return (src||'').split('?')[0];}
-function fix(img){var src=base(img.getAttribute('src'));if(!/^assets\/[\w-]+\.(jpg|png)$/.test(src))return;
-var mime=src.endsWith('.png')?'image/png':'image/jpeg';
-if(!cache[src])cache[src]=fetch(src+'.b64').then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){return 'data:'+mime+';base64,'+t.trim();});
-cache[src].then(function(d){if(base(img.getAttribute('src'))===src){img.classList.remove('ph-fail');img.src=d;}}).catch(function(){delete cache[src];});}
-document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&/^assets\//.test(base(t.getAttribute('src')))){e.stopPropagation();fix(t);}},true);
-function scan(root){if(root.querySelectorAll)root.querySelectorAll('img').forEach(fix);if(root.tagName==='IMG')fix(root);}
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});if(m.type==='attributes'&&m.target.tagName==='IMG')fix(m.target);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
-document.addEventListener('DOMContentLoaded',function(){scan(document);});
+/* Image loader shim: on the published site photos ship as assets/*.jpg.b64
+   (base64 text) while the markup references assets/*.jpg. When a photo
+   fails, fetch its .b64 twin and swap in a data URI. Registered in <head>,
+   before the page script, and stopImmediatePropagation keeps the error from
+   the page's ?r=1 retry handler, which would otherwise overwrite the fixed
+   image 700ms later. Where the real .jpg exists, nothing here ever runs. */
+(function(){
+ var cache={},b64Mode=false;
+ function base(src){return (src||"").split("?")[0]}
+ function isAsset(src){return /^assets\/[\w-]+\.(jpg|jpeg|png)$/.test(base(src))}
+ function fetchB64(src){
+  if(!cache[src])cache[src]=fetch(src+".b64").then(function(r){
+   if(!r.ok)throw new Error(r.status);return r.text()}).then(function(t){
+   return "data:"+(src.slice(-4)===".png"?"image/png":"image/jpeg")
+    +";base64,"+t.replace(/\s+/g,"")});
+  return cache[src]}
+ function fix(img){
+  var src=base(img.getAttribute("src"));
+  if(!isAsset(src)||img.dataset.b64done)return;
+  if(img.dataset.b64fail){img.classList.remove("ph-ld");
+   img.classList.add("ph-fail");img.alt="";return}
+  img.dataset.b64done="1";
+  fetchB64(src).then(function(d){
+   if(base(img.getAttribute("src"))!==src)return;
+   img.classList.remove("ph-fail");img.src=d;
+   if(!b64Mode){b64Mode=true;scan(document);fixIcons()}
+  }).catch(function(){
+   delete cache[src];delete img.dataset.b64done;img.dataset.b64fail="1";
+   if(!img.dataset.retried){img.dataset.retried="1";
+    setTimeout(function(){img.src=src+"?r=1"},700)}
+   else{img.classList.remove("ph-ld");img.classList.add("ph-fail");img.alt=""}
+  })}
+ function scan(root){
+  if(!root.querySelectorAll)return;
+  root.querySelectorAll("img").forEach(function(img){
+   if(isAsset(img.getAttribute("src"))&&!(img.complete&&img.naturalWidth>0))
+    fix(img)})}
+ function fixIcons(){
+  document.querySelectorAll('link[rel="icon"],link[rel="apple-touch-icon"]')
+   .forEach(function(l){var src=base(l.getAttribute("href"));
+    if(isAsset(src))fetchB64(src).then(function(d){l.href=d})
+     .catch(function(){})})}
+ document.addEventListener("error",function(e){
+  var t=e.target;
+  if(t&&t.tagName==="IMG"&&isAsset(t.getAttribute("src"))){
+   e.stopPropagation();e.stopImmediatePropagation();fix(t)}},true);
+ if(window.MutationObserver){
+  new MutationObserver(function(ms){
+   if(!b64Mode)return;
+   ms.forEach(function(m){
+    m.addedNodes.forEach(function(n){if(n.nodeType===1){
+     if(n.tagName==="IMG"&&isAsset(n.getAttribute("src")))fix(n);
+     else scan(n)}});
+    if(m.type==="attributes"&&m.target.tagName==="IMG"
+     &&isAsset(m.target.getAttribute("src")))fix(m.target)
+   })}).observe(document.documentElement,
+    {childList:true,subtree:true,attributes:true,attributeFilter:["src"]})}
 })();
 </script>
 </head>
@@ -742,11 +783,10 @@ document.addEventListener('DOMContentLoaded',function(){scan(document);});
 
 <section id="traits" data-page="traits"><div class="wrap">
 <div class="sec-head"><div><div class="kicker" style="color:var(--gold2)">Trait Explorer</div><h2>Start from the trait, find the breed.</h2></div>
-<p>A breeder rarely asks for a chromosome. They ask which animals give milk in the heat, carry loads in the desert, or need protecting first. Pick a trait, then browse animal by animal — cattle, buffalo, goat, camel and the rest, each in its own group.</p></div>
+<p>Which animals give milk in the heat, carry loads in the desert, or need protecting first? Pick a trait, then choose an animal to see its breeds.</p></div>
 <div class="traitbtns" id="traitBtns"></div>
-<div class="tgchips" id="traitGroupNav" aria-label="Animal groups in this trait"></div>
-<div id="traitGrid"></div>
-<p id="traitNote" style="color:#93b0a1;font-size:13px;margin:22px 0 0"></p>
+<div class="traitcircles" id="traitCircles" aria-label="Animals known for this trait"></div>
+<p style="color:#93b0a1;font-size:13px;margin:26px 0 0;text-align:center">Trait assignments follow published breed purpose and adaptation, not unproven gene claims.</p>
 </div></section>
 
 <section id="compare" data-page="compare"><div class="wrap">
@@ -1192,7 +1232,8 @@ function showStatic(page){
  document.title=page==="home"?"AGRoP — Animal Genomic Resources of Pakistan"
   :PAGES[page].label+" · AGRoP";
  setNav(PAGES[page].nav);
- if(page==="home")runCounters()}
+ if(page==="home")runCounters();
+ if(page==="traits")renderTraits()}
 function showDetail(html){
  $("pageBar").innerHTML=""; $("homeView").classList.add("hidden");
  var d=$("detailView"); d.innerHTML=html; d.classList.remove("hidden")}
@@ -1212,6 +1253,8 @@ function renderRoute(){
  else if(p[0]==="microbe"&&MICRO.filter(function(x){return x.id===p[1]})[0]){renderMicroRecord(p[1]);document.title=MICRO.filter(function(x){return x.id===p[1]})[0].name+" · Microorganisms · AGRoP";setNav("micro")}
  else if(p[0]==="findby"){renderFindBy(p[1],p[2]);document.title=(p[2]?p[2]+" research":p[1]&&FB_FACETS[p[1]]?FB_FACETS[p[1]].label:"Find By")+" · AGRoP";setNav("findby")}
  else if(p[0]==="gene"&&p[1]){renderGenePage(p[1],p[2],p[3]);document.title=p[1]+" · Genes · AGRoP";setNav("findby")}
+ else if(p[0]==="trait"&&TRAITS.indexOf(p[1])>-1&&(sp=SPECIES.filter(function(x){return x.id===p[2]})[0])){
+  renderTraitGroup(p[1],p[2]);document.title=traitGroupName(sp)+" \u00b7 "+p[1]+" \u00b7 Traits \u00b7 AGRoP";setNav("traits")}
  else if(PAGES[r])showStatic(r);
  else if(p[0]==="group"&&groupInfo(p[1])){renderGroupPage(p[1]);document.title=p[1]+" · AGRoP";setNav("animals")}
  else if(p[0]==="animal"&&(sp=SPECIES.filter(function(x){return x.id===p[1]})[0])){
@@ -1359,56 +1402,51 @@ var MILES=[
 var MILE_ACT=[["openSpecies('cattle')","Open cattle records"],["openBreed('buffalo','Nili-Ravi')","Open Nili-Ravi"],["openBreed('camel','Marecha')","Open Marecha"],["openSpecies('buffalo')","Open buffalo records"],["openBreed('goat','Beetal')","Open Beetal"],["openBreed('dolphin','Indus River Dolphin')","Open the dolphin record"],["openBreed('leopard','Snow Leopard — Pakistan')","Open the snow leopard record"],["openBreed('poultry','Aseel')","Open Aseel"],["goHome('national')","See Statistics"]];
 $("miles").innerHTML=MILES.map(function(m,i){return '<article class="mile"><span class="yr">'+m[0]+'</span><h3>'+m[1]+'</h3><p>'+m[2]+'</p><div class="acts"><button class="open" onclick="'+MILE_ACT[i][0]+'">'+MILE_ACT[i][1]+' →</button><a href="'+m[3]+'" target="_blank" rel="noopener">'+m[4]+' ↗</a></div></article>'}).join("");
 
-/* traits — records grouped by animal type inside each trait, so cattle,
-   buffalo, goat and camel breeds never arrive as one mixed list */
+/* traits — minimal: trait pills, then one clean row of circular animal
+   icons with the name below. No counts, no Show/Hide; records open on
+   their own page when a circle is clicked. */
 var curTrait="Milk";
 var TRAIT_GROUP_NAME={goat:"Goat",camel:"Camel",poultry:"Chicken",dog:"Dog",cat:"Cat",
  horse:"Horse & Donkey",ducks:"Duck & Waterfowl",otherpoultry:"Turkey, Quail & More",
  farmedfish:"Farmed Fish, Bees & Silkworm",fish:"Wild Fish",birds:"Wild Birds"};
 function traitGroupName(sp){return TRAIT_GROUP_NAME[sp.id]||sp.name}
-function traitGroups(){
+function traitGroups(trait){
  var order={W:0,G:1,M:2,N:3},groups=[];
  SPECIES.forEach(function(sp){
-  var hits=sp.breeds.filter(function(b){return b.traits.indexOf(curTrait)>-1})
+  var hits=sp.breeds.filter(function(b){return b.traits.indexOf(trait||curTrait)>-1})
    .sort(function(a,b){return order[a.st]-order[b.st]||a.name.localeCompare(b.name)});
   if(hits.length)groups.push({sp:sp,hits:hits})});
  return groups}
 function renderTraits(){
  $("traitBtns").innerHTML=TRAITS.map(function(t){return '<button class="traitbtn'+(t===curTrait?" active":"")+'" onclick="curTrait='+q(t)+';renderTraits()">'+t+'</button>'}).join("");
- var groups=traitGroups(),total=groups.reduce(function(a,g){return a+g.hits.length},0);
- $("traitGroupNav").innerHTML=groups.map(function(g){
-  return '<button class="tgchip" onclick="traitGroupJump('+q("tg-"+g.sp.id)+')">'+traitGroupName(g.sp)
-  +'<span class="n">'+g.hits.length+'</span></button>'}).join("");
- $("traitGrid").innerHTML=groups.map(function(g){
+ $("traitCircles").innerHTML=traitGroups().map(function(g){
   var name=traitGroupName(g.sp);
-  return '<div class="traitgroup" id="tg-'+g.sp.id+'">'
-  +'<div class="tghead"><img src="'+g.sp.img+'" alt=""'+posStyle(g.sp.img)+' loading="lazy" decoding="async">'
-  +'<div><h3>'+name+'</h3><span class="sci2">'+g.sp.sci+' · '+g.sp.cat+'</span></div>'
-  +'<span class="tgcount">'+g.hits.length+(g.hits.length===1?" record":" records")+'</span>'
-  +'<button class="tgtoggle" aria-expanded="true" aria-controls="tgbody-'+g.sp.id+'" onclick="traitGroupToggle(this,'+q("tgbody-"+g.sp.id)+')">'
-  +'<span class="tglab">Hide</span><span class="chev" aria-hidden="true">▾</span></button></div>'
-  +'<div class="traitgrid" id="tgbody-'+g.sp.id+'">'
-  +g.hits.map(function(b){
-    return '<button class="tcard" onclick="openBreed('+q(g.sp.id)+','+q(b.name)+')"><img src="'+g.sp.img+'" alt=""'+posStyle(g.sp.img)+' loading="lazy" decoding="async"><span><b>'+b.name+'</b><small>'+b.region+' · '+b.purpose+'</small><span class="g">'+ST[b.st]+'</span></span></button>'}).join("")
-  +'</div></div>'}).join("");
- $("traitNote").innerHTML=total+" records in the portal are known for "+curTrait.toLowerCase()
-  +", grouped by animal — "+groups.map(function(g){return traitGroupName(g.sp)+" "+g.hits.length}).join(" · ")
-  +". Trait assignments follow published breed purpose and adaptation, not unproven gene claims.";
+  return '<button class="tcircle" onclick="openTraitGroup('+q(g.sp.id)+')" aria-label="'+esc(name)+' — '+esc(curTrait)+' records">'
+  +'<span class="ring"><img src="'+g.sp.img+'" alt=""'+posStyle(g.sp.img)+' loading="lazy" decoding="async"></span>'
+  +'<b>'+esc(name)+'</b></button>'}).join("");
 }
 renderTraits();
 function traitJump(t){curTrait=t;renderTraits();goHome("traits")}
-function traitGroupJump(id){
- var el=$(id); if(!el)return;
- var nav=$("topNav"),off=nav?nav.offsetHeight+10:0;
- var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-off),
-  behavior:reduced?"auto":"smooth"})}
-function traitGroupToggle(btn,bodyId){
- var body=$(bodyId); if(!body)return;
- var open=btn.getAttribute("aria-expanded")==="true";
- btn.setAttribute("aria-expanded",open?"false":"true");
- btn.querySelector(".tglab").textContent=open?"Show":"Hide";
- body.classList.toggle("hidden",open)}
+function openTraitGroup(id){navTo("trait/"+encodeURIComponent(curTrait)+"/"+encodeURIComponent(id))}
+function renderTraitGroup(trait,id){
+ var sp=SPECIES.filter(function(x){return x.id===id})[0]; if(!sp)return;
+ curTrait=trait;
+ var g=traitGroups(trait).filter(function(x){return x.sp.id===id})[0];
+ var hits=g?g.hits:[],name=traitGroupName(sp);
+ showDetail('<div class="wrap">'
+ +pageTop("traits",crumbHome()+' \u203a <button onclick="navTo(\'traits\')">Traits</button> \u203a <b>'+esc(trait)+' \u00b7 '+esc(name)+'</b>')
+ +'<div class="tghero"><img src="'+sp.img+'" alt="'+esc(name)+'"'+posStyle(sp.img)+'>'
+ +'<div><div class="kicker">Trait Explorer \u00b7 '+esc(trait)+'</div><h1>'+esc(name)+'</h1>'
+ +'<p class="tgcountline">'+hits.length+(hits.length===1?" record":" records")+' known for '+esc(trait.toLowerCase())+' \u00b7 '+esc(sp.sci)+'</p></div></div>'
+ +'<section style="padding:6px 0 84px">'
+ +hits.map(function(b){
+   return '<button class="breedrow" onclick="openBreed('+q(sp.id)+','+q(b.name)+')"><img loading="lazy" decoding="async" src="'+sp.img+'" alt=""'+posStyle(sp.img)+'>'
+   +'<span><h3>'+esc(b.name)+'</h3><small>'+esc(b.region)+' \u00b7 '+esc(b.purpose)+'</small></span>'
+   +'<span class="hideS">'+badge(b)+'</span>'
+   +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'+esc(b.pop||"Population not published")+'</b><br><small>'+esc(b.popNote||b.traits.join(" \u00b7 "))+'</small></span>'
+   +'<span class="arrow">\u2192</span></button>'}).join("")
+ +'</section></div>');
+}
 
 /* compare */
 var breedOptions=allBreeds().map(function(x,i){return '<option value="'+i+'">'+x.b.name+' — '+x.sp.name+'</option>'}).join("");
