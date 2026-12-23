@@ -777,7 +777,7 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 <button class="dircard" onclick="navTo('statistics')"><span class="num">01 · STATISTICS</span><h3>Pakistan in numbers</h3><p>Animals, microorganisms and plants — census and production figures beside the research coverage of each group.</p><span class="go">Open Statistics →</span></button>
 <button class="dircard" onclick="navTo('genomics')"><span class="num">02 · GENOMICS</span><h3>The studies behind it</h3><p>Eleven cattle genomes, the Pasteurella and anthrax genome studies, wheat GWAS — milestones for all three groups, with citations.</p><span class="go">Open Genomics →</span></button>
 <button class="dircard" onclick="navTo('traits')"><span class="num">03 · TRAITS</span><h3>Start from the trait</h3><p>Milk in the heat, vaccine targets, drought-tolerant crops — find the animal, microbe or plant known for what you need.</p><span class="go">Open Trait Explorer →</span></button>
-<button class="dircard" onclick="navTo('compare')"><span class="num">04 · COMPARE</span><h3>Side by side, place by place</h3><p>Compare any two records before a breeding or research decision, or browse the archive region by region.</p><span class="go">Open Compare &amp; Regions →</span></button>
+<button class="dircard" onclick="navTo('compare')"><span class="num">04 · COMPARE</span><h3>Side by side, place by place</h3><p>Compare any two records — animals, microorganisms or plants — before a breeding or research decision, or browse the archive region by region.</p><span class="go">Open Compare &amp; Regions →</span></button>
 </div>
 </div></section>
 
@@ -836,8 +836,9 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 </div></section>
 
 <section id="compare" data-page="compare"><div class="wrap">
-<div class="sec-head"><div><div class="kicker">Compare · Regions</div><h2>Side by side, and place by place.</h2></div>
-<p>Compare any two real records before a breeding or research decision, or browse the archive by the regions of Pakistan.</p></div>
+<div class="tribar" data-tribar="compare" aria-label="Compare group"></div>
+<div class="sec-head"><div><div class="kicker">Compare · Animals · Regions</div><h2>Side by side, and place by place.</h2></div>
+<p>Compare any two breeds before a breeding or research decision, or browse the archive by the regions of Pakistan. Microorganisms and plants compare the same way — switch group above.</p></div>
 <div class="twocol">
 <div class="panel"><h3 class="t" style="margin-bottom:18px">Compare breeds</h3>
 <div class="vs"><select class="sel" id="cmpA" aria-label="First breed"></select><span class="vscircle">vs</span><select class="sel" id="cmpB" aria-label="Second breed"></select></div>
@@ -1230,7 +1231,7 @@ var PAGES={
  statistics:{label:"Statistics",nav:"statistics"},
  genomics:{label:"Genomics",nav:"genomics"},
  traits:{label:"Trait Explorer",nav:"traits"},
- compare:{label:"Compare & Regions",nav:"compare"}};
+ compare:{label:"Compare",nav:"compare"}};
 var curRoute=null,routeStack=[],scrollMem={},pendingFresh=false,pendingAnchor=null;
 if(history.scrollRestoration)history.scrollRestoration='manual';
 function closeMenus(){
@@ -1275,7 +1276,7 @@ function showStatic(page){
  $("detailView").classList.add("hidden"); $("homeView").classList.remove("hidden");
  Array.prototype.forEach.call($("homeView").children,function(el){
   el.classList.toggle("hidden",el.getAttribute("data-page")!==page)});
- var tri=(page==="statistics"||page==="genomics"||page==="traits");
+ var tri=(page==="statistics"||page==="genomics"||page==="traits"||page==="compare");
  $("pageBar").innerHTML=page==="home"?""
   :pageTop("home",crumbHome()+' › '+(tri?'<button onclick="navTo(\''+page+'\')">'+esc(page==="traits"?"Traits":PAGES[page].label)+'</button> › <b>Animals</b>':'<b>'+esc(PAGES[page].label)+'</b>'));
  document.title=page==="home"?"AGRoP — Animal Genomic Resources of Pakistan"
@@ -1305,9 +1306,9 @@ function renderRoute(){
  else if(p[0]==="plant"&&PLANTS.filter(function(x){return x.id===p[1]})[0]){renderPlantRecord(p[1]);document.title=PLANTS.filter(function(x){return x.id===p[1]})[0].name+" · Plants · AGRoP";setNav("plants")}
  else if(p[0]==="findby"){renderFindByRoute(p[1],p[2],p[3]);setNav("findby")}
  else if(p[0]==="gene"&&p[1]){renderGenePage(p[1],p[2],p[3]);document.title=p[1]+" · Genes · AGRoP";setNav("findby")}
- else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&!p[1]){renderTriHome(p[0]);setNav(p[0])}
- else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&p[1]==="animals"){showStatic(p[0])}
- else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits")&&(p[1]==="microorganisms"||p[1]==="plants")&&!p[2]){renderTriGroup(p[0],p[1]);setNav(p[0])}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits"||p[0]==="compare")&&!p[1]){renderTriHome(p[0]);setNav(p[0])}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits"||p[0]==="compare")&&p[1]==="animals"){showStatic(p[0])}
+ else if((p[0]==="statistics"||p[0]==="genomics"||p[0]==="traits"||p[0]==="compare")&&(p[1]==="microorganisms"||p[1]==="plants")&&!p[2]){renderTriGroup(p[0],p[1]);setNav(p[0])}
  else if(p[0]==="traits"&&(p[1]==="microorganisms"||p[1]==="plants")&&p[2]&&p[3]){renderTriTraitRecords(p[1],p[2],p[3]);setNav("traits")}
  else if(p[0]==="trait"&&TRAITS.indexOf(p[1])>-1&&(sp=SPECIES.filter(function(x){return x.id===p[2]})[0])){
   renderTraitGroup(p[1],p[2]);document.title=traitGroupName(sp)+" \u00b7 "+p[1]+" \u00b7 Traits \u00b7 AGRoP";setNav("traits")}
@@ -2387,8 +2388,8 @@ function renderFindByHome(){
  +'</div></section>');
 }
 
-/* ================= Statistics / Genomics / Traits — three groups =================
-   Each of the three pages now opens with the same three groups as Find By:
+/* ================= Statistics / Genomics / Traits / Compare — three groups =================
+   Each of the four pages now opens with the same three groups as Find By:
    Animals, Microorganisms and Plants. The Animals views are the original
    pages (PBS census, documented milestones, minimal trait circles); the
    Microorganisms and Plants views are built here from the same portal
@@ -2413,7 +2414,13 @@ var TRI_PAGES={
   intro:"Which animals give milk in the heat, which microbes can be vaccinated against, which plants tolerate drought and salt? Pick a group, then a trait, then a circle. Choose a group to begin.",
   cards:{animals:"Milk, meat, eggs, wool, draught power, heat, mountains and conservation — the breeds known for each.",
    microorganisms:"Disease and virulence, zoonotic risk, vaccine targets, drug resistance, transmission and genome sequencing.",
-   plants:"Yield, drought and heat, salt tolerance, disease resistance, quality and nutrition, fibre and timber."}}};
+   plants:"Yield, drought and heat, salt tolerance, disease resistance, quality and nutrition, fibre and timber."}},
+ compare:{label:"Compare",eyebrow:"Compare · Regions",
+  h1:'Side by side, <em>and place by place.</em>',
+  intro:"The same three groups as the rest of AGRoP. Compare any two records — breeds, microorganisms or plants — before a breeding or research decision, or browse each archive by the regions of Pakistan. Choose a group to begin.",
+  cards:{animals:"Compare any two breeds — region, purpose, population and genetics — or browse breeds by their home region, Punjab to Gilgit-Baltistan.",
+   microorganisms:"Compare any two of the 66 records — category, host group, hosts, disease, genes and NCBI papers — or browse the research province by province.",
+   plants:"Compare any two of the 59 records — category, use, region, genes and NCBI papers, wheat against basmati rice to start — or browse the research province by province."}}};
 function triMeta(group){
  var G=FB_GROUPS[group],authors={};
  G.records.forEach(function(r){r.authors.forEach(function(a){authors[a]=1})});
@@ -2476,7 +2483,109 @@ function renderTriGroup(page,group){
  document.title=TRI_PAGES[page].label+" · "+FB_GROUPS[group].label+" · AGRoP";
  if(page==="statistics")renderTriStats(group);
  else if(page==="genomics")renderTriGenomics(group);
+ else if(page==="compare")renderCompareGroup(group);
  else renderTriTraits(group)}
+
+/* ---------- Compare: Microorganisms & Plants ----------
+   Same layout as the Animals compare page: two records side by side on
+   the left, the archive by region on the right. Every field comes from
+   the portal records themselves; the region view groups the NCBI index
+   by the province stated on each paper, exactly as Find By does. */
+var cmpState={microorganisms:{a:"fmdv",b:"cotton-leaf-curl-virus",region:""},
+ plants:{a:"wheat",b:"rice-basmati",region:""}};
+function cmpRec(group,id){
+ return triList(group).filter(function(r){return r.id===id})[0]||triList(group)[0]}
+function cmpOptions(group,sel){
+ var list=triList(group),groups={},order=[];
+ list.forEach(function(r){
+  var g=group==="microorganisms"?r.cat+" · "+r.host+" hosts":r.cat;
+  if(!groups[g]){groups[g]=[];order.push(g)}
+  groups[g].push(r)});
+ return order.map(function(g){
+  return '<optgroup label="'+escA(g)+'">'+groups[g].map(function(r){
+   return '<option value="'+escA(r.id)+'"'+(r.id===sel?" selected":"")+">"+esc(r.name)+"</option>"}).join("")+"</optgroup>"}).join("")}
+function cmpPapers(r){
+ var n=(r.ncbi||[]).length;
+ if(!n)return '<span style="color:var(--faint)">No NCBI paper indexed yet</span>';
+ var latest=Math.max.apply(null,r.ncbi.map(function(p){return p.year||0}));
+ return "<b style='color:var(--green)'>"+n+(n===1?" paper":" papers")+"</b>"
+  +(latest?"<br><small style='color:var(--faint)'>Latest "+latest+"</small>":"")}
+function cmpGenes(r){
+ if(!r.genes||!r.genes.length)return '<span style="color:var(--faint)">None named yet</span>';
+ return '<span class="genechips">'+r.genes.map(function(g){
+  return '<span class="genechip">'+esc(g)+"</span>"}).join("")+"</span>"}
+function cmpTable(group){
+ var A=cmpRec(group,cmpState[group].a),C=cmpRec(group,cmpState[group].b);
+ function row(l,f){return "<tr><td>"+l+"</td><td>"+f(A)+"</td><td>"+f(C)+"</td></tr>"}
+ var head='<table class="cmp"><tr><th></th><th>'+esc(A.name)+"</th><th>"+esc(C.name)+"</th></tr>"
+  +row("Scientific name",function(r){return "<em>"+esc(r.sci)+"</em>"});
+ if(group==="microorganisms"){
+  head+=row("Category",function(r){return esc(r.cat)})
+   +row("Host group",function(r){return esc(r.host)})
+   +row("Hosts",function(r){return esc(r.hosts)})
+   +row("Disease / role",function(r){return esc(r.disease)});
+ }else{
+  head+=row("Category",function(r){return esc(r.cat)})
+   +row("Use",function(r){return esc(r.use)})
+   +row("Region",function(r){return esc(r.region)});
+ }
+ head+=row("In Pakistan",function(r){return esc(r.pakistan)})
+  +row("Genes / markers",cmpGenes)
+  +row("NCBI research",cmpPapers)+"</table>"
+  +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:20px">'
+  +'<button class="btn ghost" onclick="'+triOpenRec(group,A.id)+'">Open '+esc(A.name)+"</button>"
+  +'<button class="btn ghost" onclick="'+triOpenRec(group,C.id)+'">Open '+esc(C.name)+"</button></div>";
+ return head}
+function cmpPick(group,side,id){
+ cmpState[group][side]=id;
+ var el=$("cmpTriOut"); if(el)el.innerHTML=cmpTable(group)}
+function cmpProvinces(group){
+ return fbCounts("provinces",FB_GROUPS[group].records)}
+function cmpRegion(group,prov){
+ cmpState[group].region=prov;
+ var btns=$("cmpRegionBtns"),line=$("cmpRegionLine"),out=$("cmpRegionOut");
+ if(!btns)return;
+ var provs=cmpProvinces(group);
+ btns.innerHTML=provs.map(function(p){
+  return '<button class="region'+(p[0]===prov?" active":"")+'" onclick="cmpRegion('+q(group)+","+q(p[0])+')"><b>'+esc(p[0])+"</b><small>"+p[1]+(p[1]===1?" paper":" papers")+"</small></button>"}).join("");
+ var hits={},papers=0;
+ FB_GROUPS[group].records.forEach(function(r){
+  if(r.provinces.indexOf(prov)>-1){papers++;
+   r.species.forEach(function(s){hits[s]=(hits[s]||0)+1})}});
+ var names=Object.keys(hits).sort(function(a,b){return hits[b]-hits[a]||a.localeCompare(b)});
+ var noun=group==="plants"?"plants":"microorganisms";
+ line.innerHTML="<b>"+esc(prov)+"</b> — "+papers+" NCBI "+(papers===1?"paper":"papers")
+  +" on "+names.length+" "+noun+". Tap one to open its record.";
+ out.innerHTML=names.map(function(n){
+  var rec=triList(group).filter(function(r){return r.name===n})[0];
+  if(!rec)return "";
+  return '<button class="pill" onclick="'+triOpenRec(group,rec.id)+'">'+esc(n)
+   +' <span style="color:var(--faint)">· '+esc(rec.cat)+"</span></button>"}).join("")}
+function renderCompareGroup(group){
+ var m=triMeta(group),st=cmpState[group];
+ var provs=cmpProvinces(group);
+ if(!st.region||!provs.some(function(p){return p[0]===st.region}))
+  st.region=provs.length?provs[0][0]:"";
+ var isMicro=group==="microorganisms";
+ showDetail('<section style="padding-top:0"><div class="wrap">'
+ +pageTop("compare",triCrumb("compare",group))
+ +triHero("compare",group,
+   isMicro?'Any two microbes, <em>side by side.</em>':'Any two plants, <em>side by side.</em>',
+   isMicro?"Pick any two of the "+m.portal+" records — animal-host or plant-host — and compare category, hosts, disease, genes and the NCBI research behind each. Or browse the research province by province."
+    :"Pick any two of the "+m.portal+" records and compare category, use, region, genes and the NCBI research behind each. Or browse the research province by province.",
+   [[m.portal,"Portal records"],[m.cats.length,"Categories"],[m.ncbi,"NCBI papers"],[m.authors,"Authors"]])
+ +'<div class="twocol">'
+ +'<div class="panel"><h3 class="t" style="margin-bottom:18px">Compare '+(isMicro?"microorganisms":"plants")+"</h3>"
+ +'<div class="vs"><select class="sel" aria-label="First '+(isMicro?"microorganism":"plant")+'" onchange="cmpPick('+q(group)+",\'a\',this.value)\">"+cmpOptions(group,st.a)+"</select>"
+ +'<span class="vscircle">vs</span>'
+ +'<select class="sel" aria-label="Second '+(isMicro?"microorganism":"plant")+'" onchange="cmpPick('+q(group)+",\'b\',this.value)\">"+cmpOptions(group,st.b)+"</select></div>"
+ +'<div id="cmpTriOut">'+cmpTable(group)+"</div></div>"
+ +'<div class="panel"><h3 class="t" style="margin-bottom:18px">Research by region</h3>'
+ +'<div class="regionbtns" id="cmpRegionBtns"></div>'
+ +'<p class="countline" id="cmpRegionLine"></p><div class="pillrow" id="cmpRegionOut"></div>'
+ +'<p class="srcnote">Province is taken from the author affiliation or sample origin stated on each NCBI record, as in Find By — it shows where the research comes from, not the full range of the '+(isMicro?"microorganism":"plant")+". Papers with no Pakistani affiliation stated are not placed in a province.</p></div>"
+ +"</div></div></section>");
+ cmpRegion(group,st.region)}
 
 /* ---------- Statistics: Microorganisms & Plants ---------- */
 function triStatsContext(group){
