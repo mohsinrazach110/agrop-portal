@@ -12,7 +12,7 @@
 <link rel="icon" href="assets/agrop-icon.png"><link rel="apple-touch-icon" href="assets/agrop-icon.png">
 <title>AGRoP — Animal Genomic Resources of Pakistan</title>
 <link rel="preload" as="image" href="assets/markhor.jpg" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
  --green:#0b3d2e;--green2:#10513c;--teal:#147a68;--gold:#c2a13a;--gold2:#e3c86e;
@@ -179,7 +179,14 @@ section{padding:80px 0}
 .card:hover .ph img{transform:scale(1.04)}
 .catbadge{position:absolute;top:13px;left:13px;background:rgba(9,48,36,.9);color:#e9f1ec;padding:5px 11px;border-radius:99px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
 .card .bd{padding:21px 22px 22px;flex:1;display:flex;flex-direction:column}
-.card h3{font-size:23px;font-weight:600;color:var(--green)} .sci{font-style:italic;color:var(--faint);font-size:13px;margin:3px 0 10px;font-family:"Source Serif 4",serif}
+.card h3{font-size:23px;font-weight:600;color:var(--green)}
+/* Urdu name beside/under English animal & bird headings — soft, secondary */
+.urdu{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-weight:400;color:#7d8f83;letter-spacing:0;unicode-bidi:isolate}
+h1 .urdu{display:block;font-size:.42em;line-height:1.95;margin-top:0;color:#82958a;text-align:left}
+h3 .urdu,.result .urdu,th .urdu,.fbsp .urdu,.otherg .urdu{font-size:.74em;line-height:1.8;margin-inline-start:.5em}
+.circle .urdu,.tcircle .urdu{display:block;font-size:14px;line-height:1.95;margin-top:0;text-align:center}
+.tcircle .urdu{color:#b9cec1}
+.mainphoto .caption .urdu{color:#cdbd8a;font-size:.92em;margin-inline-start:.5em;line-height:1.8} .sci{font-style:italic;color:var(--faint);font-size:13px;margin:3px 0 10px;font-family:"Source Serif 4",serif}
 .card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0 0 16px}
 .poprow{display:flex;justify-content:space-between;gap:12px;background:var(--sand);border:1px solid var(--line2);border-radius:11px;padding:10px 13px;margin-bottom:15px;font-size:12.5px}
 .poprow b{color:var(--green);font-size:14px}.poprow span{color:var(--faint);text-align:right;line-height:1.4}
@@ -1054,7 +1061,7 @@ fieldset.field{border:0;margin:0;padding:0}
 <p class="heronote rv rv4"><span>◆</span><span><b>Every figure is sourced.</b> PBS Agricultural Census 2024, Pakistan Economic Survey 2025–26, IUCN and peer-reviewed genomics papers. Last updated 23 December 2026.</span></p>
 </div>
 <div class="collage rv rv2" id="collage">
-<button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor</b>Capra falconeri · National animal<br>IUCN Near Threatened<i>Open markhor records →</i></span></button>
+<button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor<span class="urdu" lang="ur" dir="rtl">مارخور</span></b>Capra falconeri · National animal<br>IUCN Near Threatened<i>Open markhor records →</i></span></button>
 <button class="orbit o1" onclick="openSpecies('cattle')" aria-label="Open the Cattle records"><img src="assets/cattle.jpg" alt="Sahiwal cattle" decoding="async"></button>
 <button class="orbit o2" onclick="openSpecies('leopard')" aria-label="Open the Snow Leopard records"><img src="assets/leopard.jpg" alt="Snow leopard" decoding="async"></button>
 <button class="orbit o3" onclick="openSpecies('dolphin')" aria-label="Open the Indus River Dolphin record"><img src="assets/dolphin.jpg" alt="Indus river dolphin" decoding="async"></button>
@@ -1477,6 +1484,12 @@ var SPECIES=[
 <script>
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+/* Urdu (lughat/common) names for animal & bird headings only. Breed and
+   place names keep their local name in Urdu script; where no established
+   Urdu name exists the common name is transliterated, never replaced. */
+var URDU={"Livestock": "مال مویشی", "Farming": "فارمی جانور", "Wildlife": "جنگلی حیات", "Birds": "پرندے", "Companion": "پالتو جانور", "Cattle": "گائے", "Buffalo": "بھینس", "Sheep": "بھیڑ", "Goats": "بکریاں", "Camels": "اونٹ", "Horses & Donkeys": "گھوڑے اور گدھے", "Chickens": "مرغیاں", "Markhor": "مارخور", "Snow Leopard": "برفانی تیندوا", "Bears": "ریچھ", "Urial & Ibex": "اڑیال اور پہاڑی بکرا", "Gazelles & Antelope": "ہرن اور غزال", "Indian Pangolin": "ہندوستانی پینگولین", "Indus River Dolphin": "بھولن", "Reptiles & Amphibians": "رینگنے والے اور جل تھلیے", "Wild Birds": "جنگلی پرندے", "Dogs": "کتے", "Cats": "بلیاں", "Ducks & Waterfowl": "بطخیں اور آبی پرندے", "Turkey, Quail & More": "فیل مرغ، بٹیر وغیرہ", "Monkeys & Langurs": "بندر اور لنگور", "Wild Mammals": "جنگلی ممالیہ", "Wild Fish": "جنگلی مچھلیاں", "Farmed Fish, Bees & Silkworm": "فارمی مچھلی، شہد کی مکھیاں اور ریشم کا کیڑا", "Goat": "بکری", "Camel": "اونٹ", "Chicken": "مرغی", "Dog": "کتا", "Cat": "بلی", "Horse": "گھوڑا", "Donkey": "گدھا", "Horse & Donkey": "گھوڑا اور گدھا", "Duck & Waterfowl": "بطخ اور آبی پرندے", "Leopard": "تیندوا", "Wolf": "بھیڑیا", "Rohu (Fish)": "روہو مچھلی", "Sahiwal": "ساہیوال", "Red Sindhi": "سرخ سندھی", "Cholistani": "چولستانی", "Tharparkar (Thari)": "تھرپارکر (تھری)", "Dhanni": "دھنی", "Bhagnari": "بھاگناڑی", "Achai": "اچائی", "Lohani": "لوہانی", "Dajal": "داجل", "Gabrali": "گبرالی", "Haryana (Hissar)": "ہریانہ (حصار)", "Rojhan": "روجھان", "Kankrej (Kankraj)": "کانکریج (کانکراج)", "Nili-Ravi": "نیلی راوی", "Kundi": "کنڈی", "Azi-Kheli": "آزی خیلی", "Nili": "نیلی", "Ravi": "راوی", "Lohi": "لوہی", "Kajli": "کجلی", "Thalli": "تھلی", "Buchi": "بوچی", "Sipli": "سیپلی", "Cholistani Sheep": "چولستانی بھیڑ", "Salt Range (Latti)": "کوہستانِ نمک (لٹی)", "Damani": "دامانی", "Kaghani": "کاغانی", "Balkhi": "بلخی", "Tirahi": "تیراہی", "Waziri Sheep": "وزیری بھیڑ", "Balochi": "بلوچی", "Bibrik": "ببرک", "Rakhshani": "رخشانی", "Harnai": "ہرنائی", "Kachhi Sheep": "کاچھی بھیڑ", "Hissardale": "حصاردیل", "Baltistani Sheep": "بلتستانی بھیڑ", "Poonchi": "پونچھی", "Beetal": "بیتل", "Kamori": "کاموری", "Barbari": "بربری", "Dera Din Panah": "ڈیرہ دین پناہ", "Nachi": "ناچی", "Teddy": "ٹیڈی", "Pahari (Kajli Goat)": "پہاڑی (کجلی بکری)", "Pateri": "پٹیری", "Damani Goat": "دامانی بکری", "Jattan": "جٹن", "Kaghani Goat": "کاغانی بکری", "Lehri": "لہڑی", "Khurasani": "خراسانی", "Chappar (Kohistani)": "چھپر (کوہستانی)", "Tapri": "ٹپری", "Baltistani Goat": "بلتستانی بکری", "Rajanpuri": "راجن پوری", "Marecha": "ماریچا", "Lassi": "لاسی", "Barela (Brela)": "بریلا", "Campbelpuri": "کیمبل پوری", "Kharai": "کھارائی", "Thari (Dhatti)": "تھری (دھٹی)", "Sakrai": "سکرائی", "Kachhi Camel": "کاچھی اونٹ", "Makrani": "مکرانی", "Brahvi": "براہوی", "Ghulmani": "غلمانی", "Pak Bactrian": "پاکستانی دو کوہانی اونٹ", "Baluchi": "بلوچی گھوڑا", "Morna": "مورنا", "Shiean (Siaen)": "شیان (سیان)", "Kakka Baralanwala": "کاکا برالاں والا", "Hirzai": "حرزائی", "Unmol": "انمول", "Waziri Horse": "وزیری گھوڑا", "Makra": "مکڑا", "Donkey (local)": "گدھا (مقامی)", "Mule": "خچر", "Aseel": "اصیل", "Desi Chicken": "دیسی مرغی", "Naked Neck": "ننگی گردن والی مرغی", "Fayoumi (Misri)": "فیومی (مصری)", "Lyallpur Silver Black": "لائل پور سلور بلیک", "UniGold": "یونی گولڈ", "Mini Red": "منی ریڈ", "Flare-horned Markhor": "پھیلے سینگوں والا مارخور", "Kashmir Markhor": "کشمیری مارخور", "Sulaiman Markhor": "سلیمانی مارخور", "Snow Leopard — Pakistan": "برفانی تیندوا — پاکستان", "Common Leopard": "عام تیندوا", "Himalayan Brown Bear": "ہمالیائی بھورا ریچھ", "Himalayan Black Bear": "ہمالیائی کالا ریچھ", "Balochistan Black Bear": "بلوچستانی کالا ریچھ", "Punjab Urial": "پنجاب اڑیال", "Afghan / Balochistan Urial": "افغانی / بلوچستانی اڑیال", "Sindh Ibex": "سندھی پہاڑی بکرا", "Blue Sheep (Bharal)": "نیلی بھیڑ (بھڑل)", "Chinkara": "چنکارا", "Blackbuck": "کالا ہرن", "Striped Hyena": "دھاری دار لگڑبگھا", "Indian Pangolin — Potohar": "ہندوستانی پینگولین — پوٹھوہار", "Mugger Crocodile": "مگرمچھ", "Gharial": "گھڑیال", "Green Turtle": "سبز کچھوا", "Indian Softshell Turtle": "ہندوستانی نرم خول والا کچھوا", "Black Pond Turtle": "کالا تالابی کچھوا", "Indian Star Tortoise": "ہندوستانی ستارہ کچھوا", "Indian Cobra": "ہندوستانی ناگ", "Russell's Viper": "رسلز افعی", "Saw-scaled Viper": "آری نما چھلکوں والا افعی", "Indian Python": "ہندوستانی ازدہا", "Yellow Monitor": "پیلی گوہ", "Indus Valley Bullfrog": "وادیٔ سندھ کا بڑا مینڈک", "Common / Indus Toad": "عام ٹوڈ", "Himalayan Monal": "ہمالیائی منال", "Western Tragopan": "مغربی ٹریگوپان", "White-headed Duck": "سفید سر والی بطخ", "Cheer Pheasant": "چیر تیتر", "Koklass Pheasant": "کوکلاس تیتر", "Chukar Partridge": "چکور", "Grey Francolin": "بھورا تیتر", "Black Francolin": "کالا تیتر", "Houbara Bustard": "تلور", "Sarus Crane": "سارس", "Greater Flamingo": "بڑا فلیمنگو", "Dalmatian Pelican": "ڈالمیشیائی حواصل", "White-rumped Vulture": "سفید پشت والا گدھ", "Egyptian Vulture": "مصری گدھ", "Steppe Eagle": "میدانی عقاب", "Shaheen Falcon": "شاہین", "Indian Peafowl (wild)": "مور (جنگلی)", "Rose-ringed Parakeet": "گلابی حلقے والا طوطا", "Common Myna": "عام مینا", "House Crow": "گھریلو کوا", "Barn Owl": "گودام کا الو", "Sind Sparrow": "سندھی چڑیا", "Marbled Teal": "سنگ مرمر نما چھوٹی بطخ", "Mallard & Winter Ducks": "میلارڈ اور سرمائی بطخیں", "Greylag Goose (winter)": "خاکستری ہنس (سرمائی)", "Bakharwal": "بکھروال", "Gull Terr": "گل ٹیر", "Free-roaming Dogs": "آوارہ کتے", "Local Domestic Cat": "مقامی پالتو بلی", "Persian (local lines)": "فارسی بلی (مقامی نسل)", "Local Desi Duck": "مقامی دیسی بطخ", "Khaki Campbell": "خاکی کیمبل", "Indian Runner": "انڈین رنر", "Muscovy Duck": "مسکووی بطخ", "White Pekin": "سفید پیکین", "Aylesbury": "ایلزبری", "Domestic Goose": "پالتو ہنس", "Turkey": "فیل مرغ", "Japanese Quail": "جاپانی بٹیر", "Helmeted Guinea Fowl": "خود نما چتکبری مرغی", "Domestic Pigeon": "پالتو کبوتر", "Indian Peafowl (farmed)": "مور (فارمی)", "Ostrich": "شتر مرغ", "Rhesus Macaque (Monkey)": "ریسیس بندر", "Kashmir Grey Langur": "کشمیری خاکستری لنگور", "Central Himalayan Grey Langur": "وسطی ہمالیائی خاکستری لنگور", "Northern Plains Grey Langur": "شمالی میدانی خاکستری لنگور", "Eurasian Lynx": "یوریشیائی سیاہ گوش", "Pallas's Cat": "پلاس کی بلی", "Jungle Cat": "جنگلی بلا", "Caracal": "قراقال", "Fishing Cat": "ماہی خور بلا", "Leopard Cat": "تیندوے جیسی بلی", "Indian Wolf": "ہندوستانی بھیڑیا", "Golden Jackal": "سنہرا گیدڑ", "Bengal Fox": "بنگالی لومڑی", "Red Fox": "سرخ لومڑی", "Smooth-coated Otter": "چکنے بالوں والا اود بلاؤ", "Indian Crested Porcupine": "ہندوستانی کلغی دار خار پشت", "Wild Boar": "جنگلی سور", "Nilgai": "نیل گائے", "Hog Deer": "پاڑھا ہرن", "Barking Deer (Muntjac)": "بھونکنے والا ہرن (منٹجیک)", "Himalayan Musk Deer": "ہمالیائی مشک ہرن", "Himalayan Goral": "ہمالیائی گورال", "Honey Badger (Ratel)": "شہد خور بجّو", "Indian Grey Mongoose": "ہندوستانی خاکستری نیولا", "Indian Flying Fox": "ہندوستانی اڑن لومڑی", "Insect Bats": "کیڑے خور چمگادڑیں", "Himalayan Marmot": "ہمالیائی مارموٹ", "Indian Desert Jird & Rodents": "ہندوستانی صحرائی جرڈ اور کترنے والے جانور", "Golden Mahseer": "سنہری مہاشیر", "Brown Trout": "بھوری ٹراؤٹ", "Rita Catfish": "ریٹا کھگا", "Rainbow Trout": "قوس قزح ٹراؤٹ", "Rohu": "روہو", "Catla": "کتلا", "Common & Grass Carp": "عام اور گھاس کارپ", "Eastern Honeybee": "مشرقی شہد کی مکھی", "Western Honeybee": "مغربی شہد کی مکھی", "Silkworm": "ریشم کا کیڑا"};
+function urdu(name){return URDU[name]||""}
+function urduSpan(name){var u=urdu(name);return u?' <span class="urdu" lang="ur" dir="rtl">'+u+'</span>':""}
 function allBreeds(){var o=[];SPECIES.forEach(function(sp){sp.breeds.forEach(function(b){o.push({sp:sp,b:b})})});return o}
 function studied(sp){return sp.breeds.filter(function(b){return b.st!=="N"}).length}
 function coverage(sp){return Math.round(studied(sp)/sp.breeds.length*100)}
@@ -1701,7 +1714,7 @@ function groupCard(g,wide){
  var n=groupRecords(g.name),types=groupSpecies(g.name).length;
  return '<article class="groupcard'+(wide?" wide":"")+'">'
  +'<button class="groupphoto" onclick="openGroup('+q(g.name)+')" aria-label="Open the '+g.name+' page"><img src="'+g.img+'" alt="'+g.alt+'" style="object-position:'+(g.pos||"50% 50%")+'" loading="lazy" decoding="async"></button>'
- +'<div class="groupbd"><div class="ghead"><div><h3>'+g.name+'</h3>'
+ +'<div class="groupbd"><div class="ghead"><div><h3>'+g.name+urduSpan(g.name)+'</h3>'
  +'<div class="gsub">'+types+(types===1?" animal type":" animal types")+' · '+groupStudied(g.name)+' of '+n+' with published genetics</div></div>'
  +'<div class="gcount"><b>'+n+'</b><span>records</span></div></div>'
  +'<p>'+g.desc+'</p><div class="pillrow">'+groupPills(g.name)+'</div>'
@@ -1712,7 +1725,7 @@ $("groupCards").innerHTML='<div class="groupgrid">'+GROUPS.map(function(g){retur
 /* circles */
 var CIRCLE_IDS=["cattle","buffalo","sheep","goat","camel","poultry","ducks","monkeys","markhor","leopard","birds","dolphin"];
 $("circles").innerHTML=CIRCLE_IDS.map(function(id){var sp=SPECIES.filter(function(s){return s.id===id})[0];
- return '<button class="circle" onclick="openSpecies('+q(sp.id)+')"><span class="ring"><img src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+' loading="lazy" decoding="async"></span><b>'+sp.name+'</b><small>'+sp.breeds.length+' records · '+studied(sp)+' studied</small></button>'}).join("");
+ return '<button class="circle" onclick="openSpecies('+q(sp.id)+')"><span class="ring"><img src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+' loading="lazy" decoding="async"></span><b>'+sp.name+urduSpan(sp.name)+'</b><small>'+sp.breeds.length+' records · '+studied(sp)+' studied</small></button>'}).join("");
 
 /* explorer */
 var curCat="All";
@@ -1727,16 +1740,16 @@ function renderExplorer(){
   if(curCat!=="All"&&sp.cat!==curCat)return false;
   if(st&&!sp.breeds.some(function(b){return ST[b.st]===st}))return false;
   if(!query)return true;
-  var hay=(sp.name+" "+sp.sci+" "+sp.cat+" "+sp.desc+" "+sp.breeds.map(function(b){return b.name+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+b.note}).join(" ")).toLowerCase();
+  var hay=(sp.name+" "+urdu(sp.name)+" "+sp.sci+" "+sp.cat+" "+urdu(sp.cat)+" "+sp.desc+" "+sp.breeds.map(function(b){return b.name+" "+urdu(b.name)+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+b.note}).join(" ")).toLowerCase();
   return query.split(/\s+/).every(function(w){return hay.indexOf(w)>-1})});
  list.sort(function(a,b){return sort==="name"?a.name.localeCompare(b.name):sort==="gap"?coverage(a)-coverage(b):sort==="breeds"?b.breeds.length-a.breeds.length:coverage(b)-coverage(a)});
  var nb=list.reduce(function(a,s){return a+s.breeds.length},0);
  $("countLine").innerHTML=(curCat==="All"?"<b>All groups</b>":"<b>"+curCat+"</b> group")+" — "+list.length+(list.length===1?" animal type":" animal types")+" · "+nb+" breed &amp; population records"+(st?' with at least one <b>'+st+'</b> record':"")+(query?' matching <b>'+esc(query)+'</b>':"");
  $("speciesGrid").innerHTML=list.length?list.map(function(sp){
   var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
-  var match=query?sp.breeds.filter(function(b){return (b.name+" "+b.region+" "+b.traits.join(" ")).toLowerCase().indexOf(query)>-1}):[];
+  var match=query?sp.breeds.filter(function(b){return (b.name+" "+urdu(b.name)+" "+b.region+" "+b.traits.join(" ")).toLowerCase().indexOf(query)>-1}):[];
   return '<button class="card" onclick="openSpecies('+q(sp.id)+')"><span class="ph"><img src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+' loading="lazy" decoding="async"><span class="catbadge">'+sp.cat+'</span></span><span class="bd">'
-  +'<h3>'+sp.name+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
+  +'<h3>'+sp.name+urduSpan(sp.name)+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
   +'<span class="poprow"><b>'+sp.pop+'</b><span>'+sp.popNote+'</span></span>'
   +(match.length?'<p style="color:var(--teal);font-weight:600">Matches: '+match.slice(0,5).map(function(b){return b.name}).join(", ")+'</p>':"")
   +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar"><i style="width:'+coverage(sp)+'%"></i></span>'
@@ -1803,7 +1816,7 @@ function renderTraits(){
   var name=traitGroupName(g.sp);
   return '<button class="tcircle" onclick="openTraitGroup('+q(g.sp.id)+')" aria-label="'+esc(name)+' — '+esc(curTrait)+' records">'
   +'<span class="ring"><img src="'+g.sp.img+'" alt=""'+posStyle(g.sp.img)+' loading="lazy" decoding="async"></span>'
-  +'<b>'+esc(name)+'</b></button>'}).join("");
+  +'<b>'+esc(name)+urduSpan(name)+'</b></button>'}).join("");
 }
 renderTraits();
 function traitJump(t){curTrait=t;renderTraits();navTo("traits/animals")}
@@ -1816,12 +1829,12 @@ function renderTraitGroup(trait,id){
  showDetail('<div class="wrap">'
  +pageTop("traits",crumbHome()+' \u203a <button onclick="navTo(\'traits\')">Traits</button> \u203a <b>'+esc(trait)+' \u00b7 '+esc(name)+'</b>')
  +'<div class="tghero"><img src="'+sp.img+'" alt="'+esc(name)+'"'+posStyle(sp.img)+'>'
- +'<div><div class="kicker">Trait Explorer \u00b7 '+esc(trait)+'</div><h1>'+esc(name)+'</h1>'
+ +'<div><div class="kicker">Trait Explorer \u00b7 '+esc(trait)+'</div><h1>'+esc(name)+urduSpan(name)+'</h1>'
  +'<p class="tgcountline">'+hits.length+(hits.length===1?" record":" records")+' known for '+esc(trait.toLowerCase())+' \u00b7 '+esc(sp.sci)+'</p></div></div>'
  +'<section style="padding:6px 0 84px">'
  +hits.map(function(b){
    return '<button class="breedrow" onclick="openBreed('+q(sp.id)+','+q(b.name)+')"><img loading="lazy" decoding="async" src="'+sp.img+'" alt=""'+posStyle(sp.img)+'>'
-   +'<span><h3>'+esc(b.name)+'</h3><small>'+esc(b.region)+' \u00b7 '+esc(b.purpose)+'</small></span>'
+   +'<span><h3>'+esc(b.name)+urduSpan(b.name)+'</h3><small>'+esc(b.region)+' \u00b7 '+esc(b.purpose)+'</small></span>'
    +'<span class="hideS">'+badge(b)+'</span>'
    +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'+esc(b.pop||"Population not published")+'</b><br><small>'+esc(b.popNote||b.traits.join(" \u00b7 "))+'</small></span>'
    +'<span class="arrow">\u2192</span></button>'}).join("")
@@ -1836,8 +1849,8 @@ $("cmpA").value=idxOf("Sahiwal");$("cmpB").value=idxOf("Nili-Ravi");
 function renderCompare(){
  var A=allBreeds()[+$("cmpA").value],C=allBreeds()[+$("cmpB").value];
  function row(l,f){return "<tr><td>"+l+"</td><td>"+f(A)+"</td><td>"+f(C)+"</td></tr>"}
- $("cmpOut").innerHTML='<table class="cmp"><tr><th></th><th>'+A.b.name+'</th><th>'+C.b.name+'</th></tr>'
- +row("Animal",function(x){return x.sp.name+"<br><small style='color:var(--faint)'>"+x.sp.sci+"</small>"})
+ $("cmpOut").innerHTML='<table class="cmp"><tr><th></th><th>'+A.b.name+urduSpan(A.b.name)+'</th><th>'+C.b.name+urduSpan(C.b.name)+'</th></tr>'
+ +row("Animal",function(x){return x.sp.name+urduSpan(x.sp.name)+"<br><small style='color:var(--faint)'>"+x.sp.sci+"</small>"})
  +row("Region",function(x){return x.b.region})
  +row("Purpose",function(x){return x.b.purpose})
  +row("Population",function(x){return x.b.pop?("<b style='color:var(--green)'>"+x.b.pop+"</b><br><small style='color:var(--faint)'>"+x.b.popNote+"</small>"):"<span style='color:var(--faint)'>Not published</span>"})
@@ -1864,14 +1877,14 @@ function renderSpeciesPage(id){
  var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
  showDetail('<div class="wrap">'+pageTop("group/"+encodeURIComponent(sp.cat),crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <b>'+sp.name+'</b>')
  +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.cat+'</span></div><div>'
- +'<div class="kicker">'+sp.cat+' group</div><h1>'+sp.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+'</div><p class="lede">'+sp.desc+'</p>'
+ +'<div class="kicker">'+sp.cat+' group</div><h1>'+sp.name+urduSpan(sp.name)+'</h1><div class="sci" style="font-size:15px">'+sp.sci+'</div><p class="lede">'+sp.desc+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+sp.pop+'</b><span>Population</span><em>'+sp.popNote+'</em></div><div class="kpi"><b>'+sp.breeds.length+'</b><span>Records</span></div><div class="kpi"><b>'+studied(sp)+'</b><span>With published genetics</span></div><div class="kpi"><b>'+w+'</b><span>Whole-genome data</span></div></div>'
  +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar" style="height:8px"><i style="width:'+coverage(sp)+'%"></i></span>'
  +'<p class="srcnote">Status reflects published evidence found in December 2026. Each record carries its own citation.</p></div></div>'
  +'<section style="padding:6px 0 84px"><div class="sec-head"><div><div class="kicker">Breeds &amp; populations</div><h2>Choose a record to see the evidence.</h2></div></div>'
  +sp.breeds.map(function(b){
    return '<button class="breedrow" onclick="openBreed('+q(sp.id)+','+q(b.name)+')"><img loading="lazy" decoding="async" src="'+sp.img+'" alt=""'+posStyle(sp.img)+'>'
-   +'<span><h3>'+b.name+'</h3><small>'+b.region+' · '+b.purpose+'</small></span>'
+   +'<span><h3>'+b.name+urduSpan(b.name)+'</h3><small>'+b.region+' · '+b.purpose+'</small></span>'
    +'<span class="hideS">'+badge(b)+'</span>'
    +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'+(b.pop||"Population not published")+'</b><br><small>'+(b.popNote||b.traits.join(" · "))+'</small></span>'
    +'<span class="arrow">→</span></button>'}).join("")
@@ -1883,7 +1896,7 @@ function renderBreedPage(id,name){
  var related=allBreeds().filter(function(x){return x.b!==b&&x.b.traits.some(function(t){return b.traits.indexOf(t)>-1})&&x.sp.cat===sp.cat}).slice(0,8);
  showDetail('<div class="wrap">'+pageTop("animal/"+sp.id,crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <button onclick="openSpecies('+q(sp.id)+')">'+sp.name+'</button> › <b>'+b.name+'</b>')
  +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
- +badge(b)+'<h1>'+b.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
+ +badge(b)+'<h1>'+b.name+urduSpan(b.name)+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>'+(b.pop||"Not published")+'</b><span>Population</span><em>'+(b.popNote||"No reliable published figure found")+'</em></div><div class="kpi"><b style="font-size:20px">'+b.purpose+'</b><span>Purpose / status</span><em>'+b.region+'</em></div></div>'
  +geneBlock(sp,b)
  +'<div class="pillrow" style="margin-top:18px">'+b.traits.map(function(t){return '<button class="pill" onclick="traitJump('+q(t)+')">'+t+'</button>'}).join("")+'</div>'
@@ -1915,7 +1928,7 @@ function searchHits(query){
  var raw=query.trim().toLowerCase(); if(!raw)return[];
  var SYN={monkey:"macaque",monkeys:"macaque",bandar:"macaque",batakh:"duck",ducks:"duck",birds:"bird",goats:"goat",camels:"camel",buffaloes:"buffalo",chickens:"chicken",dogs:"dog",cats:"cat",horses:"horse",donkeys:"donkey",snakes:"snake",turtles:"turtle",frogs:"frog",bats:"bat",bees:"bee",cows:"cattle",cow:"cattle",bhains:"buffalo",bakri:"goat",oont:"camel",murghi:"chicken"};
  var toks=[];
- raw.split(/[^a-z0-9]+/).forEach(function(w){if(!w)return;w=SYN[w]||w;if(toks.indexOf(w)<0)toks.push(w)});
+ raw.split(/[^a-z0-9\u0600-\u06FF]+/).forEach(function(w){if(!w)return;w=SYN[w]||w;if(toks.indexOf(w)<0)toks.push(w)});
  if(!toks.length)return[];
  function has(hay){return toks.every(function(w){return hay.indexOf(w)>-1})}
  function score(name,hay){
@@ -1925,10 +1938,10 @@ function searchHits(query){
   return sc}
  var hits=[];
  SPECIES.forEach(function(sp){
-  var shay=(sp.name+" "+sp.sci+" "+sp.cat).toLowerCase();
+  var shay=(sp.name+" "+urdu(sp.name)+" "+sp.sci+" "+sp.cat+" "+urdu(sp.cat)).toLowerCase();
   if(has(shay))hits.push({sp:sp,img:sp.img,act:"openSpecies("+q(sp.id)+")",label:sp.name,sub:sp.cat+" · "+sp.breeds.length+" records · "+sp.pop,sc:score(sp.name,shay)+6});
   sp.breeds.forEach(function(b){
-   var hay=(b.name+" "+sp.name+" "+sp.cat+" "+sp.sci+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+ST[b.st]).toLowerCase();
+   var hay=(b.name+" "+urdu(b.name)+" "+sp.name+" "+urdu(sp.name)+" "+sp.cat+" "+sp.sci+" "+b.region+" "+b.purpose+" "+b.traits.join(" ")+" "+ST[b.st]).toLowerCase();
    if(has(hay))hits.push({sp:sp,b:b,img:sp.img,act:"openBreed("+q(sp.id)+","+q(b.name)+")",label:b.name,sub:sp.name+" · "+b.region+" · "+ST[b.st],sc:score(b.name,hay)})})});
  if(typeof MICRO!=="undefined"){
   MICRO_CATS.forEach(function(c){
@@ -1949,7 +1962,7 @@ $("heroSearch").addEventListener("input",function(){
  var hits=searchHits(this.value),r=$("heroResults");
  if(!this.value.trim()){r.classList.remove("open");return}
  r.innerHTML=hits.length?hits.map(function(h){
-  return '<button class="result" onclick="'+h.act+'"><img loading="lazy" decoding="async" src="'+h.img+'" alt=""'+posStyle(h.img)+'><span><b>'+h.label+'</b><small>'+h.sub+'</small></span></button>'}).join("")
+  return '<button class="result" onclick="'+h.act+'"><img loading="lazy" decoding="async" src="'+h.img+'" alt=""'+posStyle(h.img)+'><span><b>'+h.label+((h.b||h.sp)?urduSpan(h.label):"")+'</b><small>'+h.sub+'</small></span></button>'}).join("")
   :'<div style="padding:19px;color:var(--muted);font-size:14.5px">No record matches yet — try Sahiwal, Kamori, markhor or Sindh.</div>';
  r.classList.add("open")});
 $("heroSearch").addEventListener("keydown",function(e){if(e.key==="Enter")heroGo()});
@@ -1970,7 +1983,7 @@ var GROUP_NOTE={
 function speciesCard(sp){
  var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
  return '<button class="card" onclick="openSpecies('+q(sp.id)+')"><span class="ph"><img src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+' loading="lazy" decoding="async"></span><span class="bd">'
- +'<h3>'+sp.name+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
+ +'<h3>'+sp.name+urduSpan(sp.name)+'</h3><div class="sci">'+sp.sci+'</div><p>'+sp.desc+'</p>'
  +'<span class="poprow"><b>'+sp.pop+'</b><span>'+sp.popNote+'</span></span>'
  +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar"><i style="width:'+coverage(sp)+'%"></i></span>'
  +'<span class="meta"><div><b>'+sp.breeds.length+'</b><span>Records</span></div><div><b>'+w+'</b><span>Whole-genome</span></div><div><b>'+(sp.breeds.length-studied(sp))+'</b><span>No record</span></div></span>'
@@ -1981,7 +1994,7 @@ function renderGroupPage(name){
  var w=types.reduce(function(a,sp){return a+sp.breeds.filter(function(b){return b.st==="W"}).length},0);
  var cols={W:"#147a68",G:"#c2a13a",M:"#7fa8b8",N:"#c98a72"};
  showDetail('<div class="wrap">'+pageTop("home",crumbHome()+' › <b>'+name+'</b>')
- +'<div class="grouphero"><div><div class="kicker">Animal Group</div><h1>'+name+'</h1>'
+ +'<div class="grouphero"><div><div class="kicker">Animal Group</div><h1>'+name+urduSpan(name)+'</h1>'
  +'<p class="lede">'+g.desc+'</p><p class="lede" style="font-size:15px">'+GROUP_NOTE[name]+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+n+'</b><span>Records</span></div>'
  +'<div class="kpi"><b>'+types.length+'</b><span>Animal types</span></div>'
@@ -1997,13 +2010,13 @@ function renderGroupPage(name){
  +'<section style="padding:0 0 64px"><div class="sec-head"><div><div class="kicker">Record Index</div><h2>All '+n+' '+name.toLowerCase()+' records.</h2></div>'
  +'<p>Go straight to any breed or population. The dot is its research status — green whole-genome, gold SNP/GWAS, blue marker studies, clay no genome record found.</p></div>'
  +'<div class="recindex">'+types.map(function(sp){
-    return '<h3>'+sp.name+' · '+sp.breeds.length+'</h3><div class="pillrow">'
+    return '<h3>'+sp.name+urduSpan(sp.name)+' · '+sp.breeds.length+'</h3><div class="pillrow">'
     +sp.breeds.map(function(b){
       return '<button class="pill" onclick="openBreed('+q(sp.id)+','+q(b.name)+')" title="'+ST[b.st]+'"><span class="dot" style="background:'+cols[b.st]+'"></span>'+b.name+'</button>'}).join("")
     +'</div>'}).join("")+'</div></section>'
  +'<section style="padding:0 0 88px"><div class="sec-head"><div><div class="kicker">Keep Exploring</div><h2>The other groups.</h2></div></div>'
  +'<div class="othergroups">'+GROUPS.concat([COMPANION]).filter(function(x){return x.name!==name}).map(function(x){
-    return '<button class="otherg" onclick="openGroup('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+'</b><small>'+groupRecords(x.name)+' records →</small></span></button>'}).join("")
+    return '<button class="otherg" onclick="openGroup('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+urduSpan(x.name)+'</b><small>'+groupRecords(x.name)+' records →</small></span></button>'}).join("")
  +'</div></section></div>')}
 
 
@@ -2411,7 +2424,7 @@ function fbCounts(key,records){
  return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0])})}
 function fbDistinct(key,records){return fbCounts(key,records).length}
 function fbNorm(s){return String(s).toLowerCase().replace(/[-_\/().,&]/g," ").replace(/\s+/g," ").trim()}
-function fbHay(r){return fbNorm([r.title,r.authors.join(" "),r.journal,r.species.join(" "),r.breeds.join(" "),r.genes.join(" "),r.cities.join(" "),r.provinces.join(" "),r.id,r.type,r.year].join(" "))}
+function fbHay(r){return fbNorm([r.title,r.authors.join(" "),r.journal,r.species.join(" "),r.species.map(urdu).join(" "),r.breeds.join(" "),r.breeds.map(urdu).join(" "),r.genes.join(" "),r.cities.join(" "),r.provinces.join(" "),r.id,r.type,r.year].join(" "))}
 function fbCrumb(group,facet,value){
  var c=crumbHome()+' › <button onclick="navTo(\'findby\')">Find By</button>';
  if(group)c+=' › '+(facet?'<button onclick="navTo(\'findby/'+group+'\')">'+FB_GROUPS[group].label+'</button>'
@@ -2430,7 +2443,7 @@ function fbSpeciesCards(group){
   var img=fbSpeciesImg(group,s[0]);
   return '<button class="fbsp" onclick="navTo(\'findby/'+group+'/species/'+encodeURIComponent(s[0])+'\')" aria-label="Open '+escA(s[0])+' research">'
   +(img?'<img src="'+img+'" alt="'+escA(s[0])+'"'+posStyle(img)+' loading="lazy" decoding="async">':'<span class="noimg" aria-hidden="true">'+esc(s[0].charAt(0))+'</span>')
-  +'<span><b>'+esc(s[0])+'</b><small>'+s[1]+(s[1]===1?" record":" records")+'</small></span></button>'}).join("")+'</div>'}
+  +'<span><b>'+esc(s[0])+(group==="animals"?urduSpan(s[0]):"")+'</b><small>'+s[1]+(s[1]===1?" record":" records")+'</small></span></button>'}).join("")+'</div>'}
 function renderFindByRoute(a,b,c){
  if(!a)return renderFindByHome();
  if(FB_GROUPS[a]){
@@ -2447,7 +2460,7 @@ function renderFindBy(group,facet,value){
  if(facet==="species"&&value){
   var img=fbSpeciesImg(group,value),n=G.records.filter(function(r){return r.species.indexOf(value)>-1}).length;
   head='<div class="fbsphead"><div><div class="kicker">Find By · '+G.label+' · By Species</div>'
-  +'<h1 class="serif" style="font-size:clamp(34px,4.4vw,52px);color:var(--green);margin:13px 0 10px">'+esc(value)+' research</h1>'
+  +'<h1 class="serif" style="font-size:clamp(34px,4.4vw,52px);color:var(--green);margin:13px 0 10px">'+esc(value)+' research'+(group==="animals"?urduSpan(value):"")+'</h1>'
   +'<p style="color:var(--muted);margin:0;font-size:15.5px;line-height:1.72;max-width:560px">'+n+' NCBI '+(n===1?"record":"records")+' indexed for '+esc(value)+' — research by Pakistani authors or on Pakistani populations. Search within them, or switch below.</p></div>'
   +(img?'<div class="photo"><img loading="eager" decoding="async" src="'+img+'" alt="'+escA(value)+'"'+posStyle(img)+'></div>':'<div class="noimg" aria-hidden="true">'+esc(value.charAt(0))+'</div>')+'</div>';
  }else{
