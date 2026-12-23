@@ -180,10 +180,13 @@ section{padding:80px 0}
 .catbadge{position:absolute;top:13px;left:13px;background:rgba(9,48,36,.9);color:#e9f1ec;padding:5px 11px;border-radius:99px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
 .card .bd{padding:21px 22px 22px;flex:1;display:flex;flex-direction:column}
 .card h3{font-size:23px;font-weight:600;color:var(--green)}
-/* Urdu name beside/under English animal & bird headings — soft, secondary */
+/* Urdu name beside/under English headings — animals, plants and
+   microorganisms alike; always soft and secondary */
 .urdu{font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;font-weight:400;color:#7d8f83;letter-spacing:0;unicode-bidi:isolate}
 h1 .urdu{display:block;font-size:.42em;line-height:1.95;margin-top:0;color:#82958a;text-align:left}
 h3 .urdu,.result .urdu,th .urdu,.fbsp .urdu,.otherg .urdu{font-size:.74em;line-height:1.8;margin-inline-start:.5em}
+.dropmenu b .urdu,.covrow b .urdu{font-size:.95em;line-height:1.8;margin-inline-start:.45em}
+.fbhero h1 .urdu{color:#a9c2b4}
 .circle .urdu,.tcircle .urdu{display:block;font-size:14px;line-height:1.95;margin-top:0;text-align:center}
 .tcircle .urdu{color:#b9cec1}
 .mainphoto .caption .urdu{color:#cdbd8a;font-size:.92em;margin-inline-start:.5em;line-height:1.8} .sci{font-style:italic;color:var(--faint);font-size:13px;margin:3px 0 10px;font-family:"Source Serif 4",serif}
@@ -1484,10 +1487,13 @@ var SPECIES=[
 <script>
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
-/* Urdu (lughat/common) names for animal & bird headings only. Breed and
-   place names keep their local name in Urdu script; where no established
-   Urdu name exists the common name is transliterated, never replaced. */
-var URDU={"Livestock": "مال مویشی", "Farming": "فارمی جانور", "Wildlife": "جنگلی حیات", "Birds": "پرندے", "Companion": "پالتو جانور", "Cattle": "گائے", "Buffalo": "بھینس", "Sheep": "بھیڑ", "Goats": "بکریاں", "Camels": "اونٹ", "Horses & Donkeys": "گھوڑے اور گدھے", "Chickens": "مرغیاں", "Markhor": "مارخور", "Snow Leopard": "برفانی تیندوا", "Bears": "ریچھ", "Urial & Ibex": "اڑیال اور پہاڑی بکرا", "Gazelles & Antelope": "ہرن اور غزال", "Indian Pangolin": "ہندوستانی پینگولین", "Indus River Dolphin": "بھولن", "Reptiles & Amphibians": "رینگنے والے اور جل تھلیے", "Wild Birds": "جنگلی پرندے", "Dogs": "کتے", "Cats": "بلیاں", "Ducks & Waterfowl": "بطخیں اور آبی پرندے", "Turkey, Quail & More": "فیل مرغ، بٹیر وغیرہ", "Monkeys & Langurs": "بندر اور لنگور", "Wild Mammals": "جنگلی ممالیہ", "Wild Fish": "جنگلی مچھلیاں", "Farmed Fish, Bees & Silkworm": "فارمی مچھلی، شہد کی مکھیاں اور ریشم کا کیڑا", "Goat": "بکری", "Camel": "اونٹ", "Chicken": "مرغی", "Dog": "کتا", "Cat": "بلی", "Horse": "گھوڑا", "Donkey": "گدھا", "Horse & Donkey": "گھوڑا اور گدھا", "Duck & Waterfowl": "بطخ اور آبی پرندے", "Leopard": "تیندوا", "Wolf": "بھیڑیا", "Rohu (Fish)": "روہو مچھلی", "Sahiwal": "ساہیوال", "Red Sindhi": "سرخ سندھی", "Cholistani": "چولستانی", "Tharparkar (Thari)": "تھرپارکر (تھری)", "Dhanni": "دھنی", "Bhagnari": "بھاگناڑی", "Achai": "اچائی", "Lohani": "لوہانی", "Dajal": "داجل", "Gabrali": "گبرالی", "Haryana (Hissar)": "ہریانہ (حصار)", "Rojhan": "روجھان", "Kankrej (Kankraj)": "کانکریج (کانکراج)", "Nili-Ravi": "نیلی راوی", "Kundi": "کنڈی", "Azi-Kheli": "آزی خیلی", "Nili": "نیلی", "Ravi": "راوی", "Lohi": "لوہی", "Kajli": "کجلی", "Thalli": "تھلی", "Buchi": "بوچی", "Sipli": "سیپلی", "Cholistani Sheep": "چولستانی بھیڑ", "Salt Range (Latti)": "کوہستانِ نمک (لٹی)", "Damani": "دامانی", "Kaghani": "کاغانی", "Balkhi": "بلخی", "Tirahi": "تیراہی", "Waziri Sheep": "وزیری بھیڑ", "Balochi": "بلوچی", "Bibrik": "ببرک", "Rakhshani": "رخشانی", "Harnai": "ہرنائی", "Kachhi Sheep": "کاچھی بھیڑ", "Hissardale": "حصاردیل", "Baltistani Sheep": "بلتستانی بھیڑ", "Poonchi": "پونچھی", "Beetal": "بیتل", "Kamori": "کاموری", "Barbari": "بربری", "Dera Din Panah": "ڈیرہ دین پناہ", "Nachi": "ناچی", "Teddy": "ٹیڈی", "Pahari (Kajli Goat)": "پہاڑی (کجلی بکری)", "Pateri": "پٹیری", "Damani Goat": "دامانی بکری", "Jattan": "جٹن", "Kaghani Goat": "کاغانی بکری", "Lehri": "لہڑی", "Khurasani": "خراسانی", "Chappar (Kohistani)": "چھپر (کوہستانی)", "Tapri": "ٹپری", "Baltistani Goat": "بلتستانی بکری", "Rajanpuri": "راجن پوری", "Marecha": "ماریچا", "Lassi": "لاسی", "Barela (Brela)": "بریلا", "Campbelpuri": "کیمبل پوری", "Kharai": "کھارائی", "Thari (Dhatti)": "تھری (دھٹی)", "Sakrai": "سکرائی", "Kachhi Camel": "کاچھی اونٹ", "Makrani": "مکرانی", "Brahvi": "براہوی", "Ghulmani": "غلمانی", "Pak Bactrian": "پاکستانی دو کوہانی اونٹ", "Baluchi": "بلوچی گھوڑا", "Morna": "مورنا", "Shiean (Siaen)": "شیان (سیان)", "Kakka Baralanwala": "کاکا برالاں والا", "Hirzai": "حرزائی", "Unmol": "انمول", "Waziri Horse": "وزیری گھوڑا", "Makra": "مکڑا", "Donkey (local)": "گدھا (مقامی)", "Mule": "خچر", "Aseel": "اصیل", "Desi Chicken": "دیسی مرغی", "Naked Neck": "ننگی گردن والی مرغی", "Fayoumi (Misri)": "فیومی (مصری)", "Lyallpur Silver Black": "لائل پور سلور بلیک", "UniGold": "یونی گولڈ", "Mini Red": "منی ریڈ", "Flare-horned Markhor": "پھیلے سینگوں والا مارخور", "Kashmir Markhor": "کشمیری مارخور", "Sulaiman Markhor": "سلیمانی مارخور", "Snow Leopard — Pakistan": "برفانی تیندوا — پاکستان", "Common Leopard": "عام تیندوا", "Himalayan Brown Bear": "ہمالیائی بھورا ریچھ", "Himalayan Black Bear": "ہمالیائی کالا ریچھ", "Balochistan Black Bear": "بلوچستانی کالا ریچھ", "Punjab Urial": "پنجاب اڑیال", "Afghan / Balochistan Urial": "افغانی / بلوچستانی اڑیال", "Sindh Ibex": "سندھی پہاڑی بکرا", "Blue Sheep (Bharal)": "نیلی بھیڑ (بھڑل)", "Chinkara": "چنکارا", "Blackbuck": "کالا ہرن", "Striped Hyena": "دھاری دار لگڑبگھا", "Indian Pangolin — Potohar": "ہندوستانی پینگولین — پوٹھوہار", "Mugger Crocodile": "مگرمچھ", "Gharial": "گھڑیال", "Green Turtle": "سبز کچھوا", "Indian Softshell Turtle": "ہندوستانی نرم خول والا کچھوا", "Black Pond Turtle": "کالا تالابی کچھوا", "Indian Star Tortoise": "ہندوستانی ستارہ کچھوا", "Indian Cobra": "ہندوستانی ناگ", "Russell's Viper": "رسلز افعی", "Saw-scaled Viper": "آری نما چھلکوں والا افعی", "Indian Python": "ہندوستانی ازدہا", "Yellow Monitor": "پیلی گوہ", "Indus Valley Bullfrog": "وادیٔ سندھ کا بڑا مینڈک", "Common / Indus Toad": "عام ٹوڈ", "Himalayan Monal": "ہمالیائی منال", "Western Tragopan": "مغربی ٹریگوپان", "White-headed Duck": "سفید سر والی بطخ", "Cheer Pheasant": "چیر تیتر", "Koklass Pheasant": "کوکلاس تیتر", "Chukar Partridge": "چکور", "Grey Francolin": "بھورا تیتر", "Black Francolin": "کالا تیتر", "Houbara Bustard": "تلور", "Sarus Crane": "سارس", "Greater Flamingo": "بڑا فلیمنگو", "Dalmatian Pelican": "ڈالمیشیائی حواصل", "White-rumped Vulture": "سفید پشت والا گدھ", "Egyptian Vulture": "مصری گدھ", "Steppe Eagle": "میدانی عقاب", "Shaheen Falcon": "شاہین", "Indian Peafowl (wild)": "مور (جنگلی)", "Rose-ringed Parakeet": "گلابی حلقے والا طوطا", "Common Myna": "عام مینا", "House Crow": "گھریلو کوا", "Barn Owl": "گودام کا الو", "Sind Sparrow": "سندھی چڑیا", "Marbled Teal": "سنگ مرمر نما چھوٹی بطخ", "Mallard & Winter Ducks": "میلارڈ اور سرمائی بطخیں", "Greylag Goose (winter)": "خاکستری ہنس (سرمائی)", "Bakharwal": "بکھروال", "Gull Terr": "گل ٹیر", "Free-roaming Dogs": "آوارہ کتے", "Local Domestic Cat": "مقامی پالتو بلی", "Persian (local lines)": "فارسی بلی (مقامی نسل)", "Local Desi Duck": "مقامی دیسی بطخ", "Khaki Campbell": "خاکی کیمبل", "Indian Runner": "انڈین رنر", "Muscovy Duck": "مسکووی بطخ", "White Pekin": "سفید پیکین", "Aylesbury": "ایلزبری", "Domestic Goose": "پالتو ہنس", "Turkey": "فیل مرغ", "Japanese Quail": "جاپانی بٹیر", "Helmeted Guinea Fowl": "خود نما چتکبری مرغی", "Domestic Pigeon": "پالتو کبوتر", "Indian Peafowl (farmed)": "مور (فارمی)", "Ostrich": "شتر مرغ", "Rhesus Macaque (Monkey)": "ریسیس بندر", "Kashmir Grey Langur": "کشمیری خاکستری لنگور", "Central Himalayan Grey Langur": "وسطی ہمالیائی خاکستری لنگور", "Northern Plains Grey Langur": "شمالی میدانی خاکستری لنگور", "Eurasian Lynx": "یوریشیائی سیاہ گوش", "Pallas's Cat": "پلاس کی بلی", "Jungle Cat": "جنگلی بلا", "Caracal": "قراقال", "Fishing Cat": "ماہی خور بلا", "Leopard Cat": "تیندوے جیسی بلی", "Indian Wolf": "ہندوستانی بھیڑیا", "Golden Jackal": "سنہرا گیدڑ", "Bengal Fox": "بنگالی لومڑی", "Red Fox": "سرخ لومڑی", "Smooth-coated Otter": "چکنے بالوں والا اود بلاؤ", "Indian Crested Porcupine": "ہندوستانی کلغی دار خار پشت", "Wild Boar": "جنگلی سور", "Nilgai": "نیل گائے", "Hog Deer": "پاڑھا ہرن", "Barking Deer (Muntjac)": "بھونکنے والا ہرن (منٹجیک)", "Himalayan Musk Deer": "ہمالیائی مشک ہرن", "Himalayan Goral": "ہمالیائی گورال", "Honey Badger (Ratel)": "شہد خور بجّو", "Indian Grey Mongoose": "ہندوستانی خاکستری نیولا", "Indian Flying Fox": "ہندوستانی اڑن لومڑی", "Insect Bats": "کیڑے خور چمگادڑیں", "Himalayan Marmot": "ہمالیائی مارموٹ", "Indian Desert Jird & Rodents": "ہندوستانی صحرائی جرڈ اور کترنے والے جانور", "Golden Mahseer": "سنہری مہاشیر", "Brown Trout": "بھوری ٹراؤٹ", "Rita Catfish": "ریٹا کھگا", "Rainbow Trout": "قوس قزح ٹراؤٹ", "Rohu": "روہو", "Catla": "کتلا", "Common & Grass Carp": "عام اور گھاس کارپ", "Eastern Honeybee": "مشرقی شہد کی مکھی", "Western Honeybee": "مغربی شہد کی مکھی", "Silkworm": "ریشم کا کیڑا"};
+/* Urdu (lughat/common) names for main headings across all three groups —
+   animals, plants and microorganisms. Breed and place names keep their
+   local name in Urdu script; plants use their genuine Urdu name where one
+   exists (گندم، کپاس، گلاب…); microorganisms use the established Urdu term
+   where one exists (جراثیم، وائرس، طفیلیے، نماتود) and Urdu-script
+   transliteration of the scientific/common name otherwise, never invented. */
+var URDU={"Livestock": "مال مویشی", "Farming": "فارمی جانور", "Wildlife": "جنگلی حیات", "Birds": "پرندے", "Companion": "پالتو جانور", "Cattle": "گائے", "Buffalo": "بھینس", "Sheep": "بھیڑ", "Goats": "بکریاں", "Camels": "اونٹ", "Horses & Donkeys": "گھوڑے اور گدھے", "Chickens": "مرغیاں", "Markhor": "مارخور", "Snow Leopard": "برفانی تیندوا", "Bears": "ریچھ", "Urial & Ibex": "اڑیال اور پہاڑی بکرا", "Gazelles & Antelope": "ہرن اور غزال", "Indian Pangolin": "ہندوستانی پینگولین", "Indus River Dolphin": "بھولن", "Reptiles & Amphibians": "رینگنے والے اور جل تھلیے", "Wild Birds": "جنگلی پرندے", "Dogs": "کتے", "Cats": "بلیاں", "Ducks & Waterfowl": "بطخیں اور آبی پرندے", "Turkey, Quail & More": "فیل مرغ، بٹیر وغیرہ", "Monkeys & Langurs": "بندر اور لنگور", "Wild Mammals": "جنگلی ممالیہ", "Wild Fish": "جنگلی مچھلیاں", "Farmed Fish, Bees & Silkworm": "فارمی مچھلی، شہد کی مکھیاں اور ریشم کا کیڑا", "Goat": "بکری", "Camel": "اونٹ", "Chicken": "مرغی", "Dog": "کتا", "Cat": "بلی", "Horse": "گھوڑا", "Donkey": "گدھا", "Horse & Donkey": "گھوڑا اور گدھا", "Duck & Waterfowl": "بطخ اور آبی پرندے", "Leopard": "تیندوا", "Wolf": "بھیڑیا", "Rohu (Fish)": "روہو مچھلی", "Sahiwal": "ساہیوال", "Red Sindhi": "سرخ سندھی", "Cholistani": "چولستانی", "Tharparkar (Thari)": "تھرپارکر (تھری)", "Dhanni": "دھنی", "Bhagnari": "بھاگناڑی", "Achai": "اچائی", "Lohani": "لوہانی", "Dajal": "داجل", "Gabrali": "گبرالی", "Haryana (Hissar)": "ہریانہ (حصار)", "Rojhan": "روجھان", "Kankrej (Kankraj)": "کانکریج (کانکراج)", "Nili-Ravi": "نیلی راوی", "Kundi": "کنڈی", "Azi-Kheli": "آزی خیلی", "Nili": "نیلی", "Ravi": "راوی", "Lohi": "لوہی", "Kajli": "کجلی", "Thalli": "تھلی", "Buchi": "بوچی", "Sipli": "سیپلی", "Cholistani Sheep": "چولستانی بھیڑ", "Salt Range (Latti)": "کوہستانِ نمک (لٹی)", "Damani": "دامانی", "Kaghani": "کاغانی", "Balkhi": "بلخی", "Tirahi": "تیراہی", "Waziri Sheep": "وزیری بھیڑ", "Balochi": "بلوچی", "Bibrik": "ببرک", "Rakhshani": "رخشانی", "Harnai": "ہرنائی", "Kachhi Sheep": "کاچھی بھیڑ", "Hissardale": "حصاردیل", "Baltistani Sheep": "بلتستانی بھیڑ", "Poonchi": "پونچھی", "Beetal": "بیتل", "Kamori": "کاموری", "Barbari": "بربری", "Dera Din Panah": "ڈیرہ دین پناہ", "Nachi": "ناچی", "Teddy": "ٹیڈی", "Pahari (Kajli Goat)": "پہاڑی (کجلی بکری)", "Pateri": "پٹیری", "Damani Goat": "دامانی بکری", "Jattan": "جٹن", "Kaghani Goat": "کاغانی بکری", "Lehri": "لہڑی", "Khurasani": "خراسانی", "Chappar (Kohistani)": "چھپر (کوہستانی)", "Tapri": "ٹپری", "Baltistani Goat": "بلتستانی بکری", "Rajanpuri": "راجن پوری", "Marecha": "ماریچا", "Lassi": "لاسی", "Barela (Brela)": "بریلا", "Campbelpuri": "کیمبل پوری", "Kharai": "کھارائی", "Thari (Dhatti)": "تھری (دھٹی)", "Sakrai": "سکرائی", "Kachhi Camel": "کاچھی اونٹ", "Makrani": "مکرانی", "Brahvi": "براہوی", "Ghulmani": "غلمانی", "Pak Bactrian": "پاکستانی دو کوہانی اونٹ", "Baluchi": "بلوچی گھوڑا", "Morna": "مورنا", "Shiean (Siaen)": "شیان (سیان)", "Kakka Baralanwala": "کاکا برالاں والا", "Hirzai": "حرزائی", "Unmol": "انمول", "Waziri Horse": "وزیری گھوڑا", "Makra": "مکڑا", "Donkey (local)": "گدھا (مقامی)", "Mule": "خچر", "Aseel": "اصیل", "Desi Chicken": "دیسی مرغی", "Naked Neck": "ننگی گردن والی مرغی", "Fayoumi (Misri)": "فیومی (مصری)", "Lyallpur Silver Black": "لائل پور سلور بلیک", "UniGold": "یونی گولڈ", "Mini Red": "منی ریڈ", "Flare-horned Markhor": "پھیلے سینگوں والا مارخور", "Kashmir Markhor": "کشمیری مارخور", "Sulaiman Markhor": "سلیمانی مارخور", "Snow Leopard — Pakistan": "برفانی تیندوا — پاکستان", "Common Leopard": "عام تیندوا", "Himalayan Brown Bear": "ہمالیائی بھورا ریچھ", "Himalayan Black Bear": "ہمالیائی کالا ریچھ", "Balochistan Black Bear": "بلوچستانی کالا ریچھ", "Punjab Urial": "پنجاب اڑیال", "Afghan / Balochistan Urial": "افغانی / بلوچستانی اڑیال", "Sindh Ibex": "سندھی پہاڑی بکرا", "Blue Sheep (Bharal)": "نیلی بھیڑ (بھڑل)", "Chinkara": "چنکارا", "Blackbuck": "کالا ہرن", "Striped Hyena": "دھاری دار لگڑبگھا", "Indian Pangolin — Potohar": "ہندوستانی پینگولین — پوٹھوہار", "Mugger Crocodile": "مگرمچھ", "Gharial": "گھڑیال", "Green Turtle": "سبز کچھوا", "Indian Softshell Turtle": "ہندوستانی نرم خول والا کچھوا", "Black Pond Turtle": "کالا تالابی کچھوا", "Indian Star Tortoise": "ہندوستانی ستارہ کچھوا", "Indian Cobra": "ہندوستانی ناگ", "Russell's Viper": "رسلز افعی", "Saw-scaled Viper": "آری نما چھلکوں والا افعی", "Indian Python": "ہندوستانی ازدہا", "Yellow Monitor": "پیلی گوہ", "Indus Valley Bullfrog": "وادیٔ سندھ کا بڑا مینڈک", "Common / Indus Toad": "عام ٹوڈ", "Himalayan Monal": "ہمالیائی منال", "Western Tragopan": "مغربی ٹریگوپان", "White-headed Duck": "سفید سر والی بطخ", "Cheer Pheasant": "چیر تیتر", "Koklass Pheasant": "کوکلاس تیتر", "Chukar Partridge": "چکور", "Grey Francolin": "بھورا تیتر", "Black Francolin": "کالا تیتر", "Houbara Bustard": "تلور", "Sarus Crane": "سارس", "Greater Flamingo": "بڑا فلیمنگو", "Dalmatian Pelican": "ڈالمیشیائی حواصل", "White-rumped Vulture": "سفید پشت والا گدھ", "Egyptian Vulture": "مصری گدھ", "Steppe Eagle": "میدانی عقاب", "Shaheen Falcon": "شاہین", "Indian Peafowl (wild)": "مور (جنگلی)", "Rose-ringed Parakeet": "گلابی حلقے والا طوطا", "Common Myna": "عام مینا", "House Crow": "گھریلو کوا", "Barn Owl": "گودام کا الو", "Sind Sparrow": "سندھی چڑیا", "Marbled Teal": "سنگ مرمر نما چھوٹی بطخ", "Mallard & Winter Ducks": "میلارڈ اور سرمائی بطخیں", "Greylag Goose (winter)": "خاکستری ہنس (سرمائی)", "Bakharwal": "بکھروال", "Gull Terr": "گل ٹیر", "Free-roaming Dogs": "آوارہ کتے", "Local Domestic Cat": "مقامی پالتو بلی", "Persian (local lines)": "فارسی بلی (مقامی نسل)", "Local Desi Duck": "مقامی دیسی بطخ", "Khaki Campbell": "خاکی کیمبل", "Indian Runner": "انڈین رنر", "Muscovy Duck": "مسکووی بطخ", "White Pekin": "سفید پیکین", "Aylesbury": "ایلزبری", "Domestic Goose": "پالتو ہنس", "Turkey": "فیل مرغ", "Japanese Quail": "جاپانی بٹیر", "Helmeted Guinea Fowl": "خود نما چتکبری مرغی", "Domestic Pigeon": "پالتو کبوتر", "Indian Peafowl (farmed)": "مور (فارمی)", "Ostrich": "شتر مرغ", "Rhesus Macaque (Monkey)": "ریسیس بندر", "Kashmir Grey Langur": "کشمیری خاکستری لنگور", "Central Himalayan Grey Langur": "وسطی ہمالیائی خاکستری لنگور", "Northern Plains Grey Langur": "شمالی میدانی خاکستری لنگور", "Eurasian Lynx": "یوریشیائی سیاہ گوش", "Pallas's Cat": "پلاس کی بلی", "Jungle Cat": "جنگلی بلا", "Caracal": "قراقال", "Fishing Cat": "ماہی خور بلا", "Leopard Cat": "تیندوے جیسی بلی", "Indian Wolf": "ہندوستانی بھیڑیا", "Golden Jackal": "سنہرا گیدڑ", "Bengal Fox": "بنگالی لومڑی", "Red Fox": "سرخ لومڑی", "Smooth-coated Otter": "چکنے بالوں والا اود بلاؤ", "Indian Crested Porcupine": "ہندوستانی کلغی دار خار پشت", "Wild Boar": "جنگلی سور", "Nilgai": "نیل گائے", "Hog Deer": "پاڑھا ہرن", "Barking Deer (Muntjac)": "بھونکنے والا ہرن (منٹجیک)", "Himalayan Musk Deer": "ہمالیائی مشک ہرن", "Himalayan Goral": "ہمالیائی گورال", "Honey Badger (Ratel)": "شہد خور بجّو", "Indian Grey Mongoose": "ہندوستانی خاکستری نیولا", "Indian Flying Fox": "ہندوستانی اڑن لومڑی", "Insect Bats": "کیڑے خور چمگادڑیں", "Himalayan Marmot": "ہمالیائی مارموٹ", "Indian Desert Jird & Rodents": "ہندوستانی صحرائی جرڈ اور کترنے والے جانور", "Golden Mahseer": "سنہری مہاشیر", "Brown Trout": "بھوری ٹراؤٹ", "Rita Catfish": "ریٹا کھگا", "Rainbow Trout": "قوس قزح ٹراؤٹ", "Rohu": "روہو", "Catla": "کتلا", "Common & Grass Carp": "عام اور گھاس کارپ", "Eastern Honeybee": "مشرقی شہد کی مکھی", "Western Honeybee": "مغربی شہد کی مکھی", "Silkworm": "ریشم کا کیڑا", "Animals": "جانور", "Plants": "پودے", "Microorganisms": "خرد حیاتیات", "Forests": "جنگلات", "Floriculture": "پھول کاری", "Fodder": "چارہ", "Forage": "چراگاہی چارہ", "Medicinal Herbs & Shrubs": "طبی جڑی بوٹیاں", "Medicinal Herbs": "طبی جڑی بوٹیاں", "Cash Crops": "نقد آور فصلیں", "Bacteria": "جراثیم", "Viruses": "وائرس", "Parasites": "طفیلیے", "Metagenomics": "میٹا جینومکس", "Bacteria · Animals": "جراثیم · جانور", "Bacteria · Plants": "جراثیم · پودے", "Viruses · Animals": "وائرس · جانور", "Viruses · Plants": "وائرس · پودے", "Parasites · Animals": "طفیلیے · جانور", "Parasites · Plants": "طفیلیے · پودے", "Metagenomics · Animals": "میٹا جینومکس · جانور", "Metagenomics · Plants": "میٹا جینومکس · پودے", "Banana": "کیلا", "Grapes": "انگور", "Chilli": "مرچ", "Kinnow": "کنو", "Date": "کھجور", "Chir Pine": "چیڑ", "Deodar Cedar": "دیودار", "Blue Pine": "کائل", "Himalayan Juniper": "ہمالیائی جونیپر", "Mangroves": "تمر", "Shisham": "شیشم", "Kikar / Babul": "کیکر / ببول", "Eucalyptus": "سفیدہ (یوکلپٹس)", "Poplar": "پاپلر", "Chilgoza Pine": "چلغوزہ", "Rose": "گلاب", "Marigold": "گیندا", "Jasmine / Motia": "موتیا", "Tuberose": "گلِ شب بو", "Gladiolus": "گلیڈیولس", "Chrysanthemum": "گلِ داؤدی", "Bougainvillea": "گلِ کاغذی", "Petunia": "پیٹونیا", "Orchids": "آرکڈ", "Berseem": "برسیم", "Lucerne / Alfalfa": "لوسرن", "Sorghum / Jowar Fodder": "جوار کا چارہ", "Maize Fodder": "مکئی کا چارہ", "Millet / Bajra Fodder": "باجرے کا چارہ", "Guar": "گوار", "Oats": "جئی", "Rhodes Grass": "روڈز گھاس", "Cenchrus Grass": "دھامن گھاس", "Lasiurus Grass": "سیون گھاس", "Panicum Grass": "پینیکم گھاس", "Dichanthium Grass": "ڈائکینتھیم گھاس", "Saltbush": "نمکین جھاڑی", "Mesquite / Jand": "جنڈ", "Acacia Forage Shrubs": "ببول جھاڑیاں", "Kallar Grass": "کلر گھاس", "Ashwagandha": "اسگند", "Neem": "نیم", "Moringa / Sohanjna": "سوہانجنا", "Aloe Vera": "گھیکوار", "Mint / Podina": "پودینہ", "Tulsi / Basil": "تلسی / نیاز بو", "Mulethi / Liquorice": "ملٹھی", "Berberis / Zarishk": "زرشک", "Saussurea / Kuth": "کٹھ", "Ephedra": "ایفیڈرا", "Wheat": "گندم", "Rice / Basmati": "باسمتی چاول (دھان)", "Sugarcane": "گنا", "Cotton": "کپاس", "Maize": "مکئی", "Potato": "آلو", "Onion": "پیاز", "Tomato": "ٹماٹر", "Citrus / Kinnow": "کنو", "Mango": "آم", "Dates": "کھجوریں", "Tobacco": "تمباکو", "Sunflower": "سورج مکھی", "Canola / Mustard": "کینولا / سرسوں", "Brucella abortus": "بروسیلا ابارٹس", "Brucella melitensis": "بروسیلا میلیٹینسس", "Mycobacterium bovis": "مائیکوبیکٹیریم بووس", "Mycoplasma spp.": "مائیکوپلازما انواع", "Pasteurella multocida": "پاسچریلا ملٹوسڈا", "Clostridium perfringens": "کلوسٹریڈیم پرفرنجنز", "Escherichia coli": "ایشریشیا کولائی", "Salmonella spp.": "سالمونیلا انواع", "Staphylococcus aureus": "اسٹیفیلوکوکس اوریئس", "Bacillus anthracis": "بیسیلس اینتھراسس", "Xanthomonas spp.": "زینتھوموناس انواع", "Pseudomonas syringae": "سیوڈوموناس سرنجی", "Pectobacterium & Dickeya spp.": "پیکٹوبیکٹیریم اور ڈکیا انواع", "Ralstonia solanacearum": "رالسٹونیا سولینیشیرم", "Agrobacterium tumefaciens": "ایگروبیکٹیریم ٹیومیفیشینز", "Erwinia amylovora": "اروینیا امائیلوورا", "Clavibacter michiganensis": "کلاوی بیکٹیریم مشیگننسس", "'Candidatus Liberibacter asiaticus'": "کینڈیڈیٹس لائبیری بیکٹر ایشیاٹیکس", "Phytoplasma spp.": "فائٹوپلازما انواع", "Foot-and-mouth disease virus": "منہ کھر کی بیماری کا وائرس", "Peste des petits ruminants virus": "پی پی آر وائرس (بکریوں کی طاعون)", "Newcastle disease virus": "رانی کھیت کا وائرس", "Avian influenza virus": "پرندوں کے انفلوئنزا کا وائرس", "Lumpy skin disease virus": "لمپی سکن بیماری کا وائرس", "Goat pox & sheep pox viruses": "بکری اور بھیڑ کے چیچک کے وائرس", "Bluetongue virus": "نیلی زبان کی بیماری کا وائرس", "Rabies virus": "ریبیز (باؤلا پن) وائرس", "Infectious bursal disease virus": "گمبورو بیماری کا وائرس", "Infectious bronchitis virus": "متعدی برونکائٹس کا وائرس", "Cotton leaf curl virus": "کپاس کا پتہ مروڑ وائرس", "Potato virus Y & X": "آلو کے وائرس وائی اور ایکس", "Cucumber mosaic virus": "کھیرے کا موزیک وائرس", "Tomato leaf curl begomoviruses": "ٹماٹر کے پتہ مروڑ بیگومو وائرس", "Sugarcane mosaic virus": "گنے کا موزیک وائرس", "Banana bunchy top virus": "کیلے کا بنچی ٹاپ وائرس", "Citrus tristeza virus": "کنو کا ٹرسٹیزا وائرس", "Mungbean yellow mosaic virus": "مونگ کا زرد موزیک وائرس", "Chilli leaf curl begomoviruses": "مرچ کے پتہ مروڑ بیگومو وائرس", "Theileria annulata": "تھائلیریا اینولیٹا", "Babesia spp.": "بیبیسیا انواع", "Anaplasma marginale": "ایناپلازما مارجینیل", "Trypanosoma evansi": "ٹریپانوسوما ایوانسی", "Eimeria spp.": "آئیمیریا انواع", "Fasciola spp.": "فاسیولا انواع (جگر کا کیڑا)", "Haemonchus contortus": "ہیمونکس کانٹورٹس", "Toxoplasma gondii": "ٹوکسوپلازما گونڈی", "Echinococcus granulosus": "ایکینوکوکس گرینولوسس", "Meloidogyne spp. (root-knot nematodes)": "جڑ گرہ نماتود (میلوئڈوگائنی)", "Heterodera spp. (cyst nematodes)": "سسٹ نماتود (ہیٹروڈیرا)", "Pratylenchus spp. (lesion nematodes)": "زخم نماتود (پریٹائلنکس)", "Xiphinema spp. (dagger nematodes)": "خنجر نماتود (زفینیما)", "Orobanche spp. (broomrape)": "اوروبینکی (طفیلی پودا)", "Cuscuta spp. (dodder)": "امر بیل (کسکوٹا)", "Aphelenchoides spp. (foliar nematodes)": "پتوں کے نماتود (ایفیلینکوئیڈیز)", "Rumen microbiome": "اوجھڑی کا مائیکروبایوم", "Poultry gut microbiome": "مرغیوں کی آنت کا مائیکروبایوم", "Tick & tick-borne microbiome": "چچڑ کا مائیکروبایوم", "Milk microbiome": "دودھ کا مائیکروبایوم", "Water & wastewater metagenomes": "پانی اور گندے پانی کے میٹا جینوم", "Soil & rhizosphere metagenomes": "مٹی اور جڑ کے گرد کے میٹا جینوم", "Wheat & maize rhizosphere microbiomes": "گندم اور مکئی کی جڑ کے مائیکروبایوم", "Cotton microbiome": "کپاس کا مائیکروبایوم", "Citrus endophyte metagenomes": "کنو اینڈوفائٹ میٹا جینوم", "Cholistan desert plant microbiomes": "چولستان کے صحرائی پودوں کے مائیکروبایوم", "Chir pine rhizosphere microbiome": "چیڑ کی جڑ کا مائیکروبایوم", "Mung bean nodule microbiome": "مونگ کی جڑ کی گانٹھوں کا مائیکروبایوم"};
 function urdu(name){return URDU[name]||""}
 function urduSpan(name){var u=urdu(name);return u?' <span class="urdu" lang="ur" dir="rtl">'+u+'</span>':""}
 function allBreeds(){var o=[];SPECIES.forEach(function(sp){sp.breeds.forEach(function(b){o.push({sp:sp,b:b})})});return o}
@@ -1926,15 +1932,15 @@ function renderBreedPage(id,name){
 /* search */
 function searchHits(query){
  var raw=query.trim().toLowerCase(); if(!raw)return[];
- var SYN={monkey:"macaque",monkeys:"macaque",bandar:"macaque",batakh:"duck",ducks:"duck",birds:"bird",goats:"goat",camels:"camel",buffaloes:"buffalo",chickens:"chicken",dogs:"dog",cats:"cat",horses:"horse",donkeys:"donkey",snakes:"snake",turtles:"turtle",frogs:"frog",bats:"bat",bees:"bee",cows:"cattle",cow:"cattle",bhains:"buffalo",bakri:"goat",oont:"camel",murghi:"chicken"};
+ var SYN={monkey:"macaque",monkeys:"macaque",bandar:"macaque",batakh:"duck",ducks:"duck",birds:"bird",goats:"goat",camels:"camel",buffaloes:"buffalo",chickens:"chicken",dogs:"dog",cats:"cat",horses:"horse",donkeys:"donkey",snakes:"snake",turtles:"turtle",frogs:"frog",bats:"bat",bees:"bee",cows:"cattle",cow:"cattle",bhains:"buffalo",bakri:"goat",oont:"camel",murghi:"chicken",gandum:"wheat",chawal:"rice",kapas:"cotton",ganna:"sugarcane",makai:"maize",aalu:"potato",tamatar:"tomato",pyaaz:"onion",kela:"banana",angoor:"grapes",gulaab:"rose",aam:"mango",khajoor:"dates",sarson:"mustard",surajmukhi:"sunflower"};
  var toks=[];
  raw.split(/[^a-z0-9\u0600-\u06FF]+/).forEach(function(w){if(!w)return;w=SYN[w]||w;if(toks.indexOf(w)<0)toks.push(w)});
  if(!toks.length)return[];
  function has(hay){return toks.every(function(w){return hay.indexOf(w)>-1})}
  function score(name,hay){
-  var n=name.toLowerCase(),sc=0;
-  if(n===raw)sc+=120; else if(n.indexOf(raw)===0)sc+=90; else if(n.indexOf(raw)>-1)sc+=70;
-  toks.forEach(function(w){if(n.indexOf(w)===0)sc+=30;else if(n.indexOf(w)>-1)sc+=20;else if(hay.indexOf(w)>-1)sc+=4});
+  var n=name.toLowerCase(),u=urdu(name),tj=toks.join(" "),sc=0;
+  if(n===raw||n===tj||u===raw)sc+=120; else if(n.indexOf(raw)===0||n.indexOf(tj)===0||u.indexOf(raw)===0)sc+=90; else if(n.indexOf(raw)>-1||u.indexOf(raw)>-1)sc+=70;
+  toks.forEach(function(w){if(n.indexOf(w)===0||u.indexOf(w)===0)sc+=30;else if(n.indexOf(w)>-1||u.indexOf(w)>-1)sc+=20;else if(hay.indexOf(w)>-1)sc+=4});
   return sc}
  var hits=[];
  SPECIES.forEach(function(sp){
@@ -1945,24 +1951,24 @@ function searchHits(query){
    if(has(hay))hits.push({sp:sp,b:b,img:sp.img,act:"openBreed("+q(sp.id)+","+q(b.name)+")",label:b.name,sub:sp.name+" · "+b.region+" · "+ST[b.st],sc:score(b.name,hay)})})});
  if(typeof MICRO!=="undefined"){
   MICRO_CATS.forEach(function(c){
-   var chay=("microorganisms "+c.name+" "+c.desc).toLowerCase();
+   var chay=("microorganisms خرد حیاتیات "+c.name+" "+urdu(c.name)+" "+c.desc).toLowerCase();
    if(has(chay))hits.push({img:c.img,act:"openMicroCat("+q(c.name)+")",label:c.name,sub:"Microorganisms · "+microRecords(c.name).length+" records",sc:score(c.name,chay)+6})});
   MICRO.forEach(function(m){
-   var hay=(m.name+" "+m.sci+" "+m.cat+" "+m.host+" microorganisms "+m.hosts+" "+m.disease+" "+m.genes.join(" ")).toLowerCase();
+   var hay=(m.name+" "+urdu(m.name)+" "+m.sci+" "+m.cat+" "+urdu(m.cat)+" "+m.host+" "+urdu(m.host)+" microorganisms خرد حیاتیات "+m.hosts+" "+m.disease+" "+m.genes.join(" ")).toLowerCase();
    if(has(hay))hits.push({micro:m,img:m.img,act:"openMicro("+q(m.id)+")",label:m.name,sub:m.cat+" · "+m.host+" · "+m.hosts,sc:score(m.name,hay)})})}
   if(typeof PLANTS!=="undefined"){
    PLANT_CATS.forEach(function(c){
-    var chay=("plants "+c.name+" "+c.desc).toLowerCase();
+    var chay=("plants پودے "+c.name+" "+urdu(c.name)+" "+c.desc).toLowerCase();
     if(has(chay))hits.push({img:c.img,act:"openPlantCat("+q(c.name)+")",label:c.name,sub:"Plants · "+plantRecords(c.name).length+" records",sc:score(c.name,chay)+6})});
    PLANTS.forEach(function(m){
-    var hay=(m.name+" "+m.sci+" "+m.cat+" plants "+m.use+" "+m.region+" "+m.genes.join(" ")).toLowerCase();
+    var hay=(m.name+" "+urdu(m.name)+" "+m.sci+" "+m.cat+" "+urdu(m.cat)+" plants پودے "+m.use+" "+m.region+" "+m.genes.join(" ")).toLowerCase();
     if(has(hay))hits.push({plant:m,img:m.img,act:"openPlant("+q(m.id)+")",label:m.name,sub:m.cat+" · "+m.region,sc:score(m.name,hay)})})}
   return hits.sort(function(a,b){return b.sc-a.sc}).slice(0,8)}
 $("heroSearch").addEventListener("input",function(){
  var hits=searchHits(this.value),r=$("heroResults");
  if(!this.value.trim()){r.classList.remove("open");return}
  r.innerHTML=hits.length?hits.map(function(h){
-  return '<button class="result" onclick="'+h.act+'"><img loading="lazy" decoding="async" src="'+h.img+'" alt=""'+posStyle(h.img)+'><span><b>'+h.label+((h.b||h.sp)?urduSpan(h.label):"")+'</b><small>'+h.sub+'</small></span></button>'}).join("")
+  return '<button class="result" onclick="'+h.act+'"><img loading="lazy" decoding="async" src="'+h.img+'" alt=""'+posStyle(h.img)+'><span><b>'+h.label+urduSpan(h.label)+'</b><small>'+h.sub+'</small></span></button>'}).join("")
   :'<div style="padding:19px;color:var(--muted);font-size:14.5px">No record matches yet — try Sahiwal, Kamori, markhor or Sindh.</div>';
  r.classList.add("open")});
 $("heroSearch").addEventListener("keydown",function(e){if(e.key==="Enter")heroGo()});
@@ -2062,7 +2068,7 @@ function microCard(c){
  var recs=microRecords(c.name),n=recs.length;
  return '<article class="groupcard">'
  +'<button class="groupphoto" onclick="openMicroCat('+q(c.name)+')" aria-label="Open the '+c.name+' page"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+(c.pos||"50% 50%")+'" loading="lazy" decoding="async"></button>'
- +'<div class="groupbd"><div class="ghead"><div><h3>'+c.name+'</h3>'
+ +'<div class="groupbd"><div class="ghead"><div><h3>'+c.name+urduSpan(c.name)+'</h3>'
  +'<div class="gsub">'+microWithNcbi(recs)+' of '+n+' with Pakistani NCBI research · '+microNcbi(recs)+' papers indexed</div></div>'
  +'<div class="gcount"><b>'+n+'</b><span>records</span></div></div>'
  +'<p>'+c.desc+'</p><div class="pillrow">'
@@ -2071,7 +2077,7 @@ function microCard(c){
 $("microCards").innerHTML='<div class="microgrid">'+MICRO_CATS.map(microCard).join("")+'</div>';
 function microRecordCard(m){
  return '<button class="card" onclick="openMicro('+q(m.id)+')"><span class="ph"><img src="'+m.img+'" alt="Host '+(m.host==="Plants"?"plant":"animal")+': '+escA(m.hosts)+'" style="object-position:'+(m.pos||"50% 50%")+'" loading="lazy" decoding="async"><span class="catbadge">'+m.cat+' · '+m.host+'</span></span><span class="bd">'
- +'<h3>'+m.name+'</h3><div class="sci">'+m.sci+'</div><p>'+m.disease+'</p>'
+ +'<h3>'+m.name+urduSpan(m.name)+'</h3><div class="sci">'+m.sci+'</div><p>'+m.disease+'</p>'
  +'<span class="poprow"><b style="font-size:13px">'+m.hosts+'</b><span>Host '+(m.host==="Plants"?"plants":"animals")+'</span></span>'
  +'<span class="meta"><div><b>'+m.ncbi.length+'</b><span>NCBI papers</span></div><div><b>'+m.genes.length+'</b><span>Genes / markers</span></div></span>'
  +(m.ncbi.length?'':'<span style="margin-top:12px"><span class="microbadge none">No Pakistani NCBI record found yet</span></span>')
@@ -2079,12 +2085,12 @@ function microRecordCard(m){
 function microOtherCats(current){
  return '<section style="padding:0 0 88px"><div class="sec-head"><div><div class="kicker">Keep Exploring</div><h2>The other microorganism categories.</h2></div></div>'
  +'<div class="othergroups">'+MICRO_CATS.filter(function(x){return x.name!==current}).map(function(x){
-   return '<button class="otherg" onclick="openMicroCat('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+'</b><small>'+microRecords(x.name).length+' records →</small></span></button>'}).join("")
- +'<button class="otherg" onclick="navTo(\'micro\')"><img src="assets/metagenomics.jpg" alt="DNA sequencing laboratory" style="object-position:50% 45%" loading="lazy" decoding="async"><span><b>All Microorganisms</b><small>'+MICRO.length+' records →</small></span></button>'
+   return '<button class="otherg" onclick="openMicroCat('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+urduSpan(x.name)+'</b><small>'+microRecords(x.name).length+' records →</small></span></button>'}).join("")
+ +'<button class="otherg" onclick="navTo(\'micro\')"><img src="assets/metagenomics.jpg" alt="DNA sequencing laboratory" style="object-position:50% 45%" loading="lazy" decoding="async"><span><b>All Microorganisms'+urduSpan("Microorganisms")+'</b><small>'+MICRO.length+' records →</small></span></button>'
  +'</div></section>'}
 function renderMicroHome(){
  showDetail('<div class="wrap">'+pageTop("home",crumbHome()+' › <b>Microorganisms</b>')
- +'<div class="grouphero"><div><div class="kicker">Microorganisms</div><h1>Microorganisms</h1>'
+ +'<div class="grouphero"><div><div class="kicker">Microorganisms</div><h1>Microorganisms'+urduSpan("Microorganisms")+'</h1>'
  +'<p class="lede">Bacteria, viruses, parasites and metagenomics — each split into two host groups, Animals and Plants. Open a category, choose a host group, then a microorganism: its hosts, disease, Pakistan status, genes and markers, and the NCBI research published by Pakistani authors.</p>'
  +'<div class="kpis"><div class="kpi"><b>'+MICRO.length+'</b><span>Microorganism records</span></div>'
  +'<div class="kpi"><b>4</b><span>Categories</span></div>'
@@ -2104,7 +2110,7 @@ function microHostCard(name,h){
  var names=recs.slice(0,4).map(function(m){return m.name}).join(", ")+(recs.length>4?", and more":"");
  return '<button class="fbgroupcard" onclick="openMicroHost('+q(name)+','+q(h)+')" aria-label="Open '+name+' in '+h+'">'
  +'<img src="'+img+'" alt="'+(h==="Plants"?"Host plants":"Host animals")+' for '+name+'"'+posStyle(img)+' loading="eager" decoding="async">'
- +'<span class="bd"><h3>'+h+'</h3><p>'+names+'.</p>'
+ +'<span class="bd"><h3>'+h+urduSpan(h)+'</h3><p>'+names+'.</p>'
  +'<span class="cats"><span>'+microWithNcbi(recs)+' of '+recs.length+' with NCBI research</span><span>'+microNcbi(recs)+' papers</span></span>'
  +'<span class="go">'+recs.length+' records · Open '+h+' →</span></span></button>'}
 function renderMicroCat(name,host){
@@ -2115,7 +2121,7 @@ function renderMicroCat(name,host){
  showDetail('<div class="wrap">'+pageTop(host?"microcat/"+encodeURIComponent(name):"micro",
    crumbHome()+' › <button onclick="navTo(\'micro\')">Microorganisms</button> › '
    +(host?'<button onclick="openMicroCat('+q(name)+')">'+name+'</button> › <b>'+host+'</b>':'<b>'+name+'</b>'))
- +'<div class="grouphero"><div><div class="kicker">Microorganisms · '+name+(host?' · '+host:'')+'</div><h1>'+name+(host?' <span style="font-size:.55em;color:var(--muted)">in '+host+'</span>':'')+'</h1>'
+ +'<div class="grouphero"><div><div class="kicker">Microorganisms · '+name+(host?' · '+host:'')+'</div><h1>'+name+urduSpan(name)+(host?' <span style="font-size:.55em;color:var(--muted)">in '+host+'</span>':'')+'</h1>'
  +'<p class="lede">'+(host?microHostCopy(name,host).desc:c.desc)+'</p><p class="lede" style="font-size:15px">'+(host?microHostCopy(name,host).note:c.note)+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+recs.length+'</b><span>Records</span></div>'
  +'<div class="kpi"><b>'+microWithNcbi(recs)+'</b><span>With Pakistani NCBI research</span></div>'
@@ -2129,7 +2135,7 @@ function renderMicroCat(name,host){
    +'<div class="pillrow" style="margin:0 0 26px">'+MICRO_HOSTS.map(function(h){return '<button class="pill" '+(h===host?'aria-current="page" style="background:var(--green);color:#fff;border-color:var(--green)"':'')+' onclick="openMicroHost('+q(name)+','+q(h)+')">'+h+' · '+microHostRecords(name,h).length+'</button>'}).join("")+'</div>'
    +'<div class="grid">'+recs.map(microRecordCard).join("")+'</div></section>'
    +'<section style="padding:0 0 64px"><div class="sec-head"><div><div class="kicker">Record Index</div><h2>All '+recs.length+' '+name.toLowerCase()+' records in '+host.toLowerCase()+'.</h2></div></div>'
-   +'<div class="recindex"><h3>'+name+' · '+host+' · '+recs.length+'</h3><div class="pillrow">'
+   +'<div class="recindex"><h3>'+name+urduSpan(name)+' · '+host+' · '+recs.length+'</h3><div class="pillrow">'
    +recs.map(function(m){return '<button class="pill" onclick="openMicro('+q(m.id)+')"><span class="dot" style="background:'+(m.ncbi.length?"#147a68":"#c98a72")+'"></span>'+m.name+'</button>'}).join("")
    +'</div><p class="srcnote">Green dot: Pakistani NCBI research indexed. Clay dot: no Pakistani NCBI record found yet.</p></div></section>'
   :'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">Two Host Groups</div><h2>Animals or plants?</h2></div>'
@@ -2152,7 +2158,7 @@ function renderMicroRecord(id){
  +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+m.img+'" alt="Host '+(m.host==="Plants"?"plant":"animal")+': '+escA(m.hosts)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+m.host+' · Host: '+esc(m.hosts.split("(")[0].trim())+'</span></div><div>'
  +(m.ncbi.length?'<span class="microbadge">'+m.ncbi.length+' Pakistani NCBI '+(m.ncbi.length===1?"paper":"papers")+' indexed</span>'
    :'<span class="microbadge none">No Pakistani NCBI record found yet</span>')
- +'<h1>'+m.name+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
+ +'<h1>'+m.name+urduSpan(m.name)+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
  +'<p class="lede">'+m.disease+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)">'
  +'<div class="kpi"><b style="font-size:19px">'+m.hosts+'</b><span>Host '+(m.host==="Plants"?"plants":"animals")+'</span></div>'
@@ -2222,7 +2228,7 @@ function plantCard(c){
  var recs=plantRecords(c.name),n=recs.length;
  return '<article class="groupcard">'
  +'<button class="groupphoto" onclick="openPlantCat('+q(c.name)+')" aria-label="Open the '+c.name+' page"><img src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+(c.pos||"50% 50%")+'" loading="lazy" decoding="async"></button>'
- +'<div class="groupbd"><div class="ghead"><div><h3>'+c.name+'</h3>'
+ +'<div class="groupbd"><div class="ghead"><div><h3>'+c.name+urduSpan(c.name)+'</h3>'
  +'<div class="gsub">'+plantWithNcbi(recs)+' of '+n+' with Pakistani NCBI research · '+plantNcbi(recs)+' papers indexed</div></div>'
  +'<div class="gcount"><b>'+n+'</b><span>records</span></div></div>'
  +'<p>'+c.desc+'</p><div class="pillrow">'
@@ -2231,7 +2237,7 @@ function plantCard(c){
 $("plantCards").innerHTML='<div class="plantgrid">'+PLANT_CATS.map(plantCard).join("")+'</div>';
 function plantRecordCard(m){
  return '<button class="card" onclick="openPlant('+q(m.id)+')"><span class="ph"><img src="'+m.img+'" alt="'+escA(m.name)+' — '+escA(m.sci)+'" style="object-position:'+(m.pos||"50% 50%")+'" loading="lazy" decoding="async"><span class="catbadge">'+m.cat+'</span></span><span class="bd">'
- +'<h3>'+m.name+'</h3><div class="sci">'+m.sci+'</div><p>'+m.use+'</p>'
+ +'<h3>'+m.name+urduSpan(m.name)+'</h3><div class="sci">'+m.sci+'</div><p>'+m.use+'</p>'
  +'<span class="poprow"><b style="font-size:13px">'+m.region+'</b><span>Region in Pakistan</span></span>'
  +'<span class="meta"><div><b>'+m.ncbi.length+'</b><span>NCBI papers</span></div><div><b>'+m.genes.length+'</b><span>Genes / markers</span></div></span>'
  +(m.ncbi.length?'':'<span style="margin-top:12px"><span class="microbadge none">No Pakistani NCBI record found yet</span></span>')
@@ -2239,12 +2245,12 @@ function plantRecordCard(m){
 function plantOtherCats(current){
  return '<section style="padding:0 0 88px"><div class="sec-head"><div><div class="kicker">Keep Exploring</div><h2>The other plant categories.</h2></div></div>'
  +'<div class="othergroups">'+PLANT_CATS.filter(function(x){return x.name!==current}).map(function(x){
-   return '<button class="otherg" onclick="openPlantCat('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+'</b><small>'+plantRecords(x.name).length+' records →</small></span></button>'}).join("")
- +'<button class="otherg" onclick="navTo(\'plants\')"><img src="assets/plant-wheat.jpg" alt="A wheat field ready for harvest" style="object-position:50% 50%" loading="lazy" decoding="async"><span><b>All Plants</b><small>'+PLANTS.length+' records →</small></span></button>'
+   return '<button class="otherg" onclick="openPlantCat('+q(x.name)+')"><img src="'+x.img+'" alt="'+x.alt+'" style="object-position:'+(x.pos||"50% 50%")+'" loading="lazy" decoding="async"><span><b>'+x.name+urduSpan(x.name)+'</b><small>'+plantRecords(x.name).length+' records →</small></span></button>'}).join("")
+ +'<button class="otherg" onclick="navTo(\'plants\')"><img src="assets/plant-wheat.jpg" alt="A wheat field ready for harvest" style="object-position:50% 50%" loading="lazy" decoding="async"><span><b>All Plants'+urduSpan("Plants")+'</b><small>'+PLANTS.length+' records →</small></span></button>'
  +'</div></section>'}
 function renderPlantHome(){
  showDetail('<div class="wrap">'+pageTop("home",crumbHome()+' › <b>Plants</b>')
- +'<div class="grouphero"><div><div class="kicker">Plants</div><h1>Plants</h1>'
+ +'<div class="grouphero"><div><div class="kicker">Plants</div><h1>Plants'+urduSpan("Plants")+'</h1>'
  +'<p class="lede">Forests, floriculture, fodder, forage, medicinal herbs &amp; shrubs and cash crops — organised exactly like the animal and microorganism archives. Open a category, then a plant, then its use, region, Pakistan status, genes and markers, and the NCBI research published by Pakistani authors.</p>'
  +'<div class="kpis"><div class="kpi"><b>'+PLANTS.length+'</b><span>Plant records</span></div>'
  +'<div class="kpi"><b>6</b><span>Categories</span></div>'
@@ -2263,7 +2269,7 @@ function renderPlantCat(name){
  var c=plantCatInfo(name); if(!c)return;
  var recs=plantRecords(name);
  showDetail('<div class="wrap">'+pageTop("plants",crumbHome()+' › <button onclick="navTo(\'plants\')">Plants</button> › <b>'+name+'</b>')
- +'<div class="grouphero"><div><div class="kicker">Plants · Category</div><h1>'+name+'</h1>'
+ +'<div class="grouphero"><div><div class="kicker">Plants · Category</div><h1>'+name+urduSpan(name)+'</h1>'
  +'<p class="lede">'+c.desc+'</p><p class="lede" style="font-size:15px">'+c.note+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+recs.length+'</b><span>Records</span></div>'
  +'<div class="kpi"><b>'+plantWithNcbi(recs)+'</b><span>With Pakistani NCBI research</span></div>'
@@ -2275,7 +2281,7 @@ function renderPlantCat(name){
  +'<p>Use, region in Pakistan, Pakistan status, genes and markers studied, and the NCBI papers behind each record.</p></div>'
  +'<div class="grid">'+recs.map(plantRecordCard).join("")+'</div></section>'
  +'<section style="padding:0 0 64px"><div class="sec-head"><div><div class="kicker">Record Index</div><h2>All '+recs.length+' '+name.toLowerCase()+' records.</h2></div></div>'
- +'<div class="recindex"><h3>'+name+' · '+recs.length+'</h3><div class="pillrow">'
+ +'<div class="recindex"><h3>'+name+urduSpan(name)+' · '+recs.length+'</h3><div class="pillrow">'
  +recs.map(function(m){return '<button class="pill" onclick="openPlant('+q(m.id)+')"><span class="dot" style="background:'+(m.ncbi.length?"#147a68":"#c98a72")+'"></span>'+m.name+'</button>'}).join("")
  +'</div><p class="srcnote">Green dot: Pakistani NCBI research indexed. Clay dot: no Pakistani NCBI record found yet.</p></div></section>'
  +plantOtherCats(name)+'</div>')}
@@ -2287,7 +2293,7 @@ function renderPlantRecord(id){
  +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+m.img+'" alt="'+escA(m.name)+' — '+escA(m.sci)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+esc(m.region)+'</span></div><div>'
  +(m.ncbi.length?'<span class="microbadge">'+m.ncbi.length+' Pakistani NCBI '+(m.ncbi.length===1?"paper":"papers")+' indexed</span>'
    :'<span class="microbadge none">No Pakistani NCBI record found yet</span>')
- +'<h1>'+m.name+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
+ +'<h1>'+m.name+urduSpan(m.name)+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
  +'<p class="lede">'+m.use+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)">'
  +'<div class="kpi"><b style="font-size:19px">'+m.region+'</b><span>Region in Pakistan</span></div>'
@@ -2340,15 +2346,15 @@ document.addEventListener("click",function(e){
   var b=$(k+"Btn");if(b)b.setAttribute("aria-expanded","false")})});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus()});
 $("dropMenu").innerHTML=GROUPS.concat([COMPANION]).map(function(g){
- return '<button onclick="openGroup('+q(g.name)+')"><img loading="lazy" decoding="async" src="'+g.img+'" alt="" style="object-position:'+(g.pos||"50% 50%")+'"><span><b>'+g.name+'</b><small>'
+ return '<button onclick="openGroup('+q(g.name)+')"><img loading="lazy" decoding="async" src="'+g.img+'" alt="" style="object-position:'+(g.pos||"50% 50%")+'"><span><b>'+g.name+urduSpan(g.name)+'</b><small>'
  +groupSpecies(g.name).length+(groupSpecies(g.name).length===1?" animal type":" animal types")+'</small></span><span class="dn">'+groupRecords(g.name)+'</span></button>'}).join("")
  +'<button class="allsp" onclick="navTo(\'explorer\')"><span>Species Explorer — all '+ALL.length+' records</span><span>→</span></button>';
 $("microDropMenu").innerHTML=MICRO_CATS.map(function(c){
- return '<button onclick="openMicroCat('+q(c.name)+')"><img loading="lazy" decoding="async" src="'+c.img+'" alt="" style="object-position:'+(c.pos||"50% 50%")+'"><span><b>'+c.name+'</b><small>'
+ return '<button onclick="openMicroCat('+q(c.name)+')"><img loading="lazy" decoding="async" src="'+c.img+'" alt="" style="object-position:'+(c.pos||"50% 50%")+'"><span><b>'+c.name+urduSpan(c.name)+'</b><small>'
  +'Animals '+microHostRecords(c.name,"Animals").length+' · Plants '+microHostRecords(c.name,"Plants").length+'</small></span><span class="dn">'+microRecords(c.name).length+'</span></button>'}).join("")
  +'<button class="allsp" onclick="navTo(\'micro\')"><span>All Microorganisms — '+MICRO.length+' records</span><span>→</span></button>';
 $("plantDropMenu").innerHTML=PLANT_CATS.map(function(c){
- return '<button onclick="openPlantCat('+q(c.name)+')"><img loading="lazy" decoding="async" src="'+c.img+'" alt="" style="object-position:'+(c.pos||"50% 50%")+'"><span><b>'+c.name+'</b><small>'
+ return '<button onclick="openPlantCat('+q(c.name)+')"><img loading="lazy" decoding="async" src="'+c.img+'" alt="" style="object-position:'+(c.pos||"50% 50%")+'"><span><b>'+c.name+urduSpan(c.name)+'</b><small>'
  +plantWithNcbi(plantRecords(c.name))+' of '+plantRecords(c.name).length+' with NCBI research</small></span><span class="dn">'+plantRecords(c.name).length+'</span></button>'}).join("")
  +'<button class="allsp" onclick="navTo(\'plants\')"><span>All Plants — '+PLANTS.length+' records</span><span>→</span></button>';
 
@@ -2443,7 +2449,7 @@ function fbSpeciesCards(group){
   var img=fbSpeciesImg(group,s[0]);
   return '<button class="fbsp" onclick="navTo(\'findby/'+group+'/species/'+encodeURIComponent(s[0])+'\')" aria-label="Open '+escA(s[0])+' research">'
   +(img?'<img src="'+img+'" alt="'+escA(s[0])+'"'+posStyle(img)+' loading="lazy" decoding="async">':'<span class="noimg" aria-hidden="true">'+esc(s[0].charAt(0))+'</span>')
-  +'<span><b>'+esc(s[0])+(group==="animals"?urduSpan(s[0]):"")+'</b><small>'+s[1]+(s[1]===1?" record":" records")+'</small></span></button>'}).join("")+'</div>'}
+  +'<span><b>'+esc(s[0])+urduSpan(s[0])+'</b><small>'+s[1]+(s[1]===1?" record":" records")+'</small></span></button>'}).join("")+'</div>'}
 function renderFindByRoute(a,b,c){
  if(!a)return renderFindByHome();
  if(FB_GROUPS[a]){
@@ -2460,7 +2466,7 @@ function renderFindBy(group,facet,value){
  if(facet==="species"&&value){
   var img=fbSpeciesImg(group,value),n=G.records.filter(function(r){return r.species.indexOf(value)>-1}).length;
   head='<div class="fbsphead"><div><div class="kicker">Find By · '+G.label+' · By Species</div>'
-  +'<h1 class="serif" style="font-size:clamp(34px,4.4vw,52px);color:var(--green);margin:13px 0 10px">'+esc(value)+' research'+(group==="animals"?urduSpan(value):"")+'</h1>'
+  +'<h1 class="serif" style="font-size:clamp(34px,4.4vw,52px);color:var(--green);margin:13px 0 10px">'+esc(value)+' research'+urduSpan(value)+'</h1>'
   +'<p style="color:var(--muted);margin:0;font-size:15.5px;line-height:1.72;max-width:560px">'+n+' NCBI '+(n===1?"record":"records")+' indexed for '+esc(value)+' — research by Pakistani authors or on Pakistani populations. Search within them, or switch below.</p></div>'
   +(img?'<div class="photo"><img loading="eager" decoding="async" src="'+img+'" alt="'+escA(value)+'"'+posStyle(img)+'></div>':'<div class="noimg" aria-hidden="true">'+esc(value.charAt(0))+'</div>')+'</div>';
  }else{
@@ -2686,7 +2692,7 @@ function renderFindByGroup(group){
  showDetail('<section style="padding-top:0"><div class="wrap">'
  +pageTop("findby",fbCrumb(group))
  +'<div class="fbhero"><div class="eyebrow">Find By · '+G.label+' · Pakistan on NCBI</div>'
- +'<h1>'+G.label+' research, <em>findable six ways.</em></h1>'
+ +'<h1>'+G.label+' research, <em>findable six ways.</em>'+urduSpan(G.label)+'</h1>'
  +'<p>'+G.desc+' Find it by author, species, '+(group==="animals"?"breed":group==="plants"?"variety / group":"strain / type")+', gene, province or city — and open the original record on NCBI.</p>'
  +'<div class="fbstats">'
  +'<div><b>'+G.records.length+'</b><span>NCBI records indexed</span></div>'
@@ -2722,7 +2728,7 @@ function renderFindByHome(){
    var G=FB_GROUPS[g];
    return '<button class="fbgroupcard" onclick="navTo(\'findby/'+g+'\')" aria-label="Open Find By · '+G.label+'">'
    +'<img src="'+G.img+'" alt="'+escA(G.alt)+'"'+posStyle(G.img)+' loading="eager" decoding="async">'
-   +'<span class="bd"><h3>'+G.label+'</h3><p>'+G.desc+'</p>'
+   +'<span class="bd"><h3>'+G.label+urduSpan(G.label)+'</h3><p>'+G.desc+'</p>'
    +'<span class="cats">'+FB_FACET_ORDER.map(function(f){return '<span>'+G.facets[f].label+'</span>'}).join("")+'</span>'
    +'<span class="go">'+G.records.length+' NCBI records · Open '+G.label+' →</span></span></button>'}).join("")+'</div>'
  +'<div class="fbnote"><h3>How this index was built — and its limits</h3>'
@@ -2805,7 +2811,7 @@ function renderTriHome(page){
    var m=triMeta(g);
    return '<button class="fbgroupcard" onclick="navTo(\''+page+"/"+g+'\')" aria-label="Open '+P.label+" · "+m.label+'">'
    +'<img src="'+m.img+'" alt="'+escA(m.alt)+'"'+posStyle(m.img)+' loading="eager" decoding="async">'
-   +'<span class="bd"><h3>'+m.label+"</h3><p>"+P.cards[g]+"</p>"
+   +'<span class="bd"><h3>'+m.label+urduSpan(m.label)+"</h3><p>"+P.cards[g]+"</p>"
    +'<span class="cats">'+m.cats.map(function(c){return "<span>"+esc(c)+"</span>"}).join("")+"</span>"
    +'<span class="go">'+m.portal+" records · "+m.ncbi+" NCBI records · Open "+m.label+" →</span></span></button>"}).join("")+"</div>"
  +"</div></section>")}
@@ -2865,15 +2871,15 @@ function cmpGenes(r){
 function cmpTable(group){
  var A=cmpRec(group,cmpState[group].a),C=cmpRec(group,cmpState[group].b);
  function row(l,f){return "<tr><td>"+l+"</td><td>"+f(A)+"</td><td>"+f(C)+"</td></tr>"}
- var head='<table class="cmp"><tr><th></th><th>'+esc(A.name)+"</th><th>"+esc(C.name)+"</th></tr>"
+ var head='<table class="cmp"><tr><th></th><th>'+esc(A.name)+urduSpan(A.name)+"</th><th>"+esc(C.name)+urduSpan(C.name)+"</th></tr>"
   +row("Scientific name",function(r){return "<em>"+esc(r.sci)+"</em>"});
  if(group==="microorganisms"){
-  head+=row("Category",function(r){return esc(r.cat)})
+  head+=row("Category",function(r){return esc(r.cat)+urduSpan(r.cat)})
    +row("Host group",function(r){return esc(r.host)})
    +row("Hosts",function(r){return esc(r.hosts)})
    +row("Disease / role",function(r){return esc(r.disease)});
  }else{
-  head+=row("Category",function(r){return esc(r.cat)})
+  head+=row("Category",function(r){return esc(r.cat)+urduSpan(r.cat)})
    +row("Use",function(r){return esc(r.use)})
    +row("Region",function(r){return esc(r.region)});
  }
@@ -2969,7 +2975,7 @@ function renderTriStats(group){
   var n=list.filter(function(r){return r.cat===c.name}).length;
   var papers=G.records.filter(function(r){return r.breeds.indexOf(c.name)>-1}).length;
   return '<button class="covrow" onclick="'+triOpenCat(group,c.name)+'" aria-label="Open '+escA(c.name)+'">'
-  +"<b>"+esc(c.name)+'</b><span class="covtrack"><i style="width:'+Math.round(n/maxCat*100)+'%;background:#147a68"></i></span>'
+  +"<b>"+esc(c.name)+urduSpan(c.name)+'</b><span class="covtrack"><i style="width:'+Math.round(n/maxCat*100)+'%;background:#147a68"></i></span>'
   +'<span class="c">'+n+" records<br>"+papers+" papers</span></button>"}).join("");
  var isMicro=group==="microorganisms";
  var h1=isMicro?'The unseen half, <em>counted.</em>':"Pakistan's green archive, <em>counted.</em>";
@@ -3237,7 +3243,7 @@ function renderTriTraits(group){
    +encodeURIComponent(cur)+"/"+encodeURIComponent(c.name)
    +'\')" aria-label="'+escA(name)+" — "+escA(cur)+' records">'
    +'<span class="ring"><img src="'+c.img+'" alt=""'+posStyle(c.img)+' loading="lazy" decoding="async"></span>'
-   +"<b>"+esc(name)+"</b></button>"}).join("");
+   +"<b>"+esc(name)+urduSpan(name)+"</b></button>"}).join("");
  showDetail('<section style="padding-top:0"><div class="wrap">'
  +pageTop("traits",triCrumb("traits",group))
  +triHero("traits",group,
@@ -3265,12 +3271,12 @@ function renderTriTraitRecords(group,trait,cat){
  showDetail('<div class="wrap">'
  +pageTop("traits/"+group,triCrumb("traits",group,trait+" · "+cat))
  +'<div class="tghero"><img src="'+c.img+'" alt="'+escA(c.alt)+'"'+posStyle(c.img)+">"
- +'<div><div class="kicker">Trait Explorer · '+FB_GROUPS[group].label+" · "+esc(trait)+"</div><h1>"+esc(cat)+"</h1>"
+ +'<div><div class="kicker">Trait Explorer · '+FB_GROUPS[group].label+" · "+esc(trait)+"</div><h1>"+esc(cat)+urduSpan(cat)+"</h1>"
  +'<p class="tgcountline">'+hits.length+(hits.length===1?" record":" records")+" known for "+esc(trait.toLowerCase())+"</p></div></div>"
  +'<section style="padding:6px 0 84px">'
  +hits.map(function(r){
    return '<button class="breedrow" onclick="'+triOpenRec(group,r.id)+'"><img loading="lazy" decoding="async" src="'+r.img+'" alt=""'+posStyle(r.img)+">"
-   +"<span><h3>"+esc(r.name)+"</h3><small>"+esc(r.sci)+" · "+esc(isMicro?r.disease:r.use)+"</small></span>"
+   +"<span><h3>"+esc(r.name)+urduSpan(r.name)+"</h3><small>"+esc(r.sci)+" · "+esc(isMicro?r.disease:r.use)+"</small></span>"
    +'<span class="hideS"><small>'+esc((r.genes||[]).join(" · "))+"</small></span>"
    +'<span class="hideS"><b style="color:var(--green);font-size:14.5px">'
    +((r.ncbi&&r.ncbi.length)?r.ncbi.length+(r.ncbi.length===1?" NCBI paper":" NCBI papers"):"No NCBI paper yet")
