@@ -630,6 +630,239 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 .trisec{padding:34px 0 84px}
 .trisec .miles{margin-top:6px}
 @media(max-width:640px){.tritraitwrap{padding:34px 20px 26px}.tribar{margin:22px 0 28px}}
+
+/* ================= final national-portal design pass =================
+   One disciplined system over every page type: deep green, teal and gold;
+   a consistent spacing rhythm; quiet motion that never gets in the way. */
+:root{
+ --green:#0a3a2b;--green2:#0f4f3a;--teal:#116c5b;--gold:#b28e2e;--gold2:#e6cc77;
+ --gold-ink:#7d5f14;--sand:#f3efe3;--paper:#fbf9f3;--ink:#1c2721;--muted:#55645b;
+ --faint:#68776d;--line:#e0d8c3;--line2:#eee8d8;
+ --shadow:0 1px 2px rgba(10,58,43,.05),0 12px 32px rgba(10,58,43,.07);
+ --shadow-lg:0 2px 6px rgba(10,58,43,.06),0 28px 60px rgba(10,58,43,.14);
+ --r:20px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+html{-webkit-text-size-adjust:100%}
+body{text-rendering:optimizeLegibility}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+::selection{background:rgba(178,142,46,.35);color:var(--green)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+nav :focus-visible,footer :focus-visible,.hero :focus-visible,#traits :focus-visible,
+.fbhero :focus-visible,.tritraitwrap :focus-visible{outline-color:var(--gold2)}
+.skip{position:absolute;left:16px;top:-64px;z-index:120;background:#fff;color:var(--green);
+ font-weight:700;font-size:14px;padding:11px 18px;border-radius:0 0 12px 12px;
+ box-shadow:var(--shadow-lg);transition:top .2s var(--ease);text-decoration:none}
+.skip:focus{top:0}
+
+/* logo lockup: double gold ring, helix mark, quiet wordmark */
+.logo{gap:13px;padding:8px 2px;border-radius:14px}
+.mark{width:44px;height:44px;border:1px solid rgba(230,204,119,.85);
+ background:radial-gradient(circle at 50% 38%,rgba(230,204,119,.16),rgba(230,204,119,.03) 68%);
+ box-shadow:inset 0 0 0 3px rgba(10,58,43,.9),inset 0 0 0 4px rgba(230,204,119,.35);
+ transition:transform .35s var(--ease),border-color .2s}
+.logo:hover .mark{transform:rotate(-6deg) scale(1.04);border-color:var(--gold2)}
+.logo b{font-size:24px;letter-spacing:.015em}
+.logo b i{font-style:normal;color:var(--gold2)}
+.logo small{font-size:8.5px;letter-spacing:.17em;color:#b7cec0;margin-top:5px}
+nav{border-bottom:1px solid rgba(230,204,119,.28)}
+.nlink{border-radius:99px}
+.menubtn{border-radius:12px}
+
+/* hero */
+.hero{background:radial-gradient(980px 560px at 86% -12%,#165c43 0%,transparent 62%),
+ radial-gradient(700px 420px at -10% 110%,rgba(17,108,91,.55) 0%,transparent 60%),var(--green)}
+.herogrid{padding:78px 28px 74px}
+.hero h1{letter-spacing:-.014em}
+.hero p.lede{color:#d2e2d8}
+.searchrow{border-radius:16px;padding:6px;box-shadow:0 24px 50px rgba(0,0,0,.32),inset 0 0 0 1px rgba(230,204,119,.35)}
+.searchrow:focus-within{box-shadow:0 24px 50px rgba(0,0,0,.32),0 0 0 3px rgba(230,204,119,.55)}
+.searchrow button{border-radius:11px;padding:12px 24px;min-height:46px;transition:background .18s,transform .18s var(--ease)}
+.searchrow button:hover{transform:translateY(-1px)}
+.chip{min-height:38px;padding:8px 15px;background:rgba(255,255,255,.05)}
+.chip:hover{background:rgba(230,204,119,.12)}
+.heronote{color:#aec9b8}.heronote b{color:#e2efe6}
+.mainphoto{border-radius:210px 210px 22px 22px;border-color:rgba(230,204,119,.6)}
+.mainphoto .caption{backdrop-filter:blur(8px);border-radius:14px;padding:13px 18px;max-width:min(320px,calc(100% - 150px));line-height:1.55}
+.o2{bottom:118px}
+.orbit{border-width:5px;outline-color:rgba(230,204,119,.9);transition:transform .3s var(--ease)}
+button.orbit:hover{outline:2px solid var(--gold2);outline-offset:3px}
+.o3 img{object-position:64% 54%}
+.dnaseq{color:rgba(230,204,119,.75)}
+
+/* stats strip */
+.stats{box-shadow:0 1px 0 var(--line2)}
+.stat{padding:28px 22px 26px;transition:background .2s}
+button.stat:hover{background:linear-gradient(180deg,#fff,var(--paper))}
+.stat b{font-size:31px}
+.stat em{color:var(--faint)}
+
+/* sections + headings */
+section{padding:84px 0}
+.sec-head{margin-bottom:44px}
+.sec-head h2{letter-spacing:-.013em}
+.kicker,.eyebrow{font-size:11px;letter-spacing:.21em}
+
+/* cards: one family everywhere */
+.groupcard,.card,.fbcard,.fbgroupcard,.dircard,.mile,.panel,.fbrec,.fbnote,
+.recindex,.geneblock,.insight,.fbsubmit,.tritraitwrap,.fbhero{border-radius:var(--r)}
+.groupcard,.card,.fbcard,.fbgroupcard,.dircard,.otherg,.fbsp,.breedrow{
+ transition:transform .32s var(--ease),box-shadow .32s var(--ease),border-color .25s}
+.groupcard:hover,.card:hover,.fbcard:hover,.fbgroupcard:hover,.dircard:hover{
+ transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#cdb877}
+.otherg:hover,.fbsp:hover{transform:translateY(-4px)}
+.breedrow:hover{transform:translateY(-2px)}
+.groupphoto img,.card .ph img,.fbgroupcard img,.otherg img,.fbsp img{
+ transition:transform .8s var(--ease)}
+.groupcard:hover .groupphoto img,.card:hover .ph img,
+.fbgroupcard:hover img,.otherg:hover img,.fbsp:hover img{transform:scale(1.055)}
+.groupphoto:after,.card .ph:after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(180deg,transparent 72%,rgba(10,58,43,.14));opacity:0;transition:opacity .35s}
+.groupcard:hover .groupphoto:after,.card:hover .ph:after{opacity:1}
+.card .ph{position:relative}
+.catbadge{backdrop-filter:blur(6px);border:1px solid rgba(230,204,119,.35)}
+.gcount b,.fbcard .cnt{font-variant-numeric:tabular-nums}
+.dircard .num,.fbcard .num{color:var(--gold-ink)}
+.dircard .go,.fbcard .go,.fbgroupcard .go,.cardgo{letter-spacing:.01em}
+.mile{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .25s}
+.mile:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#cdb877}
+.mile .yr{color:var(--teal)}
+
+/* buttons, pills, chips: consistent shape, lift and press */
+.btn,.groupgo,.fbopen,.morebtn,.insight button,.mile .open,.backbtn,.tribtn,
+.tab,.pill,.fbchip,.traitbtn,.region,.genebtn,.legend button{
+ transition:background .18s,color .18s,border-color .18s,
+ transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn,.groupgo,.fbopen,.morebtn,.insight button,.mile .open{border-radius:12px;letter-spacing:.01em}
+.btn:hover,.groupgo:hover,.fbopen:hover,.insight button:hover,.mile .open:hover{
+ background:var(--green2);transform:translateY(-1px);box-shadow:0 10px 22px rgba(10,58,43,.22)}
+.btn.gold:hover,.morebtn:hover{background:var(--gold2)}
+.btn.ghost:hover{background:var(--paper);box-shadow:var(--shadow)}
+.pill{min-height:40px;padding:8px 15px;background:#fff}
+.pill:hover,.fbchip:hover,.tab:hover,.region:hover,.genebtn:hover{
+ transform:translateY(-1px);box-shadow:var(--shadow)}
+.groupbd .pill{background:var(--paper)}
+.groupbd .pill:hover{background:#fff}
+.tab.active,.fbchip.active,.tribtn.active{box-shadow:0 8px 18px rgba(10,58,43,.2)}
+.tribtn:hover{transform:translateY(-1px)}
+.backbtn:hover{transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+button:active{opacity:1}
+.btn:active,.groupgo:active,.fbopen:active,.pill:active,.tab:active,
+.tribtn:active,.chip:active,.traitbtn:active{transform:translateY(0) scale(.985)}
+
+/* circles */
+.circle .ring,.tcircle .ring{transition:transform .35s var(--ease),border-color .25s,box-shadow .35s var(--ease)}
+.circle:hover .ring,.tcircle:hover .ring{transform:translateY(-5px);box-shadow:var(--shadow-lg)}
+.circle img,.tcircle img{transition:transform .8s var(--ease)}
+.circle:hover img,.tcircle:hover img{transform:scale(1.06)}
+
+/* images: calm placeholder, gentle arrival, never a broken box */
+img{background:linear-gradient(140deg,#e7dfc8,#cfdcc9 58%,#b9cdbd);transition:opacity .55s var(--ease)}
+img.ph-ld{opacity:.4}
+img.ph-ok{opacity:1}
+img.ph-fail{opacity:1;background:linear-gradient(140deg,#e7dfc8,#c3d4c2)}
+.detailhero .photo,.grouphero .photo,.fbsphead .photo,.fbherophoto{
+ border:1px solid rgba(10,58,43,.12)}
+.detailhero .photo img,.grouphero .photo img{transition:transform .9s var(--ease)}
+.detailhero .photo:hover img,.grouphero .photo:hover img{transform:scale(1.03)}
+
+/* tables + data panels */
+.panel{padding:30px}
+table.data th{color:var(--muted);border-bottom-color:#d8cfae}
+table.data td{font-variant-numeric:tabular-nums}
+table.data tbody tr{transition:background .15s}
+table.data tbody tr:hover td{background:var(--paper)}
+.cmp td:first-child{color:var(--muted)}
+.kpi{border-radius:16px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.kpi:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.facts dt{color:var(--muted)}
+.srcnote{color:var(--faint)}
+.covrow{min-height:44px;border-radius:10px}
+.region{min-height:58px}
+
+/* forms */
+.filterrow input,.filterrow select,select.sel,.fbrow input,.fbrow select{
+ border-radius:12px;transition:border-color .18s,box-shadow .18s}
+.filterrow input:focus,.filterrow select:focus,select.sel:focus,
+.fbrow input:focus,.fbrow select:focus{box-shadow:0 0 0 3px rgba(178,142,46,.22)}
+.controls,.fbcontrols{border-radius:var(--r)}
+
+/* research cards + tags */
+.fbid{color:var(--gold-ink)}
+.fbrec{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .25s}
+.fbrec:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#cdb877}
+button.fbtag{min-height:32px;padding:5px 12px}
+.geneblock .gcount,.dropmenu .dn{color:var(--gold-ink)}
+.tab .n,.fbchip .n{color:var(--gold-ink)}
+.tab.active .n,.fbchip.active .n{color:var(--gold2)}
+
+/* empty states */
+.empty,.fbempty{border:1.5px dashed #d8cfae;border-radius:var(--r);background:#fff;
+ padding:60px 24px;color:var(--muted);font-size:15px;line-height:1.7}
+.empty b,.fbempty b{font-family:"Source Serif 4",serif;font-size:21px;color:var(--green);
+ display:block;margin-bottom:6px;font-weight:600}
+
+/* footer: national-portal close, no invented endorsements */
+footer{padding:72px 0 40px;border-top:3px solid rgba(230,204,119,.55);
+ background:radial-gradient(820px 380px at 88% -10%,#14573f 0%,transparent 60%),var(--green)}
+.footbrand{display:flex;align-items:center;gap:14px;margin-bottom:30px}
+.footbrand .mark{width:48px;height:48px}
+.footbrand b{font-family:"Source Serif 4",serif;font-size:26px;font-weight:600;color:#fff;
+ display:block;line-height:1.05}
+.footbrand b i{font-style:normal;color:var(--gold2)}
+.footbrand small{display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+ color:#b7cec0;margin-top:5px;font-weight:600}
+footer .motto{max-width:860px}
+.footnav{gap:4px 24px;border-top:1px solid rgba(255,255,255,.13);padding-top:26px}
+.footnav button{min-height:38px;padding:7px 0;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
+.footnav button:hover{color:var(--gold2);border-bottom-color:rgba(230,204,119,.6)}
+.footgrid{color:#b7cec0}
+#toast{border:1px solid rgba(230,204,119,.4);border-radius:14px}
+
+@keyframes pageIn{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page-in{animation-duration:.32s}
+
+/* mobile refinement */
+@media(max-width:1020px){
+ .herogrid{padding:56px 28px 60px}
+ section{padding:68px 0}
+}
+@media(max-width:640px){
+ section{padding:54px 0}
+ .herogrid{padding:44px 18px 50px;gap:36px}
+ .hero p.lede{font-size:16px}
+ .logo b{font-size:22px}.mark{width:40px;height:40px}
+ .statsgrid .stat{padding:22px 18px 20px}
+ .stat b{font-size:27px}
+ .groupbd{padding:22px 20px 24px}
+ .groupbd h3{font-size:27px}
+ .gcount b{font-size:31px}
+ .panel{padding:23px 19px}
+ .fbhero{padding:34px 22px 30px;border-radius:18px}
+ .tritraitwrap{border-radius:18px}
+ .footbrand{gap:12px}.footbrand .mark{width:44px;height:44px}
+ footer{padding:56px 0 34px}
+ .footgrid{flex-direction:column;gap:14px}
+ .detailhero .photo,.grouphero .photo{border-radius:18px}
+ .chip{min-height:40px}
+ .pill{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .groupcard:hover,.card:hover,.fbcard:hover,.fbgroupcard:hover,.dircard:hover,
+ .otherg:hover,.fbsp:hover,.breedrow:hover,.mile:hover,.fbrec:hover,.kpi:hover,
+ .circle:hover .ring,.tcircle:hover .ring,.btn:hover,.groupgo:hover,
+ .pill:hover,.tab:hover,.tribtn:hover{transform:none}
+ .groupcard:hover .groupphoto img,.card:hover .ph img,.fbgroupcard:hover img,
+ .circle:hover img,.tcircle:hover img{transform:none}
+}
+@media print{
+ nav,.menubtn,.backbtn,#toast,.searchbox,.chips{display:none!important}
+ body{background:#fff}section{padding:36px 0}
+ .groupcard,.card,.panel,.mile{box-shadow:none;break-inside:avoid}
+ footer{background:#fff;color:#333;border-top:1px solid #ccc}
+ footer .motto,.footbrand b{color:var(--green)}
+}
 </style>
 <script>
 /* Image loader shim: on the published site photos ship as assets/*.jpg.b64
@@ -696,8 +929,9 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 </script>
 </head>
 <body>
+<a class="skip" href="#homeView">Skip to content</a>
 <nav id="topNav"><div class="wrap navin">
-<button class="logo" onclick="navTo('home')" aria-label="AGRoP home"><span class="mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3c10 4 0 14 10 18M17 3C7 7 17 17 7 21M8.5 6h7M8 12h8M8.5 18h7"/></svg></span><span><b>AGRoP</b><small>Animal Genomic Resources of Pakistan</small></span></button>
+<button class="logo" onclick="navTo('home')" aria-label="AGRoP home"><span class="mark"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M7.5 2.8c9 4.4 0 14 9 18.4M16.5 2.8c-9 4.4 0 14-9 18.4"/><path d="M8.6 5.6h6.8M7.9 9.4h8.2M7.9 14.6h8.2M8.6 18.4h6.8" stroke-width="1.3" opacity=".75"/><circle cx="7.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/></svg></span><span><b>AGR<i>o</i>P</b><small>Animal Genomic Resources of Pakistan</small></span></button>
 <button class="menubtn" id="menuBtn" onclick="toggleMenu()" aria-expanded="false" aria-label="Open menu"><i></i>Menu</button>
 <div class="navlinks" id="navLinks">
 <button class="nlink" data-nav="home" onclick="navTo('home')">Home</button>
@@ -739,7 +973,7 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 <p class="heronote rv rv4"><span>◆</span><span><b>Every figure is sourced.</b> PBS Agricultural Census 2024, Pakistan Economic Survey 2025–26, IUCN and peer-reviewed genomics papers. Last updated 23 December 2026.</span></p>
 </div>
 <div class="collage rv rv2" id="collage">
-<button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor</b>Capra falconeri · National animal · IUCN Near Threatened<i>Open markhor records →</i></span></button>
+<button class="mainphoto" onclick="openSpecies('markhor')" aria-label="Open the Markhor records"><img src="assets/markhor.jpg" alt="Markhor in the mountains of Pakistan" fetchpriority="high"><span class="caption"><b>Markhor</b>Capra falconeri · National animal<br>IUCN Near Threatened<i>Open markhor records →</i></span></button>
 <button class="orbit o1" onclick="openSpecies('cattle')" aria-label="Open the Cattle records"><img src="assets/cattle.jpg" alt="Sahiwal cattle" decoding="async"></button>
 <button class="orbit o2" onclick="openSpecies('leopard')" aria-label="Open the Snow Leopard records"><img src="assets/leopard.jpg" alt="Snow leopard" decoding="async"></button>
 <button class="orbit o3" onclick="openSpecies('dolphin')" aria-label="Open the Indus River Dolphin record"><img src="assets/dolphin.jpg" alt="Indus river dolphin" decoding="async"></button>
@@ -858,7 +1092,8 @@ button.fbtag:hover{border-color:var(--gold);color:var(--green)}
 <main id="detailView" class="hidden"></main>
 
 <footer><div class="wrap">
-<div class="eyebrow">AGRoP · Animal Genomic Resources of Pakistan</div>
+<div class="footbrand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><path d="M7.5 2.8c9 4.4 0 14 9 18.4M16.5 2.8c-9 4.4 0 14-9 18.4"/><path d="M8.6 5.6h6.8M7.9 9.4h8.2M7.9 14.6h8.2M8.6 18.4h6.8" stroke-width="1.3" opacity=".75"/><circle cx="7.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="2.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="7.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="16.5" cy="21.2" r="1.15" fill="currentColor" stroke="none"/></svg></span><span><b>AGR<i>o</i>P</b><small>Animal Genomic Resources of Pakistan</small></span></div>
+<div class="eyebrow">A National Archive of Animal Genomes</div>
 <p class="motto" style="margin:20px 0 0">Sequence once. Understand genes. <em>Improve breeds. Conserve diversity.</em></p>
 <div class="footnav"><button onclick="navTo('home')">Home</button><button onclick="openGroup('Livestock')">Livestock</button><button onclick="openGroup('Farming')">Farming</button><button onclick="openGroup('Wildlife')">Wildlife</button><button onclick="openGroup('Birds')">Birds</button><button onclick="openGroup('Companion')">Companion</button><button onclick="navTo('micro')">Microorganisms</button><button onclick="openMicroCat('Bacteria')">Bacteria</button><button onclick="openMicroCat('Viruses')">Viruses</button><button onclick="openMicroCat('Parasites')">Parasites</button><button onclick="openMicroCat('Metagenomics')">Metagenomics</button><button onclick="navTo('plants')">Plants</button><button onclick="openPlantCat('Forests')">Forests</button><button onclick="openPlantCat('Floriculture')">Floriculture</button><button onclick="openPlantCat('Fodder')">Fodder</button><button onclick="openPlantCat('Forage')">Forage</button><button onclick="openPlantCat('Medicinal Herbs &amp; Shrubs')">Medicinal Herbs &amp; Shrubs</button><button onclick="openPlantCat('Cash Crops')">Cash Crops</button><button onclick="navTo('explorer')">Species Explorer</button><button onclick="navTo('statistics')">Statistics</button><button onclick="navTo('genomics')">Genomics</button><button onclick="navTo('traits')">Traits</button><button onclick="navTo('findby')">Find By</button><button onclick="navTo('compare')">Compare</button></div>
 <div class="footgrid"><span>Decode, Discover, Improve and Conserve — using animal genomic data.</span><span>Public data baseline · PBS Census 2024 · Economic Survey 2025–26 · IUCN · peer-reviewed genomics<br>Last updated 23 December 2026</span></div>
@@ -1175,6 +1410,7 @@ var IMG_POS={"assets/poultry.jpg":"52% 26%","assets/horse.jpg":"56% 24%",
  "assets/markhor.jpg":"56% 34%","assets/leopard.jpg":"38% 42%",
  "assets/common-leopard.jpg":"50% 40%","assets/donkey.jpg":"50% 42%",
  "assets/wolf.jpg":"50% 46%","assets/duck.jpg":"44% 40%",
+ "assets/dolphin.jpg":"64% 54%","assets/cattle.jpg":"50% 42%",
  "assets/goat.jpg":"50% 38%","assets/bear.jpg":"40% 38%",
  "assets/parasite.jpg":"38% 58%"};
 function posStyle(src){var p=IMG_POS[src];return p?' style="object-position:'+p+'"':""}
@@ -1210,7 +1446,7 @@ document.querySelectorAll("img").forEach(imgPrep);
 var imgIO=("IntersectionObserver" in window)?new IntersectionObserver(function(es){
  es.forEach(function(e){
   if(e.isIntersecting){e.target.loading="eager";imgIO.unobserve(e.target)}})},
- {rootMargin:"900px 0px"}):null;
+ {rootMargin:"1500px 0px"}):null;
 function imgWatch(im){imgPrep(im);if(imgIO&&im.loading==="lazy")imgIO.observe(im)}
 document.querySelectorAll("img").forEach(imgWatch);
 if(window.MutationObserver){
@@ -1544,7 +1780,7 @@ function renderSpeciesPage(id){
  var sp=SPECIES.filter(function(s){return s.id===id})[0]; if(!sp)return;
  var w=sp.breeds.filter(function(b){return b.st==="W"}).length;
  showDetail('<div class="wrap">'+pageTop("group/"+encodeURIComponent(sp.cat),crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <b>'+sp.name+'</b>')
- +'<div class="detailhero"><div class="photo"><img loading="lazy" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.cat+'</span></div><div>'
+ +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.cat+'</span></div><div>'
  +'<div class="kicker">'+sp.cat+' group</div><h1>'+sp.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+'</div><p class="lede">'+sp.desc+'</p>'
  +'<div class="kpis"><div class="kpi"><b>'+sp.pop+'</b><span>Population</span><em>'+sp.popNote+'</em></div><div class="kpi"><b>'+sp.breeds.length+'</b><span>Records</span></div><div class="kpi"><b>'+studied(sp)+'</b><span>With published genetics</span></div><div class="kpi"><b>'+w+'</b><span>Whole-genome data</span></div></div>'
  +'<span class="barlab"><span>Records with published genetics</span><span>'+studied(sp)+' / '+sp.breeds.length+'</span></span><span class="bar" style="height:8px"><i style="width:'+coverage(sp)+'%"></i></span>'
@@ -1563,7 +1799,7 @@ function renderBreedPage(id,name){
  var b=sp.breeds.filter(function(x){return x.name===name})[0]; if(!b)return renderSpeciesPage(id);
  var related=allBreeds().filter(function(x){return x.b!==b&&x.b.traits.some(function(t){return b.traits.indexOf(t)>-1})&&x.sp.cat===sp.cat}).slice(0,8);
  showDetail('<div class="wrap">'+pageTop("animal/"+sp.id,crumbHome()+' › <button onclick="openGroup('+q(sp.cat)+')">'+sp.cat+'</button> › <button onclick="openSpecies('+q(sp.id)+')">'+sp.name+'</button> › <b>'+b.name+'</b>')
- +'<div class="detailhero"><div class="photo"><img loading="lazy" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
+ +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+sp.img+'" alt="'+sp.name+'"'+posStyle(sp.img)+'><span class="catbadge">'+sp.name+' · '+b.region+'</span></div><div>'
  +badge(b)+'<h1>'+b.name+'</h1><div class="sci" style="font-size:15px">'+sp.sci+' · '+b.region+', Pakistan</div><p class="lede">'+b.note+'</p>'
  +'<div class="kpis" style="grid-template-columns:repeat(2,1fr)"><div class="kpi"><b>'+(b.pop||"Not published")+'</b><span>Population</span><em>'+(b.popNote||"No reliable published figure found")+'</em></div><div class="kpi"><b style="font-size:20px">'+b.purpose+'</b><span>Purpose / status</span><em>'+b.region+'</em></div></div>'
  +geneBlock(sp,b)
@@ -1671,7 +1907,7 @@ function renderGroupPage(name){
  +'<span class="barlab"><span>Records with published genetics</span><span>'+st+' / '+n+'</span></span>'
  +'<span class="bar" style="height:8px"><i style="width:'+Math.round(st/n*100)+'%"></i></span>'
  +'<p class="srcnote">Status reflects published evidence found in December 2026. Every record carries its own citation.</p></div>'
- +'<div class="photo"><img loading="lazy" decoding="async" src="'+g.img+'" alt="'+g.alt+'" style="object-position:'+(g.pos||"50% 50%")+'"></div></div>'
+ +'<div class="photo"><img loading="eager" decoding="async" src="'+g.img+'" alt="'+g.alt+'" style="object-position:'+(g.pos||"50% 50%")+'"></div></div>'
  +'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">Animals in this group</div><h2>Choose an animal. Follow its genome.</h2></div>'
  +'<p>Each animal has its own page — population, breeds and populations, and the genetics research actually published on every record.</p></div>'
  +'<div class="grid"'+(types.length===1?' style="grid-template-columns:minmax(0,560px)"':"")+'>'+types.map(speciesCard).join("")+'</div></section>'
@@ -1759,7 +1995,7 @@ function renderMicroHome(){
  +'<div class="kpi"><b>'+microWithNcbi(MICRO)+'</b><span>With Pakistani NCBI research</span></div>'
  +'<div class="kpi"><b>'+microNcbi(MICRO)+'</b><span>NCBI papers indexed</span></div></div>'
  +'<p class="srcnote">'+MICRO.filter(function(m){return m.host==="Animals"}).length+' animal-host and '+MICRO.filter(function(m){return m.host==="Plants"}).length+' plant-host records, counted separately from the '+ALL.length+' animal breed &amp; population records. NCBI papers retrieved 22–23 December 2026; where no Pakistani record was found, the record says so.</p></div>'
- +'<div class="photo"><img loading="lazy" decoding="async" src="assets/metagenomics.jpg" alt="A scientist pipetting samples beside DNA sequencing data" style="object-position:50% 45%"></div></div>'
+ +'<div class="photo"><img loading="eager" decoding="async" src="assets/metagenomics.jpg" alt="A scientist pipetting samples beside DNA sequencing data" style="object-position:50% 45%"></div></div>'
  +'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">Four Categories</div><h2>Choose a category. Follow the microbe.</h2></div>'
  +'<p>Bacteria, Viruses, Parasites and Metagenomics — each with its own page and two host groups, Animals and Plants, the same way Livestock, Farming, Wildlife, Birds and Companion work for animals.</p></div>'
  +'<div class="microgrid">'+MICRO_CATS.map(microCard).join("")+'</div></section>'
@@ -1771,7 +2007,7 @@ function microHostCard(name,h){
  var recs=microHostRecords(name,h),img=microHostImg(name,h);
  var names=recs.slice(0,4).map(function(m){return m.name}).join(", ")+(recs.length>4?", and more":"");
  return '<button class="fbgroupcard" onclick="openMicroHost('+q(name)+','+q(h)+')" aria-label="Open '+name+' in '+h+'">'
- +'<img src="'+img+'" alt="'+(h==="Plants"?"Host plants":"Host animals")+' for '+name+'"'+posStyle(img)+' loading="lazy" decoding="async">'
+ +'<img src="'+img+'" alt="'+(h==="Plants"?"Host plants":"Host animals")+' for '+name+'"'+posStyle(img)+' loading="eager" decoding="async">'
  +'<span class="bd"><h3>'+h+'</h3><p>'+names+'.</p>'
  +'<span class="cats"><span>'+microWithNcbi(recs)+' of '+recs.length+' with NCBI research</span><span>'+microNcbi(recs)+' papers</span></span>'
  +'<span class="go">'+recs.length+' records · Open '+h+' →</span></span></button>'}
@@ -1790,7 +2026,7 @@ function renderMicroCat(name,host){
  +'<div class="kpi"><b>'+microNcbi(recs)+'</b><span>NCBI papers indexed</span></div>'
  +'<div class="kpi"><b>'+(recs.length-microWithNcbi(recs))+'</b><span>No record found yet</span></div></div>'
  +'<p class="srcnote">NCBI papers retrieved 22–23 December 2026. Photographs on record cards show the host '+(host==="Plants"?"plant":"animal or plant")+'.</p></div>'
- +'<div class="photo"><img loading="lazy" decoding="async" src="'+(host?microHostImg(name,host):c.img)+'" alt="'+(host?microHostCopy(name,host).alt:c.alt)+'" style="object-position:'+(host?"50% 42%":(c.pos||"50% 50%"))+'"></div></div>'
+ +'<div class="photo"><img loading="eager" decoding="async" src="'+(host?microHostImg(name,host):c.img)+'" alt="'+(host?microHostCopy(name,host).alt:c.alt)+'" style="object-position:'+(host?"50% 42%":(c.pos||"50% 50%"))+'"></div></div>'
  +(host
   ?'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">'+name+' · '+host+'</div><h2>Choose a microorganism. See the evidence.</h2></div>'
    +'<p>Host '+(host==="Plants"?"plants":"animals")+','+' disease or relevance, Pakistan status, genes and markers studied, and the NCBI papers behind each record.</p></div>'
@@ -1817,7 +2053,7 @@ function renderMicroRecord(id){
  var related=microHostRecords(m.cat,m.host).filter(function(x){return x.id!==m.id});
  showDetail('<div class="wrap">'+pageTop("microcat/"+encodeURIComponent(m.cat)+"/"+encodeURIComponent(m.host),
    crumbHome()+' › <button onclick="navTo(\'micro\')">Microorganisms</button> › <button onclick="openMicroCat('+q(m.cat)+')">'+m.cat+'</button> › <button onclick="openMicroHost('+q(m.cat)+','+q(m.host)+')">'+m.host+'</button> › <b>'+m.name+'</b>')
- +'<div class="detailhero"><div class="photo"><img loading="lazy" decoding="async" src="'+m.img+'" alt="Host '+(m.host==="Plants"?"plant":"animal")+': '+escA(m.hosts)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+m.host+' · Host: '+esc(m.hosts.split("(")[0].trim())+'</span></div><div>'
+ +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+m.img+'" alt="Host '+(m.host==="Plants"?"plant":"animal")+': '+escA(m.hosts)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+m.host+' · Host: '+esc(m.hosts.split("(")[0].trim())+'</span></div><div>'
  +(m.ncbi.length?'<span class="microbadge">'+m.ncbi.length+' Pakistani NCBI '+(m.ncbi.length===1?"paper":"papers")+' indexed</span>'
    :'<span class="microbadge none">No Pakistani NCBI record found yet</span>')
  +'<h1>'+m.name+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
@@ -1919,7 +2155,7 @@ function renderPlantHome(){
  +'<div class="kpi"><b>'+plantWithNcbi(PLANTS)+'</b><span>With Pakistani NCBI research</span></div>'
  +'<div class="kpi"><b>'+plantNcbi(PLANTS)+'</b><span>NCBI papers indexed</span></div></div>'
  +'<p class="srcnote">Counted separately from the '+ALL.length+' animal breed &amp; population records and the '+MICRO.length+' microorganism records. NCBI papers retrieved 23 December 2026; where no Pakistani record was found, the record says so.</p></div>'
- +'<div class="photo"><img loading="lazy" decoding="async" src="assets/plant-chir-pine.jpg" alt="Chir pine forest in the hills of Pakistan" style="object-position:50% 50%"></div></div>'
+ +'<div class="photo"><img loading="eager" decoding="async" src="assets/plant-chir-pine.jpg" alt="Chir pine forest in the hills of Pakistan" style="object-position:50% 50%"></div></div>'
  +'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">Six Categories</div><h2>Choose a category. Follow the plant.</h2></div>'
  +'<p>Forests, Floriculture, Fodder, Forage, Medicinal Herbs &amp; Shrubs and Cash Crops — each with its own page, the same way Livestock, Farming, Wildlife, Birds and Companion work for animals.</p></div>'
  +'<div class="plantgrid">'+PLANT_CATS.map(plantCard).join("")+'</div></section>'
@@ -1938,7 +2174,7 @@ function renderPlantCat(name){
  +'<div class="kpi"><b>'+plantNcbi(recs)+'</b><span>NCBI papers indexed</span></div>'
  +'<div class="kpi"><b>'+(recs.length-plantWithNcbi(recs))+'</b><span>No record found yet</span></div></div>'
  +'<p class="srcnote">NCBI papers retrieved 23 December 2026.</p></div>'
- +'<div class="photo"><img loading="lazy" decoding="async" src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+(c.pos||"50% 50%")+'"></div></div>'
+ +'<div class="photo"><img loading="eager" decoding="async" src="'+c.img+'" alt="'+c.alt+'" style="object-position:'+(c.pos||"50% 50%")+'"></div></div>'
  +'<section style="padding:6px 0 64px"><div class="sec-head"><div><div class="kicker">'+name+' Records</div><h2>Choose a plant. See the evidence.</h2></div>'
  +'<p>Use, region in Pakistan, Pakistan status, genes and markers studied, and the NCBI papers behind each record.</p></div>'
  +'<div class="grid">'+recs.map(plantRecordCard).join("")+'</div></section>'
@@ -1952,7 +2188,7 @@ function renderPlantRecord(id){
  var related=plantRecords(m.cat).filter(function(x){return x.id!==m.id});
  showDetail('<div class="wrap">'+pageTop("plantcat/"+encodeURIComponent(m.cat),
    crumbHome()+' › <button onclick="navTo(\'plants\')">Plants</button> › <button onclick="openPlantCat('+q(m.cat)+')">'+m.cat+'</button> › <b>'+m.name+'</b>')
- +'<div class="detailhero"><div class="photo"><img loading="lazy" decoding="async" src="'+m.img+'" alt="'+escA(m.name)+' — '+escA(m.sci)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+esc(m.region)+'</span></div><div>'
+ +'<div class="detailhero"><div class="photo"><img loading="eager" decoding="async" src="'+m.img+'" alt="'+escA(m.name)+' — '+escA(m.sci)+'" style="object-position:'+(m.pos||"50% 50%")+'"><span class="catbadge">'+m.cat+' · '+esc(m.region)+'</span></div><div>'
  +(m.ncbi.length?'<span class="microbadge">'+m.ncbi.length+' Pakistani NCBI '+(m.ncbi.length===1?"paper":"papers")+' indexed</span>'
    :'<span class="microbadge none">No Pakistani NCBI record found yet</span>')
  +'<h1>'+m.name+'</h1><div class="sci" style="font-size:15px">'+m.sci+'</div>'
@@ -2130,7 +2366,7 @@ function renderFindBy(group,facet,value){
   head='<div class="fbsphead"><div><div class="kicker">Find By · '+G.label+' · By Species</div>'
   +'<h1 class="serif" style="font-size:clamp(34px,4.4vw,52px);color:var(--green);margin:13px 0 10px">'+esc(value)+' research</h1>'
   +'<p style="color:var(--muted);margin:0;font-size:15.5px;line-height:1.72;max-width:560px">'+n+' NCBI '+(n===1?"record":"records")+' indexed for '+esc(value)+' — research by Pakistani authors or on Pakistani populations. Search within them, or switch below.</p></div>'
-  +(img?'<div class="photo"><img loading="lazy" decoding="async" src="'+img+'" alt="'+escA(value)+'"'+posStyle(img)+'></div>':'<div class="noimg" aria-hidden="true">'+esc(value.charAt(0))+'</div>')+'</div>';
+  +(img?'<div class="photo"><img loading="eager" decoding="async" src="'+img+'" alt="'+escA(value)+'"'+posStyle(img)+'></div>':'<div class="noimg" aria-hidden="true">'+esc(value.charAt(0))+'</div>')+'</div>';
  }else{
   head='<div class="fbhead"><div class="kicker">Find By · '+G.label+' · NCBI Research Index</div><h1>'+F.label+'</h1><p>'+F.desc+'</p></div>';
  }
@@ -2389,7 +2625,7 @@ function renderFindByHome(){
  +'<div class="fbgroupgrid">'+order.map(function(g){
    var G=FB_GROUPS[g];
    return '<button class="fbgroupcard" onclick="navTo(\'findby/'+g+'\')" aria-label="Open Find By · '+G.label+'">'
-   +'<img src="'+G.img+'" alt="'+escA(G.alt)+'"'+posStyle(G.img)+' loading="lazy" decoding="async">'
+   +'<img src="'+G.img+'" alt="'+escA(G.alt)+'"'+posStyle(G.img)+' loading="eager" decoding="async">'
    +'<span class="bd"><h3>'+G.label+'</h3><p>'+G.desc+'</p>'
    +'<span class="cats">'+FB_FACET_ORDER.map(function(f){return '<span>'+G.facets[f].label+'</span>'}).join("")+'</span>'
    +'<span class="go">'+G.records.length+' NCBI records · Open '+G.label+' →</span></span></button>'}).join("")+'</div>'
@@ -2472,7 +2708,7 @@ function renderTriHome(page){
  +'<div class="fbgroupgrid">'+TRI_ORDER.map(function(g){
    var m=triMeta(g);
    return '<button class="fbgroupcard" onclick="navTo(\''+page+"/"+g+'\')" aria-label="Open '+P.label+" · "+m.label+'">'
-   +'<img src="'+m.img+'" alt="'+escA(m.alt)+'"'+posStyle(m.img)+' loading="lazy" decoding="async">'
+   +'<img src="'+m.img+'" alt="'+escA(m.alt)+'"'+posStyle(m.img)+' loading="eager" decoding="async">'
    +'<span class="bd"><h3>'+m.label+"</h3><p>"+P.cards[g]+"</p>"
    +'<span class="cats">'+m.cats.map(function(c){return "<span>"+esc(c)+"</span>"}).join("")+"</span>"
    +'<span class="go">'+m.portal+" records · "+m.ncbi+" NCBI records · Open "+m.label+" →</span></span></button>"}).join("")+"</div>"
@@ -2483,7 +2719,7 @@ function triHero(page,group,h1,intro,stats){
  +"<h1>"+h1+"</h1><p>"+intro+"</p>"
  +'<div class="fbstats">'+stats.map(function(s){
    return "<div><b>"+s[0]+"</b><span>"+s[1]+"</span></div>"}).join("")+'</div></div>'
- +'<div class="fbherophoto"><img src="'+G.img+'" alt="'+escA(G.alt)+'"'+posStyle(G.img)+' loading="lazy" decoding="async"></div></div>'
+ +'<div class="fbherophoto"><img src="'+G.img+'" alt="'+escA(G.alt)+'"'+posStyle(G.img)+' loading="eager" decoding="async"></div></div>'
  +'<div class="tribar" aria-label="'+TRI_PAGES[page].label+' group">'+triBar(page,group)+"</div>"}
 function triList(group){return group==="plants"?PLANTS:MICRO}
 function triCats(group){return group==="plants"?PLANT_CATS:MICRO_CATS}
